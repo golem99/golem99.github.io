@@ -8433,5 +8433,1420 @@
 "f": "audio/bns-05.mp3",
 "fi": "Hoppsan. Det var mina taggar.",
 "sv": ""
+},
+"p14a-00": {
+"f": "audio/p14a-00.mp3",
+"fi": "Katso! Tämä on linna. Vanha, iso linna!",
+"sv": "Titta! Det här är ett slott. Ett gammalt, stort slott!"
+},
+"p14a-01": {
+"f": "audio/p14a-01.mp3",
+"fi": "Tuo on linnan torni. Ja tornissa asuu... kummitus!",
+"sv": "Det där är slottets torn. Och i tornet bor ... ett spöke!"
+},
+"p14a-02": {
+"f": "audio/p14a-02.mp3",
+"fi": "Mutta ei hätää. Tornin kummitus nukkuu.",
+"sv": "Men ingen fara. Tornets spöke sover."
+},
+"p14a-03": {
+"f": "audio/p14a-03.mp3",
+"fi": "Kuuntele: linna, linnan. Torni, tornin. Sana saa N-kirjaimen.",
+"sv": "Lyssna: slott, slottets. Torn, tornets. Ordet får ett N."
+},
+"p14a-04": {
+"f": "audio/p14a-04.mp3",
+"fi": "Ruotsiksi S, suomeksi N! Muistatko? Eetin skuutti!",
+"sv": "På svenska S, på finska N! Kommer du ihåg? Eetis sparkcykel!"
+},
+"p14a-05": {
+"f": "audio/p14a-05.mp3",
+"fi": "Koira. Koiran kuono.",
+"sv": "Hund. Hundens nos."
+},
+"p14a-06": {
+"f": "audio/p14a-06.mp3",
+"fi": "Kala. Kalan pyrstö.",
+"sv": "Fisk. Fiskens stjärt."
+},
+"p14a-07": {
+"f": "audio/p14a-07.mp3",
+"fi": "Koulu. Koulun kello.",
+"sv": "Skola. Skolans klocka."
+},
+"p14a-08": {
+"f": "audio/p14a-08.mp3",
+"fi": "Auto. Auton ovi.",
+"sv": "Bil. Bilens dörr."
+},
+"p14a-09": {
+"f": "audio/p14a-09.mp3",
+"fi": "Kani. Kanin korvat.",
+"sv": "Kanin. Kaninens öron."
+},
+"p14a-10": {
+"f": "audio/p14a-10.mp3",
+"fi": "Orava. Oravan häntä.",
+"sv": "Ekorre. Ekorrens svans."
+},
+"p14a-11": {
+"f": "audio/p14a-11.mp3",
+"fi": "Pullo. Pullon henki.",
+"sv": "Flaska. Anden i flaskan."
+},
+"p14a-12": {
+"f": "audio/p14a-12.mp3",
+"fi": "Linna. Linnan torni.",
+"sv": "Slott. Slottets torn."
+},
+"p14a-13": {
+"f": "audio/p14a-13.mp3",
+"fi": "Torni. Tornin kummitus.",
+"sv": "Torn. Tornets spöke."
+},
+"p14a-14": {
+"f": "audio/p14a-14.mp3",
+"fi": "Kissa. Kissan viikset.",
+"sv": "Katt. Kattens morrhår."
+},
+"p14a-15": {
+"f": "audio/p14a-15.mp3",
+"fi": "Talo. Talon ikkuna.",
+"sv": "Hus. Husets fönster."
+},
+"p14a-16": {
+"f": "audio/p14a-16.mp3",
+"fi": "Opettaja. Opettajan auto.",
+"sv": "Lärare. Lärarens bil."
+},
+"p14a-17": {
+"f": "audio/p14a-17.mp3",
+"fi": "Koiran.",
+"sv": "Hundens."
+},
+"p14a-18": {
+"f": "audio/p14a-18.mp3",
+"fi": "Kalan.",
+"sv": "Fiskens."
+},
+"p14a-19": {
+"f": "audio/p14a-19.mp3",
+"fi": "Koulun.",
+"sv": "Skolans."
+},
+"p14a-20": {
+"f": "audio/p14a-20.mp3",
+"fi": "Auton.",
+"sv": "Bilens."
+},
+"p14a-21": {
+"f": "audio/p14a-21.mp3",
+"fi": "Kanin.",
+"sv": "Kaninens."
+},
+"p14a-22": {
+"f": "audio/p14a-22.mp3",
+"fi": "Oravan.",
+"sv": "Ekorrens."
+},
+"p14a-23": {
+"f": "audio/p14a-23.mp3",
+"fi": "Pullon.",
+"sv": "Flaskans."
+},
+"p14a-24": {
+"f": "audio/p14a-24.mp3",
+"fi": "Linnan.",
+"sv": "Slottets."
+},
+"p14a-25": {
+"f": "audio/p14a-25.mp3",
+"fi": "Tornin.",
+"sv": "Tornets."
+},
+"p14a-26": {
+"f": "audio/p14a-26.mp3",
+"fi": "Kissan.",
+"sv": "Kattens."
+},
+"p14a-27": {
+"f": "audio/p14a-27.mp3",
+"fi": "Talon.",
+"sv": "Husets."
+},
+"p14a-28": {
+"f": "audio/p14a-28.mp3",
+"fi": "Opettajan.",
+"sv": "Lärarens."
+},
+"p14a-29": {
+"f": "audio/p14a-29.mp3",
+"fi": "Kuono.",
+"sv": "Nos."
+},
+"p14a-30": {
+"f": "audio/p14a-30.mp3",
+"fi": "Pyrstö.",
+"sv": "Stjärt (på en fisk)."
+},
+"p14a-31": {
+"f": "audio/p14a-31.mp3",
+"fi": "Kello.",
+"sv": "Klocka."
+},
+"p14a-32": {
+"f": "audio/p14a-32.mp3",
+"fi": "Ovi.",
+"sv": "Dörr."
+},
+"p14a-33": {
+"f": "audio/p14a-33.mp3",
+"fi": "Korvat.",
+"sv": "Öron."
+},
+"p14a-34": {
+"f": "audio/p14a-34.mp3",
+"fi": "Häntä.",
+"sv": "Svans."
+},
+"p14a-35": {
+"f": "audio/p14a-35.mp3",
+"fi": "Henki.",
+"sv": "Ande."
+},
+"p14a-36": {
+"f": "audio/p14a-36.mp3",
+"fi": "Kummitus.",
+"sv": "Spöke."
+},
+"p14a-37": {
+"f": "audio/p14a-37.mp3",
+"fi": "Viikset.",
+"sv": "Morrhår."
+},
+"p14a-38": {
+"f": "audio/p14a-38.mp3",
+"fi": "Ikkuna.",
+"sv": "Fönster."
+},
+"p14a-39": {
+"f": "audio/p14a-39.mp3",
+"fi": "Lelu.",
+"sv": "Leksak."
+},
+"p14a-40": {
+"f": "audio/p14a-40.mp3",
+"fi": "Kenen kuono tämä on?",
+"sv": "Vems nos är det här?"
+},
+"p14a-41": {
+"f": "audio/p14a-41.mp3",
+"fi": "Kenen häntä tämä on?",
+"sv": "Vems svans är det här?"
+},
+"p14a-42": {
+"f": "audio/p14a-42.mp3",
+"fi": "Kenen korvat nämä ovat?",
+"sv": "Vems öron är det här?"
+},
+"p14a-43": {
+"f": "audio/p14a-43.mp3",
+"fi": "Kenen pyrstö tämä on?",
+"sv": "Vems stjärt är det här?"
+},
+"p14a-44": {
+"f": "audio/p14a-44.mp3",
+"fi": "Sano molemmat muodot!",
+"sv": "Säg båda formerna!"
+},
+"p14a-45": {
+"f": "audio/p14a-45.mp3",
+"fi": "Pilvi saa värin!",
+"sv": "Molnet får färg!"
+},
+"p14a-46": {
+"f": "audio/p14a-46.mp3",
+"fi": "Kaikki pilvet ovat värikkäitä!",
+"sv": "Alla moln är färgglada!"
+},
+"p14b-00": {
+"f": "audio/p14b-00.mp3",
+"fi": "Hän on Leo.",
+"sv": "Han är Leo."
+},
+"p14b-01": {
+"f": "audio/p14b-01.mp3",
+"fi": "Huone on iso.",
+"sv": "Rummet är stort."
+},
+"p14b-02": {
+"f": "audio/p14b-02.mp3",
+"fi": "Eetin skuutti on hieno.",
+"sv": "Eetis sparkcykel är fin."
+},
+"p14b-03": {
+"f": "audio/p14b-03.mp3",
+"fi": "Larin kitara on uusi.",
+"sv": "Laris gitarr är ny."
+},
+"p14b-04": {
+"f": "audio/p14b-04.mp3",
+"fi": "Hopsun pallo on likainen.",
+"sv": "Hopsus boll är smutsig."
+},
+"p14b-05": {
+"f": "audio/p14b-05.mp3",
+"fi": "Eeti on koira.",
+"sv": "Eeti är en hund."
+},
+"p14b-06": {
+"f": "audio/p14b-06.mp3",
+"fi": "Tuolla on opettajan auto.",
+"sv": "Där borta är lärarens bil."
+},
+"p14b-07": {
+"f": "audio/p14b-07.mp3",
+"fi": "Tämä on Leon huone.",
+"sv": "Det här är Leos rum."
+},
+"p14b-08": {
+"f": "audio/p14b-08.mp3",
+"fi": "Tehtävä on vaikea.",
+"sv": "Uppgiften är svår."
+},
+"p14b-09": {
+"f": "audio/p14b-09.mp3",
+"fi": "Vilman ja Vallun idea on hyvä.",
+"sv": "Vilmas och Vallus idé är bra."
+},
+"p14b-10": {
+"f": "audio/p14b-10.mp3",
+"fi": "Koiran lelu on punainen.",
+"sv": "Hundens leksak är röd."
+},
+"p14b-11": {
+"f": "audio/p14b-11.mp3",
+"fi": "Kissa nukkuu.",
+"sv": "Katten sover."
+},
+"p14b-12": {
+"f": "audio/p14b-12.mp3",
+"fi": "Kanin korvat ovat pitkät.",
+"sv": "Kaninens öron är långa."
+},
+"p14b-13": {
+"f": "audio/p14b-13.mp3",
+"fi": "Linna on vanha.",
+"sv": "Slottet är gammalt."
+},
+"p14b-14": {
+"f": "audio/p14b-14.mp3",
+"fi": "Kalan pyrstö on sininen.",
+"sv": "Fiskens stjärt är blå."
+},
+"p14b-15": {
+"f": "audio/p14b-15.mp3",
+"fi": "Orava on nopea.",
+"sv": "Ekorren är snabb."
+},
+"p14b-16": {
+"f": "audio/p14b-16.mp3",
+"fi": "Kenen tämä on?",
+"sv": "Vems är det här?"
+},
+"p14b-17": {
+"f": "audio/p14b-17.mp3",
+"fi": "Se on koiran lelu.",
+"sv": "Det är hundens leksak."
+},
+"p14b-18": {
+"f": "audio/p14b-18.mp3",
+"fi": "Katso, tornin kummitus herää!",
+"sv": "Titta, tornets spöke vaknar!"
+},
+"p14b-19": {
+"f": "audio/p14b-19.mp3",
+"fi": "Nyt koulun kello soi, tule, tunti alkaa!",
+"sv": "Nu ringer skolans klocka, kom, lektionen börjar!"
+},
+"p14b-20": {
+"f": "audio/p14b-20.mp3",
+"fi": "Oravan häntä on kaunis.",
+"sv": "Ekorrens svans är vacker."
+},
+"p14b-21": {
+"f": "audio/p14b-21.mp3",
+"fi": "En näe mitään! Auton ikkuna on likainen!",
+"sv": "Jag ser ingenting! Bilens fönster är smutsigt!"
+},
+"p14b-22": {
+"f": "audio/p14b-22.mp3",
+"fi": "Pullon henki asuu pullossa.",
+"sv": "Anden i flaskan bor i flaskan."
+},
+"p14b-23": {
+"f": "audio/p14b-23.mp3",
+"fi": "Kissan viikset ovat valkoiset.",
+"sv": "Kattens morrhår är vita."
+},
+"p14b-24": {
+"f": "audio/p14b-24.mp3",
+"fi": "Talon ikkuna on auki.",
+"sv": "Husets fönster är öppet."
+},
+"p14b-25": {
+"f": "audio/p14b-25.mp3",
+"fi": "Linnan torni on korkea.",
+"sv": "Slottets torn är högt."
+},
+"p14b-26": {
+"f": "audio/p14b-26.mp3",
+"fi": "Opettajan auto on uusi.",
+"sv": "Lärarens bil är ny."
+},
+"p14b-27": {
+"f": "audio/p14b-27.mp3",
+"fi": "Noppapeli! Heitä noppaa!",
+"sv": "Tärningsspel! Kasta tärningen!"
+},
+"p14b-28": {
+"f": "audio/p14b-28.mp3",
+"fi": "Yksi!",
+"sv": "Ett!"
+},
+"p14b-29": {
+"f": "audio/p14b-29.mp3",
+"fi": "Kaksi!",
+"sv": "Två!"
+},
+"p14b-30": {
+"f": "audio/p14b-30.mp3",
+"fi": "Kolme!",
+"sv": "Tre!"
+},
+"p14b-31": {
+"f": "audio/p14b-31.mp3",
+"fi": "Neljä!",
+"sv": "Fyra!"
+},
+"p14b-32": {
+"f": "audio/p14b-32.mp3",
+"fi": "Viisi!",
+"sv": "Fem!"
+},
+"p14b-33": {
+"f": "audio/p14b-33.mp3",
+"fi": "Kuusi!",
+"sv": "Sex!"
+},
+"p14b-34": {
+"f": "audio/p14b-34.mp3",
+"fi": "Sinä voitit!",
+"sv": "Du vann!"
+},
+"p14b-35": {
+"f": "audio/p14b-35.mp3",
+"fi": "Orava voitti! No, ensi kerralla!",
+"sv": "Orava vann! Nåja, nästa gång!"
+},
+"p14b-36": {
+"f": "audio/p14b-36.mp3",
+"fi": "Kenen vuoro? Sinun vuorosi!",
+"sv": "Vems tur? Din tur!"
+},
+"p14b-37": {
+"f": "audio/p14b-37.mp3",
+"fi": "Minä kirjoitan ruotsiksi. Hmm...",
+"sv": "Jag skriver på svenska. Hmm ..."
+},
+"p14b-38": {
+"f": "audio/p14b-38.mp3",
+"fi": "Peppi Pitkätossun tukka on...",
+"sv": "Pippi Långstrumps hår är ..."
+},
+"p14b-39": {
+"f": "audio/p14b-39.mp3",
+"fi": "Suomen lippu on...",
+"sv": "Finlands flagga är ..."
+},
+"p14b-40": {
+"f": "audio/p14b-40.mp3",
+"fi": "Aku Ankan tyttöystävä on...",
+"sv": "Kalle Ankas flickvän är ..."
+},
+"p14b-41": {
+"f": "audio/p14b-41.mp3",
+"fi": "Suomen kansalliseläin on...",
+"sv": "Finlands nationaldjur är ..."
+},
+"p14b-42": {
+"f": "audio/p14b-42.mp3",
+"fi": "Mikki Hiiren paras ystävä on...",
+"sv": "Musse Piggs bästa vän är ..."
+},
+"p14b-43": {
+"f": "audio/p14b-43.mp3",
+"fi": "Suomen naapurimaat ovat...",
+"sv": "Finlands grannländer är ..."
+},
+"p14b-44": {
+"f": "audio/p14b-44.mp3",
+"fi": "Punainen!",
+"sv": "Rött!"
+},
+"p14b-45": {
+"f": "audio/p14b-45.mp3",
+"fi": "Sininen ja valkoinen!",
+"sv": "Blå och vit!"
+},
+"p14b-46": {
+"f": "audio/p14b-46.mp3",
+"fi": "Iines Ankka!",
+"sv": "Kajsa Anka!"
+},
+"p14b-47": {
+"f": "audio/p14b-47.mp3",
+"fi": "Karhu!",
+"sv": "Björnen!"
+},
+"p14b-48": {
+"f": "audio/p14b-48.mp3",
+"fi": "Hessu Hopo!",
+"sv": "Långben!"
+},
+"p14b-49": {
+"f": "audio/p14b-49.mp3",
+"fi": "Ruotsi, Norja ja Venäjä!",
+"sv": "Sverige, Norge och Ryssland!"
+},
+"p14b-50": {
+"f": "audio/p14b-50.mp3",
+"fi": "Suomen pääkaupunki on...",
+"sv": "Finlands huvudstad är ..."
+},
+"p14b-51": {
+"f": "audio/p14b-51.mp3",
+"fi": "Helsinki!",
+"sv": "Helsingfors!"
+},
+"p14b-52": {
+"f": "audio/p14b-52.mp3",
+"fi": "Ruotsin pääkaupunki on...",
+"sv": "Sveriges huvudstad är ..."
+},
+"p14b-53": {
+"f": "audio/p14b-53.mp3",
+"fi": "Tukholma!",
+"sv": "Stockholm!"
+},
+"p14b-54": {
+"f": "audio/p14b-54.mp3",
+"fi": "Joulupukki asuu...",
+"sv": "Julgubben bor ..."
+},
+"p14b-55": {
+"f": "audio/p14b-55.mp3",
+"fi": "Korvatunturilla!",
+"sv": "på Korvatunturi!"
+},
+"p14b-56": {
+"f": "audio/p14b-56.mp3",
+"fi": "Suomen kansalliskukka on...",
+"sv": "Finlands nationalblomma är ..."
+},
+"p14b-57": {
+"f": "audio/p14b-57.mp3",
+"fi": "Kielo!",
+"sv": "Liljekonvalj!"
+},
+"p14b-58": {
+"f": "audio/p14b-58.mp3",
+"fi": "Karhun lempiruoka on...",
+"sv": "Björnens favoritmat är ..."
+},
+"p14b-59": {
+"f": "audio/p14b-59.mp3",
+"fi": "Hunaja!",
+"sv": "Honung!"
+},
+"p14f-00": {
+"f": "audio/p14f-00.mp3",
+"fi": "Tiedätkö mitä? Tornin kummitus on tosi vanha. Hän on nukkunut sata vuotta.",
+"sv": "Vet du vad? Tornets spöke är jättegammalt. Det har sovit i hundra år."
+},
+"p14f-01": {
+"f": "audio/p14f-01.mp3",
+"fi": "Kummitus kuorsaa. Kuuntele: hrrr... puuh. Hrrr... puuh.",
+"sv": "Spöket snarkar. Lyssna: hrrr ... puh."
+},
+"p14f-02": {
+"f": "audio/p14f-02.mp3",
+"fi": "Kummitus pelkää koiraa. Koiran kuono on niin iso ja märkä!",
+"sv": "Spöket är rädd för hunden. Hundens nos är så stor och blöt!"
+},
+"p14f-03": {
+"f": "audio/p14f-03.mp3",
+"fi": "Pullossa asuu henki. Pullon henki on pieni, mutta se osaa taikoa.",
+"sv": "I flaskan bor en ande. Den är liten, men den kan trolla."
+},
+"p14f-04": {
+"f": "audio/p14f-04.mp3",
+"fi": "Kanin korvat ovat pitkät. Kani kuulee kaiken. Myös sen, mitä sinä ajattelet!",
+"sv": "Kaninens öron är långa. Den hör allt. Till och med det du tänker!"
+},
+"p14f-05": {
+"f": "audio/p14f-05.mp3",
+"fi": "Oravan häntä on kaunis. Orava harjaa sitä joka aamu.",
+"sv": "Ekorrens svans är vacker. Den borstar den varje morgon."
+},
+"p14f-06": {
+"f": "audio/p14f-06.mp3",
+"fi": "Kalan pyrstö on kuin pieni airo. Sillä kala ui.",
+"sv": "Fiskens stjärt är som en liten åra. Med den simmar fisken."
+},
+"p14f-07": {
+"f": "audio/p14f-07.mp3",
+"fi": "Koulun kello soi kahdeksalta. Ding dong! Tunti alkaa.",
+"sv": "Skolans klocka ringer klockan åtta. Ding dong! Lektionen börjar."
+},
+"p14f-08": {
+"f": "audio/p14f-08.mp3",
+"fi": "Auton ikkuna on likainen. Minä en näe mitään! Kuka pesee sen?",
+"sv": "Bilens fönster är smutsigt. Jag ser ingenting! Vem tvättar det?"
+},
+"p14f-09": {
+"f": "audio/p14f-09.mp3",
+"fi": "Kummitus on yksinäinen. Mutta nyt hänellä on ystävä. Minä! Ja sinä!",
+"sv": "Spöket är ensamt. Men nu har det en vän. Jag! Och du!"
+},
+"p14f-00s": {
+"f": "audio/p14f-00s.mp3",
+"fi": "Hundra år! Spöket har sovit i hundra år.",
+"sv": ""
+},
+"p14f-01s": {
+"f": "audio/p14f-01s.mp3",
+"fi": "Han snarkar. Spöken snarkar!",
+"sv": ""
+},
+"p14f-02s": {
+"f": "audio/p14f-02s.mp3",
+"fi": "Rädd för hunden. För den blöta nosen.",
+"sv": ""
+},
+"p14f-03s": {
+"f": "audio/p14f-03s.mp3",
+"fi": "En ande i flaskan. Och den kan trolla!",
+"sv": ""
+},
+"p14f-04s": {
+"f": "audio/p14f-04s.mp3",
+"fi": "Långa öron. Kaninen hör allt.",
+"sv": ""
+},
+"p14f-05s": {
+"f": "audio/p14f-05s.mp3",
+"fi": "Borstar svansen. Varje morgon!",
+"sv": ""
+},
+"p14f-06s": {
+"f": "audio/p14f-06s.mp3",
+"fi": "Som en åra. Så simmar fisken.",
+"sv": ""
+},
+"p14f-07s": {
+"f": "audio/p14f-07s.mp3",
+"fi": "Skolklockan. Ding dong!",
+"sv": ""
+},
+"p14f-08s": {
+"f": "audio/p14f-08s.mp3",
+"fi": "Smutsig ruta. Jag ser ingenting!",
+"sv": ""
+},
+"p14f-09s": {
+"f": "audio/p14f-09s.mp3",
+"fi": "Ett ensamt spöke. Nu har det två vänner.",
+"sv": ""
+},
+"k14-00": {
+"f": "audio/k14-00.mp3",
+"fi": "Huoaah... Kuka herättää minut?",
+"sv": "Vem väcker mig?"
+},
+"k14-01": {
+"f": "audio/k14-01.mp3",
+"fi": "Buu! ... Pelästyitkö?",
+"sv": "Bu! Blev du rädd?"
+},
+"k14-02": {
+"f": "audio/k14-02.mp3",
+"fi": "Anteeksi. Minä olen tornin kummitus. Minä olen vähän ujo.",
+"sv": "Förlåt. Jag är tornets spöke. Jag är lite blyg."
+},
+"k14-03": {
+"f": "audio/k14-03.mp3",
+"fi": "Kenen pullo tämä on?",
+"sv": "Vems flaska är det här?"
+},
+"k14-04": {
+"f": "audio/k14-04.mp3",
+"fi": "Pullon henki! Hei, henki!",
+"sv": "Anden i flaskan! Hej, ande!"
+},
+"k14-05": {
+"f": "audio/k14-05.mp3",
+"fi": "Kenen kello soi?",
+"sv": "Vems klocka ringer?"
+},
+"k14-06": {
+"f": "audio/k14-06.mp3",
+"fi": "Iik! Koira! Koiran kuono on niin iso!",
+"sv": "Iik! En hund! Hundens nos är så stor!"
+},
+"k14-07": {
+"f": "audio/k14-07.mp3",
+"fi": "Arvoitus! Sillä on pitkät korvat. Kenen korvat?",
+"sv": "Gåta! Den har långa öron. Vems öron?"
+},
+"k14-08": {
+"f": "audio/k14-08.mp3",
+"fi": "Arvoitus! Se ui, ja sillä on pyrstö. Kenen pyrstö?",
+"sv": "Gåta! Den simmar och har en stjärt. Vems stjärt?"
+},
+"k14-09": {
+"f": "audio/k14-09.mp3",
+"fi": "Arvoitus! Se hyppää puusta puuhun. Kenen häntä?",
+"sv": "Gåta! Den hoppar från träd till träd. Vems svans?"
+},
+"k14-10": {
+"f": "audio/k14-10.mp3",
+"fi": "Arvoitus! Sillä on ovet ja ikkunat, ja se ajaa tiellä. Kenen ovi?",
+"sv": "Gåta! Den har dörrar och fönster och kör på vägen. Vems dörr?"
+},
+"k14-11": {
+"f": "audio/k14-11.mp3",
+"fi": "Arvoitus! Se haukkuu: hau hau! Kenen kuono?",
+"sv": "Gåta! Den skäller: vov vov! Vems nos?"
+},
+"k14-12": {
+"f": "audio/k14-12.mp3",
+"fi": "Oikein! Sinä olet viisas.",
+"sv": "Rätt! Du är klok."
+},
+"k14-13": {
+"f": "audio/k14-13.mp3",
+"fi": "Hihii! Hauskaa!",
+"sv": "Hihi! Kul!"
+},
+"k14-14": {
+"f": "audio/k14-14.mp3",
+"fi": "Nyt minä nukun taas. Hyvää yötä, Saga. Tule pian takaisin!",
+"sv": "Nu sover jag igen. God natt, Saga. Kom snart tillbaka!"
+},
+"k14-15": {
+"f": "audio/k14-15.mp3",
+"fi": "Psst... Linnan kellarissa on toinen kummitus. Mutta se on toinen tarina.",
+"sv": "Psst ... i slottets källare finns ett spöke till. Men det är en annan historia."
+},
+"k14-16": {
+"f": "audio/k14-16.mp3",
+"fi": "Tämä torni on minun. Tornin kummitus, se olen minä!",
+"sv": "Det här tornet är mitt. Tornets spöke, det är jag!"
+},
+"k14-17": {
+"f": "audio/k14-17.mp3",
+"fi": "Arvoitus! Se soi aamulla, ja lapset juoksevat sisään. Kenen kello?",
+"sv": "Gåta! Den ringer på morgonen och barnen springer in. Vems klocka?"
+},
+"q14-00": {
+"f": "audio/q14-00.mp3",
+"fi": "Minä heitän! Kuusi! Eikä ole... kaksi.",
+"sv": "Jag kastar! Sex! Visst inte ... två."
+},
+"q14-01": {
+"f": "audio/q14-01.mp3",
+"fi": "Kalan pyrstö! Helppo!",
+"sv": "Fiskens stjärt! Lätt!"
+},
+"q14-02": {
+"f": "audio/q14-02.mp3",
+"fi": "Pullon henki! Minä osaan!",
+"sv": "Anden i flaskan! Jag kan!"
+},
+"q14-03": {
+"f": "audio/q14-03.mp3",
+"fi": "Eikä ole! Minun vuoroni!",
+"sv": "Visst inte! Min tur!"
+},
+"q14-04": {
+"f": "audio/q14-04.mp3",
+"fi": "Linnan torni! Tornin kummitus!",
+"sv": "Slottets torn! Tornets spöke!"
+},
+"q14-05": {
+"f": "audio/q14-05.mp3",
+"fi": "Hmph. Sinä voitit. Hyvä peli.",
+"sv": "Hmpf. Du vann. Bra spelat."
+},
+"q14-06": {
+"f": "audio/q14-06.mp3",
+"fi": "Jee! Minä voitin!",
+"sv": "Jippi! Jag vann!"
+},
+"q14-07": {
+"f": "audio/q14-07.mp3",
+"fi": "Koiran kuono! Auton ovi!",
+"sv": "Hundens nos! Bilens dörr!"
+},
+"p15a-00": {
+"f": "audio/p15a-00.mp3",
+"fi": "Metsä on pimeä ja luminen. Tuolla on Peikon koti.",
+"sv": "Skogen är mörk och snöig. Där borta är Peikkos hem."
+},
+"p15a-01": {
+"f": "audio/p15a-01.mp3",
+"fi": "Koputetaan! Kop kop kop!",
+"sv": "Vi knackar! Kop kop kop!"
+},
+"p15a-02": {
+"f": "audio/p15a-02.mp3",
+"fi": "Peikko on kotona!",
+"sv": "Trollet är hemma!"
+},
+"p15a-03": {
+"f": "audio/p15a-03.mp3",
+"fi": "Peikko on kotona.",
+"sv": "Trollet är hemma."
+},
+"p15a-04": {
+"f": "audio/p15a-04.mp3",
+"fi": "Peikon reppu on ruskea ja harmaa.",
+"sv": "Trollets ryggsäck är brun och grå."
+},
+"p15a-05": {
+"f": "audio/p15a-05.mp3",
+"fi": "Repun nappi on auki.",
+"sv": "Ryggsäckens knapp är öppen."
+},
+"p15a-06": {
+"f": "audio/p15a-06.mp3",
+"fi": "Peikon hattu on raidallinen ja takki on ruudullinen.",
+"sv": "Trollets hatt är randig och jackan är rutig."
+},
+"p15a-07": {
+"f": "audio/p15a-07.mp3",
+"fi": "Hatun päällä on hiiri.",
+"sv": "Det är en mus på hatten."
+},
+"p15a-08": {
+"f": "audio/p15a-08.mp3",
+"fi": "Takin tasku on rikki.",
+"sv": "Jackans ficka är trasig."
+},
+"p15a-09": {
+"f": "audio/p15a-09.mp3",
+"fi": "Peikko, peikon.",
+"sv": "Troll, trollets."
+},
+"p15a-10": {
+"f": "audio/p15a-10.mp3",
+"fi": "Reppu, repun.",
+"sv": "Ryggsäck, ryggsäckens."
+},
+"p15a-11": {
+"f": "audio/p15a-11.mp3",
+"fi": "Nappi, napin.",
+"sv": "Knapp, knappens."
+},
+"p15a-12": {
+"f": "audio/p15a-12.mp3",
+"fi": "Hattu, hatun.",
+"sv": "Hatt, hattens."
+},
+"p15a-13": {
+"f": "audio/p15a-13.mp3",
+"fi": "Hiiri, hiiren.",
+"sv": "Mus, musens."
+},
+"p15a-14": {
+"f": "audio/p15a-14.mp3",
+"fi": "Tasku, taskun.",
+"sv": "Ficka, fickans."
+},
+"p15a-15": {
+"f": "audio/p15a-15.mp3",
+"fi": "Kotona.",
+"sv": "Hemma."
+},
+"p15a-16": {
+"f": "audio/p15a-16.mp3",
+"fi": "Auki.",
+"sv": "Öppen."
+},
+"p15a-17": {
+"f": "audio/p15a-17.mp3",
+"fi": "Ruudullinen.",
+"sv": "Rutig."
+},
+"p15a-18": {
+"f": "audio/p15a-18.mp3",
+"fi": "Raidallinen.",
+"sv": "Randig."
+},
+"p15a-19": {
+"f": "audio/p15a-19.mp3",
+"fi": "Etsivä! Mitä kirjaimille tapahtuu?",
+"sv": "Detektiv! Vad händer med bokstäverna?"
+},
+"p15a-20": {
+"f": "audio/p15a-20.mp3",
+"fi": "Peikko... peikon. Kaksi K:ta... yksi K!",
+"sv": "Två K ... ett K!"
+},
+"p15a-21": {
+"f": "audio/p15a-21.mp3",
+"fi": "Reppu... repun. Kaksi P:tä... yksi P!",
+"sv": "Två P ... ett P!"
+},
+"p15a-22": {
+"f": "audio/p15a-22.mp3",
+"fi": "Hattu... hatun. Kaksi T:tä... yksi T!",
+"sv": "Två T ... ett T!"
+},
+"p15a-23": {
+"f": "audio/p15a-23.mp3",
+"fi": "Kop! Yksi kirjain putoaa pois!",
+"sv": "Kop! En bokstav faller bort!"
+},
+"p15a-24": {
+"f": "audio/p15a-24.mp3",
+"fi": "Tämä on KoPuTa-sääntö! K, P ja T.",
+"sv": "Det här är KoPuTa-regeln! K, P och T."
+},
+"p15a-25": {
+"f": "audio/p15a-25.mp3",
+"fi": "Koputa sinä! Kop!",
+"sv": "Knacka du! Kop!"
+},
+"p15a-26": {
+"f": "audio/p15a-26.mp3",
+"fi": "Mutta tasku, taskun. Hiiri, hiiren. Ei kahta samaa kirjainta. Ei kop!",
+"sv": "Men tasku, taskun. Hiiri, hiiren. Inga två likadana bokstäver. Ingen kop!"
+},
+"p15a-27": {
+"f": "audio/p15a-27.mp3",
+"fi": "Takki.",
+"sv": "Jacka."
+},
+"p15a-28": {
+"f": "audio/p15a-28.mp3",
+"fi": "Takin.",
+"sv": "Jackans."
+},
+"p15a-29": {
+"f": "audio/p15a-29.mp3",
+"fi": "Kuppi.",
+"sv": "Kopp."
+},
+"p15a-30": {
+"f": "audio/p15a-30.mp3",
+"fi": "Kupin.",
+"sv": "Koppens."
+},
+"p15a-31": {
+"f": "audio/p15a-31.mp3",
+"fi": "Katto.",
+"sv": "Tak."
+},
+"p15a-32": {
+"f": "audio/p15a-32.mp3",
+"fi": "Katon.",
+"sv": "Takets."
+},
+"p15a-33": {
+"f": "audio/p15a-33.mp3",
+"fi": "Laukku.",
+"sv": "Väska."
+},
+"p15a-34": {
+"f": "audio/p15a-34.mp3",
+"fi": "Laukun.",
+"sv": "Väskans."
+},
+"p15a-35": {
+"f": "audio/p15a-35.mp3",
+"fi": "Tonttu.",
+"sv": "Tomtenisse."
+},
+"p15a-36": {
+"f": "audio/p15a-36.mp3",
+"fi": "Tontun.",
+"sv": "Tomtenissens."
+},
+"p15a-37": {
+"f": "audio/p15a-37.mp3",
+"fi": "Lippu.",
+"sv": "Flagga."
+},
+"p15a-38": {
+"f": "audio/p15a-38.mp3",
+"fi": "Lipun.",
+"sv": "Flaggans."
+},
+"p15a-39": {
+"f": "audio/p15a-39.mp3",
+"fi": "Kakku.",
+"sv": "Tårta."
+},
+"p15a-40": {
+"f": "audio/p15a-40.mp3",
+"fi": "Kakun.",
+"sv": "Tårtans."
+},
+"p15a-41": {
+"f": "audio/p15a-41.mp3",
+"fi": "Minä sanon sanan. Sinä sanot toisen muodon!",
+"sv": "Jag säger ordet. Du säger den andra formen!"
+},
+"p15a-42": {
+"f": "audio/p15a-42.mp3",
+"fi": "Matto, maton.",
+"sv": "Matta, mattans."
+},
+"p15a-43": {
+"f": "audio/p15a-43.mp3",
+"fi": "Kukka, kukan.",
+"sv": "Blomma, blommans."
+},
+"p15a-44": {
+"f": "audio/p15a-44.mp3",
+"fi": "Raketti, raketin.",
+"sv": "Raket, raketens."
+},
+"p15a-45": {
+"f": "audio/p15a-45.mp3",
+"fi": "Lappu, lapun.",
+"sv": "Lapp, lappens."
+},
+"p15a-46": {
+"f": "audio/p15a-46.mp3",
+"fi": "Sukka, sukan.",
+"sv": "Strumpa, strumpans."
+},
+"p15a-47": {
+"f": "audio/p15a-47.mp3",
+"fi": "Tutti, tutin.",
+"sv": "Napp, nappens."
+},
+"p15a-48": {
+"f": "audio/p15a-48.mp3",
+"fi": "Mekko, mekon.",
+"sv": "Klänning, klänningens."
+},
+"p15a-49": {
+"f": "audio/p15a-49.mp3",
+"fi": "Lakki, lakin.",
+"sv": "Mössa, mössans."
+},
+"p15a-50": {
+"f": "audio/p15a-50.mp3",
+"fi": "Paketti, paketin.",
+"sv": "Paket, paketets."
+},
+"p15a-51": {
+"f": "audio/p15a-51.mp3",
+"fi": "Rusetti, rusetin.",
+"sv": "Rosett, rosettens."
+},
+"p15a-52": {
+"f": "audio/p15a-52.mp3",
+"fi": "Pukki, pukin.",
+"sv": "Bock, bockens."
+},
+"p15b-00": {
+"f": "audio/p15b-00.mp3",
+"fi": "Kuuntele! Kulkuset! Joulupukki tulee!",
+"sv": "Lyssna! Bjällror! Julgubben kommer!"
+},
+"p15b-01": {
+"f": "audio/p15b-01.mp3",
+"fi": "Joulupukin poro on harmaa.",
+"sv": "Julgubbens ren är grå."
+},
+"p15b-02": {
+"f": "audio/p15b-02.mp3",
+"fi": "Tontun lakki on punainen.",
+"sv": "Tomtenissens mössa är röd."
+},
+"p15b-03": {
+"f": "audio/p15b-03.mp3",
+"fi": "Lakin tupsu on iso ja valkoinen.",
+"sv": "Mössans tofs är stor och vit."
+},
+"p15b-04": {
+"f": "audio/p15b-04.mp3",
+"fi": "Paketin nauha on kaunis ja rusetti on hieno.",
+"sv": "Paketets band är vackert och rosetten är fin."
+},
+"p15b-05": {
+"f": "audio/p15b-05.mp3",
+"fi": "Poro.",
+"sv": "Ren."
+},
+"p15b-06": {
+"f": "audio/p15b-06.mp3",
+"fi": "Tupsu.",
+"sv": "Tofs."
+},
+"p15b-07": {
+"f": "audio/p15b-07.mp3",
+"fi": "Nauha.",
+"sv": "Band."
+},
+"p15b-08": {
+"f": "audio/p15b-08.mp3",
+"fi": "Rusetti.",
+"sv": "Rosett."
+},
+"p15b-09": {
+"f": "audio/p15b-09.mp3",
+"fi": "Joulupukki, Joulupukin.",
+"sv": "Julgubben, julgubbens."
+},
+"p15b-10": {
+"f": "audio/p15b-10.mp3",
+"fi": "Peikon reppu on ruskea.",
+"sv": "Trollets ryggsäck är brun."
+},
+"p15b-11": {
+"f": "audio/p15b-11.mp3",
+"fi": "Repun nappi on auki.",
+"sv": "Ryggsäckens knapp är öppen."
+},
+"p15b-12": {
+"f": "audio/p15b-12.mp3",
+"fi": "Peikon hattu on ruudullinen.",
+"sv": "Trollets hatt är rutig."
+},
+"p15b-13": {
+"f": "audio/p15b-13.mp3",
+"fi": "Takin tasku on raidallinen ja rikki.",
+"sv": "Jackans ficka är randig och trasig."
+},
+"p15b-14": {
+"f": "audio/p15b-14.mp3",
+"fi": "Tontun takki on punainen.",
+"sv": "Tomtenissens jacka är röd."
+},
+"p15b-15": {
+"f": "audio/p15b-15.mp3",
+"fi": "Joulupukin laukku on iso.",
+"sv": "Julgubbens säck är stor."
+},
+"p15b-16": {
+"f": "audio/p15b-16.mp3",
+"fi": "Hiiren häntä on pitkä.",
+"sv": "Musens svans är lång."
+},
+"p15b-17": {
+"f": "audio/p15b-17.mp3",
+"fi": "Kupin tee on kuuma.",
+"sv": "Teet i koppen är varmt."
+},
+"p15b-18": {
+"f": "audio/p15b-18.mp3",
+"fi": "Katon lumi on valkoinen.",
+"sv": "Snön på taket är vit."
+},
+"p15b-19": {
+"f": "audio/p15b-19.mp3",
+"fi": "Peikolla on iso nenä.",
+"sv": "Trollet har en stor näsa."
+},
+"p15b-20": {
+"f": "audio/p15b-20.mp3",
+"fi": "Peikolla on takkuinen tukka.",
+"sv": "Trollet har tovigt hår."
+},
+"p15b-21": {
+"f": "audio/p15b-21.mp3",
+"fi": "Peikolla on pitkät ja keltaiset hampaat.",
+"sv": "Trollet har långa och gula tänder."
+},
+"p15b-22": {
+"f": "audio/p15b-22.mp3",
+"fi": "Peikolla on eriväriset silmät.",
+"sv": "Trollet har olikfärgade ögon."
+},
+"p15b-23": {
+"f": "audio/p15b-23.mp3",
+"fi": "Mikä peikko se on?",
+"sv": "Vilket troll är det?"
+},
+"p15b-24": {
+"f": "audio/p15b-24.mp3",
+"fi": "Vuorenpeikko asuu pimeässä luolassa, joka on vuorella.",
+"sv": "Bergstrollet bor i en mörk grotta uppe på berget."
+},
+"p15b-25": {
+"f": "audio/p15b-25.mp3",
+"fi": "Se on isoin peikko, melkein jättiläinen.",
+"sv": "Det är det största trollet, nästan en jätte."
+},
+"p15b-26": {
+"f": "audio/p15b-26.mp3",
+"fi": "Se on pelottava ja ilkeä.",
+"sv": "Det är läskigt och elakt."
+},
+"p15b-27": {
+"f": "audio/p15b-27.mp3",
+"fi": "Se voi muuttua vaikka karhuksi tai kummitukseksi.",
+"sv": "Det kan förvandla sig till en björn eller ett spöke."
+},
+"p15b-28": {
+"f": "audio/p15b-28.mp3",
+"fi": "Se liikkuu yöllä, koska aurinko muuttaa sen kiveksi.",
+"sv": "Det rör sig på natten, för solen förvandlar det till sten."
+},
+"p15b-29": {
+"f": "audio/p15b-29.mp3",
+"fi": "Metsänpeikko asuu metsässä.",
+"sv": "Skogstrollet bor i skogen."
+},
+"p15b-30": {
+"f": "audio/p15b-30.mp3",
+"fi": "Se on aika samankokoinen kuin ihminen.",
+"sv": "Det är ungefär lika stort som en människa."
+},
+"p15b-31": {
+"f": "audio/p15b-31.mp3",
+"fi": "Se on ruma ja karvainen.",
+"sv": "Det är fult och hårigt."
+},
+"p15b-32": {
+"f": "audio/p15b-32.mp3",
+"fi": "Se voi olla sekä hyvä että paha.",
+"sv": "Det kan vara både snällt och elakt."
+},
+"p15b-33": {
+"f": "audio/p15b-33.mp3",
+"fi": "Se rakastaa kiiltäviä esineitä.",
+"sv": "Det älskar blanka saker."
+},
+"p15b-34": {
+"f": "audio/p15b-34.mp3",
+"fi": "Kumpi peikko? Vuorenpeikko vai metsänpeikko?",
+"sv": "Vilket troll? Bergstrollet eller skogstrollet?"
+},
+"p15b-35": {
+"f": "audio/p15b-35.mp3",
+"fi": "Meidän Peikko on metsänpeikko. Hän rakastaa kiiltäviä esineitä!",
+"sv": "Vår Peikko är ett skogstroll. Han älskar blanka saker!"
+},
+"p15f-00": {
+"f": "audio/p15f-00.mp3",
+"fi": "Peikko asuu ison kuusen alla. Hänen kotinsa on lämmin ja pimeä.",
+"sv": "Peikko bor under en stor gran. Hans hem är varmt och mörkt."
+},
+"p15f-01": {
+"f": "audio/p15f-01.mp3",
+"fi": "Peikon hiiri nukkuu hatun päällä. Hattu on hiiren sänky!",
+"sv": "Peikkos mus sover på hatten. Hatten är musens säng!"
+},
+"p15f-02": {
+"f": "audio/p15f-02.mp3",
+"fi": "Takin tasku on rikki. Peikko hukkaa aina lusikoita.",
+"sv": "Jackans ficka är trasig. Peikko tappar jämt bort skedar."
+},
+"p15f-03": {
+"f": "audio/p15f-03.mp3",
+"fi": "Peikko rakastaa kiiltäviä esineitä. Hänellä on sata lusikkaa!",
+"sv": "Peikko älskar blanka saker. Han har hundra skedar!"
+},
+"p15f-04": {
+"f": "audio/p15f-04.mp3",
+"fi": "Peikko ei pese hattuaan koskaan. Hän sanoo, että se on raidallinen ja likainen. Ihana!",
+"sv": "Peikko tvättar aldrig sin hatt. Den är randig och smutsig, säger han. Underbar!"
+},
+"p15f-05": {
+"f": "audio/p15f-05.mp3",
+"fi": "Peikko sanoo: aurinko on vaarallinen. Mutta hän on metsänpeikko. Ei hätää!",
+"sv": "Peikko säger att solen är farlig. Men han är ett skogstroll. Ingen fara!"
+},
+"p15f-06": {
+"f": "audio/p15f-06.mp3",
+"fi": "Joulupukki tulee Korvatunturilta. Poro lentää, ja tonttu istuu poron selässä.",
+"sv": "Julgubben kommer från Korvatunturi. Renen flyger och tomtenissen sitter på renens rygg."
+},
+"p15f-07": {
+"f": "audio/p15f-07.mp3",
+"fi": "Tonttu antaa Peikolle paketin. Paketissa on... lusikka! Kiiltävä lusikka!",
+"sv": "Tomtenissen ger Peikko ett paket. I paketet ligger ... en sked! En blank sked!"
+},
+"p15f-08": {
+"f": "audio/p15f-08.mp3",
+"fi": "Peikko on iloinen. Hän sanoo: kiitos, Joulupukki! Kop kop, hyvää joulua!",
+"sv": "Peikko blir glad. Han säger: tack, julgubben! Kop kop, god jul!"
+},
+"p15f-09": {
+"f": "audio/p15f-09.mp3",
+"fi": "Nyt on myöhä. Peikko nukkuu, ja hiiri nukkuu. Ja minä... myös.",
+"sv": "Nu är det sent. Peikko sover och musen sover. Och jag ... också."
+},
+"p15f-00s": {
+"f": "audio/p15f-00s.mp3",
+"fi": "Under en stor gran. Varmt och mörkt.",
+"sv": ""
+},
+"p15f-01s": {
+"f": "audio/p15f-01s.mp3",
+"fi": "Hatten är musens säng!",
+"sv": ""
+},
+"p15f-02s": {
+"f": "audio/p15f-02s.mp3",
+"fi": "Hål i fickan. Skedarna försvinner.",
+"sv": ""
+},
+"p15f-03s": {
+"f": "audio/p15f-03s.mp3",
+"fi": "Hundra skedar! Blanka saker.",
+"sv": ""
+},
+"p15f-04s": {
+"f": "audio/p15f-04s.mp3",
+"fi": "Han tvättar aldrig hatten. Aldrig!",
+"sv": ""
+},
+"p15f-05s": {
+"f": "audio/p15f-05s.mp3",
+"fi": "Solen är farlig. Fast bara för bergstroll.",
+"sv": ""
+},
+"p15f-06s": {
+"f": "audio/p15f-06s.mp3",
+"fi": "Renen flyger! Och tomtenissen rider.",
+"sv": ""
+},
+"p15f-07s": {
+"f": "audio/p15f-07s.mp3",
+"fi": "En sked! En blank sked.",
+"sv": ""
+},
+"p15f-08s": {
+"f": "audio/p15f-08s.mp3",
+"fi": "God jul! Kop kop!",
+"sv": ""
+},
+"p15f-09s": {
+"f": "audio/p15f-09s.mp3",
+"fi": "Alla sover. Jag också.",
+"sv": ""
+},
+"pk15-00": {
+"f": "audio/pk15-00.mp3",
+"fi": "Kuka koputtaa? Kop kop kop!",
+"sv": "Vem knackar? Kop kop kop!"
+},
+"pk15-01": {
+"f": "audio/pk15-01.mp3",
+"fi": "Ho ho! Siili ja Saga! Tulkaa sisään!",
+"sv": "Ho ho! Siili och Saga! Kom in!"
+},
+"pk15-02": {
+"f": "audio/pk15-02.mp3",
+"fi": "Tämä on minun reppuni. Se on ruskea ja harmaa.",
+"sv": "Det här är min ryggsäck. Den är brun och grå."
+},
+"pk15-03": {
+"f": "audio/pk15-03.mp3",
+"fi": "Hups. Repun nappi on auki.",
+"sv": "Hoppsan. Ryggsäckens knapp är öppen."
+},
+"pk15-04": {
+"f": "audio/pk15-04.mp3",
+"fi": "Hiiri! Mene pois hatun päältä! ... No, saat jäädä.",
+"sv": "Mus! Gå ner från hatten! ... Nåja, du får stanna."
+},
+"pk15-05": {
+"f": "audio/pk15-05.mp3",
+"fi": "Takin tasku on rikki. Missä minun lusikkani ovat?",
+"sv": "Jackans ficka är trasig. Var är mina skedar?"
+},
+"pk15-06": {
+"f": "audio/pk15-06.mp3",
+"fi": "Koputa kovemmin! KOP!",
+"sv": "Knacka hårdare! KOP!"
+},
+"pk15-07": {
+"f": "audio/pk15-07.mp3",
+"fi": "Kakkua? Teetä? Kupin tee on kuuma!",
+"sv": "Tårta? Te? Teet i koppen är varmt!"
+},
+"pk15-08": {
+"f": "audio/pk15-08.mp3",
+"fi": "Kiiltävä lusikka! Kiitos! Ihana!",
+"sv": "En blank sked! Tack! Underbar!"
+},
+"pk15-09": {
+"f": "audio/pk15-09.mp3",
+"fi": "Minä olen metsänpeikko. En vuorenpeikko!",
+"sv": "Jag är ett skogstroll. Inte ett bergstroll!"
+},
+"pk15-10": {
+"f": "audio/pk15-10.mp3",
+"fi": "Vuorenpeikko on pelottava. Mutta minä olen kiva. Melkein aina.",
+"sv": "Bergstrollet är läskigt. Men jag är snäll. Nästan alltid."
+},
+"jp15-00": {
+"f": "audio/jp15-00.mp3",
+"fi": "Ho ho hoo! Hyvää joulua!",
+"sv": "Ho ho hå! God jul!"
+},
+"jp15-01": {
+"f": "audio/jp15-01.mp3",
+"fi": "Joulupukin poro on väsynyt. Se lensi tosi pitkän matkan.",
+"sv": "Julgubbens ren är trött. Den flög en jättelång väg."
+},
+"jp15-02": {
+"f": "audio/jp15-02.mp3",
+"fi": "Onko täällä kilttejä lapsia?",
+"sv": "Finns det några snälla barn här?"
+},
+"jp15-03": {
+"f": "audio/jp15-03.mp3",
+"fi": "Kenen lakki on punainen?",
+"sv": "Vems mössa är röd?"
+},
+"jp15-04": {
+"f": "audio/jp15-04.mp3",
+"fi": "Kenen poro on harmaa?",
+"sv": "Vems ren är grå?"
+},
+"jp15-05": {
+"f": "audio/jp15-05.mp3",
+"fi": "Millainen lakin tupsu on?",
+"sv": "Hurdan är mössans tofs?"
+},
+"jp15-06": {
+"f": "audio/jp15-06.mp3",
+"fi": "Kenen paketti tämä on? Se on Peikon paketti!",
+"sv": "Vems paket är det här? Det är Peikkos paket!"
+},
+"jp15-07": {
+"f": "audio/jp15-07.mp3",
+"fi": "Oikein! Ho ho!",
+"sv": "Rätt! Ho ho!"
+},
+"jp15-08": {
+"f": "audio/jp15-08.mp3",
+"fi": "Hyvää joulua, Saga! Ja hyvää joulua, Siili!",
+"sv": "God jul, Saga! Och god jul, Siili!"
+},
+"jp15-09": {
+"f": "audio/jp15-09.mp3",
+"fi": "Nyt minun täytyy lähteä. Poro, mennään!",
+"sv": "Nu måste jag åka. Ren, nu åker vi!"
 }
 }

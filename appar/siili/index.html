@@ -3636,6 +3636,535 @@ R.setAnimationLoop(()=>{if(window.__manual)return;window.__frame()});window.__fr
   bokeh.uniforms.aperture.value=cam.position.y>2?.0002:.0035;
   composer.render()});
 
+
+/* ================= Osa 3 · Kapitel 14 och 15 i bildläge (2026-11-29) =================
+   No 3D here: every part shows one still at a time (img14/sc14-*, sc15-*, 16:9, with a slow drift and cross-fades),
+   Siili stands in his own column at the side with eight faces (img14/siili-*), and a guest card under him
+   (spöket, anden, Peikko, Orava, julgubben). Each picture stands on its own – no continuity between pictures.
+   Lines: p14a/p14b (Siili), p14f-NN + p14f-NNs (Siili berättar), k14 (Kummitus), q14 (Orava),
+   p15a/p15b, p15f-NN(s), pk15 (Peikko), jp15 (Joulupukki). Until the audio is cut, the lines run as text
+   (LT14, marked t:1) – lines.json takes over as soon as a line is in it.
+   Every part counts its runs (st.runs14) – the second and third time bring new questions and extra blocks. */
+const LT14={"p14a-00":{"fi":"Katso! Tämä on linna. Vanha, iso linna!","sv":"Titta! Det här är ett slott. Ett gammalt, stort slott!"},"p14a-01":{"fi":"Tuo on linnan torni. Ja tornissa asuu... kummitus!","sv":"Det där är slottets torn. Och i tornet bor ... ett spöke!"},"p14a-02":{"fi":"Mutta ei hätää. Tornin kummitus nukkuu.","sv":"Men ingen fara. Tornets spöke sover."},"p14a-03":{"fi":"Kuuntele: linna, linnan. Torni, tornin. Sana saa N-kirjaimen.","sv":"Lyssna: slott, slottets. Torn, tornets. Ordet får ett N."},"p14a-04":{"fi":"Ruotsiksi S, suomeksi N! Muistatko? Eetin skuutti!","sv":"På svenska S, på finska N! Kommer du ihåg? Eetis sparkcykel!"},"p14a-05":{"fi":"Koira. Koiran kuono.","sv":"Hund. Hundens nos."},"p14a-06":{"fi":"Kala. Kalan pyrstö.","sv":"Fisk. Fiskens stjärt."},"p14a-07":{"fi":"Koulu. Koulun kello.","sv":"Skola. Skolans klocka."},"p14a-08":{"fi":"Auto. Auton ovi.","sv":"Bil. Bilens dörr."},"p14a-09":{"fi":"Kani. Kanin korvat.","sv":"Kanin. Kaninens öron."},"p14a-10":{"fi":"Orava. Oravan häntä.","sv":"Ekorre. Ekorrens svans."},"p14a-11":{"fi":"Pullo. Pullon henki.","sv":"Flaska. Anden i flaskan."},"p14a-12":{"fi":"Linna. Linnan torni.","sv":"Slott. Slottets torn."},"p14a-13":{"fi":"Torni. Tornin kummitus.","sv":"Torn. Tornets spöke."},"p14a-14":{"fi":"Kissa. Kissan viikset.","sv":"Katt. Kattens morrhår."},"p14a-15":{"fi":"Talo. Talon ikkuna.","sv":"Hus. Husets fönster."},"p14a-16":{"fi":"Opettaja. Opettajan auto.","sv":"Lärare. Lärarens bil."},"p14a-17":{"fi":"Koiran.","sv":"Hundens."},"p14a-18":{"fi":"Kalan.","sv":"Fiskens."},"p14a-19":{"fi":"Koulun.","sv":"Skolans."},"p14a-20":{"fi":"Auton.","sv":"Bilens."},"p14a-21":{"fi":"Kanin.","sv":"Kaninens."},"p14a-22":{"fi":"Oravan.","sv":"Ekorrens."},"p14a-23":{"fi":"Pullon.","sv":"Flaskans."},"p14a-24":{"fi":"Linnan.","sv":"Slottets."},"p14a-25":{"fi":"Tornin.","sv":"Tornets."},"p14a-26":{"fi":"Kissan.","sv":"Kattens."},"p14a-27":{"fi":"Talon.","sv":"Husets."},"p14a-28":{"fi":"Opettajan.","sv":"Lärarens."},"p14a-29":{"fi":"Kuono.","sv":"Nos."},"p14a-30":{"fi":"Pyrstö.","sv":"Stjärt (på en fisk)."},"p14a-31":{"fi":"Kello.","sv":"Klocka."},"p14a-32":{"fi":"Ovi.","sv":"Dörr."},"p14a-33":{"fi":"Korvat.","sv":"Öron."},"p14a-34":{"fi":"Häntä.","sv":"Svans."},"p14a-35":{"fi":"Henki.","sv":"Ande."},"p14a-36":{"fi":"Kummitus.","sv":"Spöke."},"p14a-37":{"fi":"Viikset.","sv":"Morrhår."},"p14a-38":{"fi":"Ikkuna.","sv":"Fönster."},"p14a-39":{"fi":"Lelu.","sv":"Leksak."},"p14a-40":{"fi":"Kenen kuono tämä on?","sv":"Vems nos är det här?"},"p14a-41":{"fi":"Kenen häntä tämä on?","sv":"Vems svans är det här?"},"p14a-42":{"fi":"Kenen korvat nämä ovat?","sv":"Vems öron är det här?"},"p14a-43":{"fi":"Kenen pyrstö tämä on?","sv":"Vems stjärt är det här?"},"p14a-44":{"fi":"Sano molemmat muodot!","sv":"Säg båda formerna!"},"p14a-45":{"fi":"Pilvi saa värin!","sv":"Molnet får färg!"},"p14a-46":{"fi":"Kaikki pilvet ovat värikkäitä!","sv":"Alla moln är färgglada!"},"p14b-00":{"fi":"Hän on Leo.","sv":"Han är Leo."},"p14b-01":{"fi":"Huone on iso.","sv":"Rummet är stort."},"p14b-02":{"fi":"Eetin skuutti on hieno.","sv":"Eetis sparkcykel är fin."},"p14b-03":{"fi":"Larin kitara on uusi.","sv":"Laris gitarr är ny."},"p14b-04":{"fi":"Hopsun pallo on likainen.","sv":"Hopsus boll är smutsig."},"p14b-05":{"fi":"Eeti on koira.","sv":"Eeti är en hund."},"p14b-06":{"fi":"Tuolla on opettajan auto.","sv":"Där borta är lärarens bil."},"p14b-07":{"fi":"Tämä on Leon huone.","sv":"Det här är Leos rum."},"p14b-08":{"fi":"Tehtävä on vaikea.","sv":"Uppgiften är svår."},"p14b-09":{"fi":"Vilman ja Vallun idea on hyvä.","sv":"Vilmas och Vallus idé är bra."},"p14b-10":{"fi":"Koiran lelu on punainen.","sv":"Hundens leksak är röd."},"p14b-11":{"fi":"Kissa nukkuu.","sv":"Katten sover."},"p14b-12":{"fi":"Kanin korvat ovat pitkät.","sv":"Kaninens öron är långa."},"p14b-13":{"fi":"Linna on vanha.","sv":"Slottet är gammalt."},"p14b-14":{"fi":"Kalan pyrstö on sininen.","sv":"Fiskens stjärt är blå."},"p14b-15":{"fi":"Orava on nopea.","sv":"Ekorren är snabb."},"p14b-16":{"fi":"Kenen tämä on?","sv":"Vems är det här?"},"p14b-17":{"fi":"Se on koiran lelu.","sv":"Det är hundens leksak."},"p14b-18":{"fi":"Katso, tornin kummitus herää!","sv":"Titta, tornets spöke vaknar!"},"p14b-19":{"fi":"Nyt koulun kello soi, tule, tunti alkaa!","sv":"Nu ringer skolans klocka, kom, lektionen börjar!"},"p14b-20":{"fi":"Oravan häntä on kaunis.","sv":"Ekorrens svans är vacker."},"p14b-21":{"fi":"En näe mitään! Auton ikkuna on likainen!","sv":"Jag ser ingenting! Bilens fönster är smutsigt!"},"p14b-22":{"fi":"Pullon henki asuu pullossa.","sv":"Anden i flaskan bor i flaskan."},"p14b-23":{"fi":"Kissan viikset ovat valkoiset.","sv":"Kattens morrhår är vita."},"p14b-24":{"fi":"Talon ikkuna on auki.","sv":"Husets fönster är öppet."},"p14b-25":{"fi":"Linnan torni on korkea.","sv":"Slottets torn är högt."},"p14b-26":{"fi":"Opettajan auto on uusi.","sv":"Lärarens bil är ny."},"p14b-27":{"fi":"Noppapeli! Heitä noppaa!","sv":"Tärningsspel! Kasta tärningen!"},"p14b-28":{"fi":"Yksi!","sv":"Ett!"},"p14b-29":{"fi":"Kaksi!","sv":"Två!"},"p14b-30":{"fi":"Kolme!","sv":"Tre!"},"p14b-31":{"fi":"Neljä!","sv":"Fyra!"},"p14b-32":{"fi":"Viisi!","sv":"Fem!"},"p14b-33":{"fi":"Kuusi!","sv":"Sex!"},"p14b-34":{"fi":"Sinä voitit!","sv":"Du vann!"},"p14b-35":{"fi":"Orava voitti! No, ensi kerralla!","sv":"Orava vann! Nåja, nästa gång!"},"p14b-36":{"fi":"Kenen vuoro? Sinun vuorosi!","sv":"Vems tur? Din tur!"},"p14b-37":{"fi":"Minä kirjoitan ruotsiksi. Hmm...","sv":"Jag skriver på svenska. Hmm ..."},"p14b-38":{"fi":"Peppi Pitkätossun tukka on...","sv":"Pippi Långstrumps hår är ..."},"p14b-39":{"fi":"Suomen lippu on...","sv":"Finlands flagga är ..."},"p14b-40":{"fi":"Aku Ankan tyttöystävä on...","sv":"Kalle Ankas flickvän är ..."},"p14b-41":{"fi":"Suomen kansalliseläin on...","sv":"Finlands nationaldjur är ..."},"p14b-42":{"fi":"Mikki Hiiren paras ystävä on...","sv":"Musse Piggs bästa vän är ..."},"p14b-43":{"fi":"Suomen naapurimaat ovat...","sv":"Finlands grannländer är ..."},"p14b-44":{"fi":"Punainen!","sv":"Rött!"},"p14b-45":{"fi":"Sininen ja valkoinen!","sv":"Blå och vit!"},"p14b-46":{"fi":"Iines Ankka!","sv":"Kajsa Anka!"},"p14b-47":{"fi":"Karhu!","sv":"Björnen!"},"p14b-48":{"fi":"Hessu Hopo!","sv":"Långben!"},"p14b-49":{"fi":"Ruotsi, Norja ja Venäjä!","sv":"Sverige, Norge och Ryssland!"},"p14b-50":{"fi":"Suomen pääkaupunki on...","sv":"Finlands huvudstad är ..."},"p14b-51":{"fi":"Helsinki!","sv":"Helsingfors!"},"p14b-52":{"fi":"Ruotsin pääkaupunki on...","sv":"Sveriges huvudstad är ..."},"p14b-53":{"fi":"Tukholma!","sv":"Stockholm!"},"p14b-54":{"fi":"Joulupukki asuu...","sv":"Julgubben bor ..."},"p14b-55":{"fi":"Korvatunturilla!","sv":"på Korvatunturi!"},"p14b-56":{"fi":"Suomen kansalliskukka on...","sv":"Finlands nationalblomma är ..."},"p14b-57":{"fi":"Kielo!","sv":"Liljekonvalj!"},"p14b-58":{"fi":"Karhun lempiruoka on...","sv":"Björnens favoritmat är ..."},"p14b-59":{"fi":"Hunaja!","sv":"Honung!"},"p14f-00":{"fi":"Tiedätkö mitä? Tornin kummitus on tosi vanha. Hän on nukkunut sata vuotta.","sv":"Vet du vad? Tornets spöke är jättegammalt. Det har sovit i hundra år."},"p14f-01":{"fi":"Kummitus kuorsaa. Kuuntele: hrrr... puuh. Hrrr... puuh.","sv":"Spöket snarkar. Lyssna: hrrr ... puh."},"p14f-02":{"fi":"Kummitus pelkää koiraa. Koiran kuono on niin iso ja märkä!","sv":"Spöket är rädd för hunden. Hundens nos är så stor och blöt!"},"p14f-03":{"fi":"Pullossa asuu henki. Pullon henki on pieni, mutta se osaa taikoa.","sv":"I flaskan bor en ande. Den är liten, men den kan trolla."},"p14f-04":{"fi":"Kanin korvat ovat pitkät. Kani kuulee kaiken. Myös sen, mitä sinä ajattelet!","sv":"Kaninens öron är långa. Den hör allt. Till och med det du tänker!"},"p14f-05":{"fi":"Oravan häntä on kaunis. Orava harjaa sitä joka aamu.","sv":"Ekorrens svans är vacker. Den borstar den varje morgon."},"p14f-06":{"fi":"Kalan pyrstö on kuin pieni airo. Sillä kala ui.","sv":"Fiskens stjärt är som en liten åra. Med den simmar fisken."},"p14f-07":{"fi":"Koulun kello soi kahdeksalta. Ding dong! Tunti alkaa.","sv":"Skolans klocka ringer klockan åtta. Ding dong! Lektionen börjar."},"p14f-08":{"fi":"Auton ikkuna on likainen. Minä en näe mitään! Kuka pesee sen?","sv":"Bilens fönster är smutsigt. Jag ser ingenting! Vem tvättar det?"},"p14f-09":{"fi":"Kummitus on yksinäinen. Mutta nyt hänellä on ystävä. Minä! Ja sinä!","sv":"Spöket är ensamt. Men nu har det en vän. Jag! Och du!"},"p14f-00s":{"fi":"Hundra år! Spöket har sovit i hundra år.","sv":""},"p14f-01s":{"fi":"Han snarkar. Spöken snarkar!","sv":""},"p14f-02s":{"fi":"Rädd för hunden. För den blöta nosen.","sv":""},"p14f-03s":{"fi":"En ande i flaskan. Och den kan trolla!","sv":""},"p14f-04s":{"fi":"Långa öron. Kaninen hör allt.","sv":""},"p14f-05s":{"fi":"Borstar svansen. Varje morgon!","sv":""},"p14f-06s":{"fi":"Som en åra. Så simmar fisken.","sv":""},"p14f-07s":{"fi":"Skolklockan. Ding dong!","sv":""},"p14f-08s":{"fi":"Smutsig ruta. Jag ser ingenting!","sv":""},"p14f-09s":{"fi":"Ett ensamt spöke. Nu har det två vänner.","sv":""},"k14-00":{"fi":"Huoaah... Kuka herättää minut?","sv":"Vem väcker mig?"},"k14-01":{"fi":"Buu! ... Pelästyitkö?","sv":"Bu! Blev du rädd?"},"k14-02":{"fi":"Anteeksi. Minä olen tornin kummitus. Minä olen vähän ujo.","sv":"Förlåt. Jag är tornets spöke. Jag är lite blyg."},"k14-03":{"fi":"Kenen pullo tämä on?","sv":"Vems flaska är det här?"},"k14-04":{"fi":"Pullon henki! Hei, henki!","sv":"Anden i flaskan! Hej, ande!"},"k14-05":{"fi":"Kenen kello soi?","sv":"Vems klocka ringer?"},"k14-06":{"fi":"Iik! Koira! Koiran kuono on niin iso!","sv":"Iik! En hund! Hundens nos är så stor!"},"k14-07":{"fi":"Arvoitus! Sillä on pitkät korvat. Kenen korvat?","sv":"Gåta! Den har långa öron. Vems öron?"},"k14-08":{"fi":"Arvoitus! Se ui, ja sillä on pyrstö. Kenen pyrstö?","sv":"Gåta! Den simmar och har en stjärt. Vems stjärt?"},"k14-09":{"fi":"Arvoitus! Se hyppää puusta puuhun. Kenen häntä?","sv":"Gåta! Den hoppar från träd till träd. Vems svans?"},"k14-10":{"fi":"Arvoitus! Sillä on ovet ja ikkunat, ja se ajaa tiellä. Kenen ovi?","sv":"Gåta! Den har dörrar och fönster och kör på vägen. Vems dörr?"},"k14-11":{"fi":"Arvoitus! Se haukkuu: hau hau! Kenen kuono?","sv":"Gåta! Den skäller: vov vov! Vems nos?"},"k14-12":{"fi":"Oikein! Sinä olet viisas.","sv":"Rätt! Du är klok."},"k14-13":{"fi":"Hihii! Hauskaa!","sv":"Hihi! Kul!"},"k14-14":{"fi":"Nyt minä nukun taas. Hyvää yötä, Saga. Tule pian takaisin!","sv":"Nu sover jag igen. God natt, Saga. Kom snart tillbaka!"},"k14-15":{"fi":"Psst... Linnan kellarissa on toinen kummitus. Mutta se on toinen tarina.","sv":"Psst ... i slottets källare finns ett spöke till. Men det är en annan historia."},"k14-16":{"fi":"Tämä torni on minun. Tornin kummitus, se olen minä!","sv":"Det här tornet är mitt. Tornets spöke, det är jag!"},"k14-17":{"fi":"Arvoitus! Se soi aamulla, ja lapset juoksevat sisään. Kenen kello?","sv":"Gåta! Den ringer på morgonen och barnen springer in. Vems klocka?"},"q14-00":{"fi":"Minä heitän! Kuusi! Eikä ole... kaksi.","sv":"Jag kastar! Sex! Visst inte ... två."},"q14-01":{"fi":"Kalan pyrstö! Helppo!","sv":"Fiskens stjärt! Lätt!"},"q14-02":{"fi":"Pullon henki! Minä osaan!","sv":"Anden i flaskan! Jag kan!"},"q14-03":{"fi":"Eikä ole! Minun vuoroni!","sv":"Visst inte! Min tur!"},"q14-04":{"fi":"Linnan torni! Tornin kummitus!","sv":"Slottets torn! Tornets spöke!"},"q14-05":{"fi":"Hmph. Sinä voitit. Hyvä peli.","sv":"Hmpf. Du vann. Bra spelat."},"q14-06":{"fi":"Jee! Minä voitin!","sv":"Jippi! Jag vann!"},"q14-07":{"fi":"Koiran kuono! Auton ovi!","sv":"Hundens nos! Bilens dörr!"},"p15a-00":{"fi":"Metsä on pimeä ja luminen. Tuolla on Peikon koti.","sv":"Skogen är mörk och snöig. Där borta är Peikkos hem."},"p15a-01":{"fi":"Koputetaan! Kop kop kop!","sv":"Vi knackar! Kop kop kop!"},"p15a-02":{"fi":"Peikko on kotona!","sv":"Trollet är hemma!"},"p15a-03":{"fi":"Peikko on kotona.","sv":"Trollet är hemma."},"p15a-04":{"fi":"Peikon reppu on ruskea ja harmaa.","sv":"Trollets ryggsäck är brun och grå."},"p15a-05":{"fi":"Repun nappi on auki.","sv":"Ryggsäckens knapp är öppen."},"p15a-06":{"fi":"Peikon hattu on raidallinen ja takki on ruudullinen.","sv":"Trollets hatt är randig och jackan är rutig."},"p15a-07":{"fi":"Hatun päällä on hiiri.","sv":"Det är en mus på hatten."},"p15a-08":{"fi":"Takin tasku on rikki.","sv":"Jackans ficka är trasig."},"p15a-09":{"fi":"Peikko, peikon.","sv":"Troll, trollets."},"p15a-10":{"fi":"Reppu, repun.","sv":"Ryggsäck, ryggsäckens."},"p15a-11":{"fi":"Nappi, napin.","sv":"Knapp, knappens."},"p15a-12":{"fi":"Hattu, hatun.","sv":"Hatt, hattens."},"p15a-13":{"fi":"Hiiri, hiiren.","sv":"Mus, musens."},"p15a-14":{"fi":"Tasku, taskun.","sv":"Ficka, fickans."},"p15a-15":{"fi":"Kotona.","sv":"Hemma."},"p15a-16":{"fi":"Auki.","sv":"Öppen."},"p15a-17":{"fi":"Ruudullinen.","sv":"Rutig."},"p15a-18":{"fi":"Raidallinen.","sv":"Randig."},"p15a-19":{"fi":"Etsivä! Mitä kirjaimille tapahtuu?","sv":"Detektiv! Vad händer med bokstäverna?"},"p15a-20":{"fi":"Peikko... peikon. Kaksi K:ta... yksi K!","sv":"Två K ... ett K!"},"p15a-21":{"fi":"Reppu... repun. Kaksi P:tä... yksi P!","sv":"Två P ... ett P!"},"p15a-22":{"fi":"Hattu... hatun. Kaksi T:tä... yksi T!","sv":"Två T ... ett T!"},"p15a-23":{"fi":"Kop! Yksi kirjain putoaa pois!","sv":"Kop! En bokstav faller bort!"},"p15a-24":{"fi":"Tämä on KoPuTa-sääntö! K, P ja T.","sv":"Det här är KoPuTa-regeln! K, P och T."},"p15a-25":{"fi":"Koputa sinä! Kop!","sv":"Knacka du! Kop!"},"p15a-26":{"fi":"Mutta tasku, taskun. Hiiri, hiiren. Ei kahta samaa kirjainta. Ei kop!","sv":"Men tasku, taskun. Hiiri, hiiren. Inga två likadana bokstäver. Ingen kop!"},"p15a-27":{"fi":"Takki.","sv":"Jacka."},"p15a-28":{"fi":"Takin.","sv":"Jackans."},"p15a-29":{"fi":"Kuppi.","sv":"Kopp."},"p15a-30":{"fi":"Kupin.","sv":"Koppens."},"p15a-31":{"fi":"Katto.","sv":"Tak."},"p15a-32":{"fi":"Katon.","sv":"Takets."},"p15a-33":{"fi":"Laukku.","sv":"Väska."},"p15a-34":{"fi":"Laukun.","sv":"Väskans."},"p15a-35":{"fi":"Tonttu.","sv":"Tomtenisse."},"p15a-36":{"fi":"Tontun.","sv":"Tomtenissens."},"p15a-37":{"fi":"Lippu.","sv":"Flagga."},"p15a-38":{"fi":"Lipun.","sv":"Flaggans."},"p15a-39":{"fi":"Kakku.","sv":"Tårta."},"p15a-40":{"fi":"Kakun.","sv":"Tårtans."},"p15a-41":{"fi":"Minä sanon sanan. Sinä sanot toisen muodon!","sv":"Jag säger ordet. Du säger den andra formen!"},"p15a-42":{"fi":"Matto, maton.","sv":"Matta, mattans."},"p15a-43":{"fi":"Kukka, kukan.","sv":"Blomma, blommans."},"p15a-44":{"fi":"Raketti, raketin.","sv":"Raket, raketens."},"p15a-45":{"fi":"Lappu, lapun.","sv":"Lapp, lappens."},"p15a-46":{"fi":"Sukka, sukan.","sv":"Strumpa, strumpans."},"p15a-47":{"fi":"Tutti, tutin.","sv":"Napp, nappens."},"p15a-48":{"fi":"Mekko, mekon.","sv":"Klänning, klänningens."},"p15a-49":{"fi":"Lakki, lakin.","sv":"Mössa, mössans."},"p15a-50":{"fi":"Paketti, paketin.","sv":"Paket, paketets."},"p15a-51":{"fi":"Rusetti, rusetin.","sv":"Rosett, rosettens."},"p15a-52":{"fi":"Pukki, pukin.","sv":"Bock, bockens."},"p15b-00":{"fi":"Kuuntele! Kulkuset! Joulupukki tulee!","sv":"Lyssna! Bjällror! Julgubben kommer!"},"p15b-01":{"fi":"Joulupukin poro on harmaa.","sv":"Julgubbens ren är grå."},"p15b-02":{"fi":"Tontun lakki on punainen.","sv":"Tomtenissens mössa är röd."},"p15b-03":{"fi":"Lakin tupsu on iso ja valkoinen.","sv":"Mössans tofs är stor och vit."},"p15b-04":{"fi":"Paketin nauha on kaunis ja rusetti on hieno.","sv":"Paketets band är vackert och rosetten är fin."},"p15b-05":{"fi":"Poro.","sv":"Ren."},"p15b-06":{"fi":"Tupsu.","sv":"Tofs."},"p15b-07":{"fi":"Nauha.","sv":"Band."},"p15b-08":{"fi":"Rusetti.","sv":"Rosett."},"p15b-09":{"fi":"Joulupukki, Joulupukin.","sv":"Julgubben, julgubbens."},"p15b-10":{"fi":"Peikon reppu on ruskea.","sv":"Trollets ryggsäck är brun."},"p15b-11":{"fi":"Repun nappi on auki.","sv":"Ryggsäckens knapp är öppen."},"p15b-12":{"fi":"Peikon hattu on ruudullinen.","sv":"Trollets hatt är rutig."},"p15b-13":{"fi":"Takin tasku on raidallinen ja rikki.","sv":"Jackans ficka är randig och trasig."},"p15b-14":{"fi":"Tontun takki on punainen.","sv":"Tomtenissens jacka är röd."},"p15b-15":{"fi":"Joulupukin laukku on iso.","sv":"Julgubbens säck är stor."},"p15b-16":{"fi":"Hiiren häntä on pitkä.","sv":"Musens svans är lång."},"p15b-17":{"fi":"Kupin tee on kuuma.","sv":"Teet i koppen är varmt."},"p15b-18":{"fi":"Katon lumi on valkoinen.","sv":"Snön på taket är vit."},"p15b-19":{"fi":"Peikolla on iso nenä.","sv":"Trollet har en stor näsa."},"p15b-20":{"fi":"Peikolla on takkuinen tukka.","sv":"Trollet har tovigt hår."},"p15b-21":{"fi":"Peikolla on pitkät ja keltaiset hampaat.","sv":"Trollet har långa och gula tänder."},"p15b-22":{"fi":"Peikolla on eriväriset silmät.","sv":"Trollet har olikfärgade ögon."},"p15b-23":{"fi":"Mikä peikko se on?","sv":"Vilket troll är det?"},"p15b-24":{"fi":"Vuorenpeikko asuu pimeässä luolassa, joka on vuorella.","sv":"Bergstrollet bor i en mörk grotta uppe på berget."},"p15b-25":{"fi":"Se on isoin peikko, melkein jättiläinen.","sv":"Det är det största trollet, nästan en jätte."},"p15b-26":{"fi":"Se on pelottava ja ilkeä.","sv":"Det är läskigt och elakt."},"p15b-27":{"fi":"Se voi muuttua vaikka karhuksi tai kummitukseksi.","sv":"Det kan förvandla sig till en björn eller ett spöke."},"p15b-28":{"fi":"Se liikkuu yöllä, koska aurinko muuttaa sen kiveksi.","sv":"Det rör sig på natten, för solen förvandlar det till sten."},"p15b-29":{"fi":"Metsänpeikko asuu metsässä.","sv":"Skogstrollet bor i skogen."},"p15b-30":{"fi":"Se on aika samankokoinen kuin ihminen.","sv":"Det är ungefär lika stort som en människa."},"p15b-31":{"fi":"Se on ruma ja karvainen.","sv":"Det är fult och hårigt."},"p15b-32":{"fi":"Se voi olla sekä hyvä että paha.","sv":"Det kan vara både snällt och elakt."},"p15b-33":{"fi":"Se rakastaa kiiltäviä esineitä.","sv":"Det älskar blanka saker."},"p15b-34":{"fi":"Kumpi peikko? Vuorenpeikko vai metsänpeikko?","sv":"Vilket troll? Bergstrollet eller skogstrollet?"},"p15b-35":{"fi":"Meidän Peikko on metsänpeikko. Hän rakastaa kiiltäviä esineitä!","sv":"Vår Peikko är ett skogstroll. Han älskar blanka saker!"},"p15f-00":{"fi":"Peikko asuu ison kuusen alla. Hänen kotinsa on lämmin ja pimeä.","sv":"Peikko bor under en stor gran. Hans hem är varmt och mörkt."},"p15f-01":{"fi":"Peikon hiiri nukkuu hatun päällä. Hattu on hiiren sänky!","sv":"Peikkos mus sover på hatten. Hatten är musens säng!"},"p15f-02":{"fi":"Takin tasku on rikki. Peikko hukkaa aina lusikoita.","sv":"Jackans ficka är trasig. Peikko tappar jämt bort skedar."},"p15f-03":{"fi":"Peikko rakastaa kiiltäviä esineitä. Hänellä on sata lusikkaa!","sv":"Peikko älskar blanka saker. Han har hundra skedar!"},"p15f-04":{"fi":"Peikko ei pese hattuaan koskaan. Hän sanoo, että se on raidallinen ja likainen. Ihana!","sv":"Peikko tvättar aldrig sin hatt. Den är randig och smutsig, säger han. Underbar!"},"p15f-05":{"fi":"Peikko sanoo: aurinko on vaarallinen. Mutta hän on metsänpeikko. Ei hätää!","sv":"Peikko säger att solen är farlig. Men han är ett skogstroll. Ingen fara!"},"p15f-06":{"fi":"Joulupukki tulee Korvatunturilta. Poro lentää, ja tonttu istuu poron selässä.","sv":"Julgubben kommer från Korvatunturi. Renen flyger och tomtenissen sitter på renens rygg."},"p15f-07":{"fi":"Tonttu antaa Peikolle paketin. Paketissa on... lusikka! Kiiltävä lusikka!","sv":"Tomtenissen ger Peikko ett paket. I paketet ligger ... en sked! En blank sked!"},"p15f-08":{"fi":"Peikko on iloinen. Hän sanoo: kiitos, Joulupukki! Kop kop, hyvää joulua!","sv":"Peikko blir glad. Han säger: tack, julgubben! Kop kop, god jul!"},"p15f-09":{"fi":"Nyt on myöhä. Peikko nukkuu, ja hiiri nukkuu. Ja minä... myös.","sv":"Nu är det sent. Peikko sover och musen sover. Och jag ... också."},"p15f-00s":{"fi":"Under en stor gran. Varmt och mörkt.","sv":""},"p15f-01s":{"fi":"Hatten är musens säng!","sv":""},"p15f-02s":{"fi":"Hål i fickan. Skedarna försvinner.","sv":""},"p15f-03s":{"fi":"Hundra skedar! Blanka saker.","sv":""},"p15f-04s":{"fi":"Han tvättar aldrig hatten. Aldrig!","sv":""},"p15f-05s":{"fi":"Solen är farlig. Fast bara för bergstroll.","sv":""},"p15f-06s":{"fi":"Renen flyger! Och tomtenissen rider.","sv":""},"p15f-07s":{"fi":"En sked! En blank sked.","sv":""},"p15f-08s":{"fi":"God jul! Kop kop!","sv":""},"p15f-09s":{"fi":"Alla sover. Jag också.","sv":""},"pk15-00":{"fi":"Kuka koputtaa? Kop kop kop!","sv":"Vem knackar? Kop kop kop!"},"pk15-01":{"fi":"Ho ho! Siili ja Saga! Tulkaa sisään!","sv":"Ho ho! Siili och Saga! Kom in!"},"pk15-02":{"fi":"Tämä on minun reppuni. Se on ruskea ja harmaa.","sv":"Det här är min ryggsäck. Den är brun och grå."},"pk15-03":{"fi":"Hups. Repun nappi on auki.","sv":"Hoppsan. Ryggsäckens knapp är öppen."},"pk15-04":{"fi":"Hiiri! Mene pois hatun päältä! ... No, saat jäädä.","sv":"Mus! Gå ner från hatten! ... Nåja, du får stanna."},"pk15-05":{"fi":"Takin tasku on rikki. Missä minun lusikkani ovat?","sv":"Jackans ficka är trasig. Var är mina skedar?"},"pk15-06":{"fi":"Koputa kovemmin! KOP!","sv":"Knacka hårdare! KOP!"},"pk15-07":{"fi":"Kakkua? Teetä? Kupin tee on kuuma!","sv":"Tårta? Te? Teet i koppen är varmt!"},"pk15-08":{"fi":"Kiiltävä lusikka! Kiitos! Ihana!","sv":"En blank sked! Tack! Underbar!"},"pk15-09":{"fi":"Minä olen metsänpeikko. En vuorenpeikko!","sv":"Jag är ett skogstroll. Inte ett bergstroll!"},"pk15-10":{"fi":"Vuorenpeikko on pelottava. Mutta minä olen kiva. Melkein aina.","sv":"Bergstrollet är läskigt. Men jag är snäll. Nästan alltid."},"jp15-00":{"fi":"Ho ho hoo! Hyvää joulua!","sv":"Ho ho hå! God jul!"},"jp15-01":{"fi":"Joulupukin poro on väsynyt. Se lensi tosi pitkän matkan.","sv":"Julgubbens ren är trött. Den flög en jättelång väg."},"jp15-02":{"fi":"Onko täällä kilttejä lapsia?","sv":"Finns det några snälla barn här?"},"jp15-03":{"fi":"Kenen lakki on punainen?","sv":"Vems mössa är röd?"},"jp15-04":{"fi":"Kenen poro on harmaa?","sv":"Vems ren är grå?"},"jp15-05":{"fi":"Millainen lakin tupsu on?","sv":"Hurdan är mössans tofs?"},"jp15-06":{"fi":"Kenen paketti tämä on? Se on Peikon paketti!","sv":"Vems paket är det här? Det är Peikkos paket!"},"jp15-07":{"fi":"Oikein! Ho ho!","sv":"Rätt! Ho ho!"},"jp15-08":{"fi":"Hyvää joulua, Saga! Ja hyvää joulua, Siili!","sv":"God jul, Saga! Och god jul, Siili!"},"jp15-09":{"fi":"Nyt minun täytyy lähteä. Poro, mennään!","sv":"Nu måste jag åka. Ren, nu åker vi!"}};
+function ensure14(){for(const [k,v] of Object.entries(LT14))if(!LINES[k])LINES[k]={f:null,fi:v.fi,sv:v.sv,t:1}}
+const picS14=new THREE.Scene();picS14.background=new THREE.Color('#1d1712');
+let pmOn=false;
+(function(){const css=document.createElement('style');css.textContent=`
+#pm14{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 40% 35%,#3a2c22,#15100c 75%)}
+#pm14.on{display:block}
+#pm14 .st{position:absolute;overflow:hidden;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#2a211a}
+#pm14 .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+#pm14 .st img.on{opacity:1}
+#pm14 .st img.kb1{animation:kb14a 16s ease-out both}#pm14 .st img.kb2{animation:kb14b 16s ease-out both}#pm14 .st img.kb3{animation:kb14c 16s ease-out both}
+@keyframes kb14a{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+@keyframes kb14b{from{transform:scale(1.12) translate(1.5%,0)}to{transform:scale(1.03)}}
+@keyframes kb14c{from{transform:scale(1.04) translate(0,1%)}to{transform:scale(1.13) translate(1%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){#pm14 .st img{animation:none!important}}
+#pm14 .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f4e6cf;text-align:center;padding:30px;
+  background:linear-gradient(160deg,#4a3a5c,#2a3b4a 60%,#1f2a24);font:700 clamp(15px,1.6vw,20px) Nunito,sans-serif}
+#pm14 .ph .e{font-size:clamp(60px,9vw,120px);line-height:1}
+#pm14 .ph.on{display:flex}
+#pm14 .side{position:absolute;display:flex;flex-direction:column;gap:14px}
+#pm14 .pc{background:#fff6e8;border-radius:22px;padding:8px 8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .35s}
+#pm14 .pc .im{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#f3e2c6}
+#pm14 .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pm14 .pc .em{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(50px,6vw,90px)}
+#pm14 .pc.miss .em{display:grid}#pm14 .pc.miss img{display:none}
+#pm14 .pc .nm{font:800 clamp(14px,1.3vw,18px) 'Baloo 2',sans-serif;text-align:center;color:#5a4334;margin-top:2px}
+#pm14 .pc.talk .im{animation:talk14 .5s ease-in-out infinite alternate}
+@keyframes talk14{from{transform:scale(1) translateY(0)}to{transform:scale(1.025) translateY(-2px)}}
+#pm14 .pc.gu{transform:translateX(130%);opacity:0}#pm14 .pc.gu.on{transform:none;opacity:1}
+body.pm14 #ask,body.pm14 #word,body.pm14 #cards,body.pm14 #type6,body.pm14 #sub,body.pm14 #pic6,body.pm14 #ord11{left:var(--cx14)!important}
+#pan14{position:absolute;display:none;pointer-events:auto;text-align:center}
+#pan14.on{display:block}
+#pan14 .cl{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}
+#pan14 .cloud{min-width:118px;padding:10px 16px;border-radius:40px;background:#fffdf8;box-shadow:0 6px 0 rgba(0,0,0,.08),0 8px 22px rgba(0,0,0,.25);font:800 15px Nunito,sans-serif;color:#6a5a52;position:relative;transition:.4s}
+#pan14 .cloud:before,#pan14 .cloud:after{content:'';position:absolute;background:inherit;border-radius:50%;z-index:-1}
+#pan14 .cloud:before{width:46px;height:40px;left:16px;top:-16px}#pan14 .cloud:after{width:34px;height:30px;right:22px;top:-11px}
+#pan14 .cloud.cur{outline:3px solid #ffd36b;transform:scale(1.08)}
+#pan14 .cloud.ok{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+#pan14 .tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#pan14 .tile{width:clamp(70px,8vw,104px);background:#fffaf0;border-radius:18px;padding:6px;box-shadow:0 8px 20px rgba(0,0,0,.3);position:relative;cursor:pointer;border:4px solid transparent;transition:.25s}
+#pan14 .tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+#pan14 .tile .d{font:800 22px 'Baloo 2';color:#5a4334;line-height:1.1}
+#pan14 .tile.me{border-color:#4caf50}#pan14 .tile.or{border-color:#e8772e}#pan14 .tile.me.or{border-color:#4caf50}
+#pan14 .tile .who{position:absolute;top:-10px;right:-10px;font-size:22px}
+#pan14 .tile.gone{opacity:.25;filter:grayscale(1);transform:scale(.92)}
+#pan14 .tile.big{width:clamp(110px,12vw,170px)}
+#pan14 .die{display:inline-grid;place-items:center;width:84px;height:84px;margin:12px auto 0;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:58px;line-height:1}
+#pan14 .die.roll{animation:roll14 .5s linear infinite}@keyframes roll14{to{transform:rotate(360deg)}}
+#pan14 .btn{all:unset;cursor:pointer;display:inline-block;margin:10px 6px 0;padding:10px 22px;border-radius:999px;background:#ffd36b;box-shadow:0 6px 16px rgba(0,0,0,.3);font:800 18px Nunito,sans-serif;color:#3b2a22}
+#pan14 .btn.alt{background:#fff6e8}
+#pan14 .score{display:flex;justify-content:center;gap:24px;font:800 18px Nunito;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.6);margin-bottom:8px}
+#pan14 .wordk{display:flex;gap:6px;justify-content:center;margin:6px 0}
+#pan14 .wordk span{display:grid;place-items:center;width:clamp(40px,5vw,62px);height:clamp(52px,6.4vw,78px);border-radius:12px;background:#fffaf0;box-shadow:0 6px 16px rgba(0,0,0,.3);
+  font:800 clamp(30px,4vw,48px) 'Baloo 2';color:#3b2a22;cursor:pointer;transition:.5s;text-transform:uppercase}
+#pan14 .wordk span.k{color:#2f6fa8}#pan14 .wordk span.n{color:#c0392b;background:#fff1d6}
+#pan14 .wordk span.fall{transform:translateY(160px) rotate(40deg);opacity:0}
+#pan14 .wordk span.bad{animation:shake14 .3s}@keyframes shake14{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#pan14 .kop{font:800 44px 'Baloo 2';color:#ffd36b;text-shadow:0 3px 0 #7a3c1a,0 0 20px rgba(0,0,0,.5);height:56px}
+#pan14 .door{display:inline-block;width:190px;height:190px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 50%,#b07a4a,#6e4426 70%);box-shadow:inset 0 0 0 10px #4a2c18,0 12px 30px rgba(0,0,0,.5);position:relative}
+#pan14 .door:after{content:'';position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:7px solid #3a3a3a}
+#pan14 .door.hit{animation:shake14 .25s}
+`;document.head.append(css);
+ const d=document.createElement('div');d.id='pm14';d.innerHTML=`<div class="st"><img class="a" alt=""><img class="b" alt=""><div class="ph"><div class="e"></div><div class="t"></div></div></div>
+  <div class="side"><div class="pc me"><div class="im"><img alt=""><div class="em">🦔</div></div><div class="nm">Siili</div></div>
+  <div class="pc gu"><div class="im"><img alt=""><div class="em"></div></div><div class="nm"></div></div></div>`;
+ document.body.insertBefore(d,document.getElementById('ui'));
+ const p=document.createElement('div');p.id='pan14';(document.getElementById('ui')||document.body).append(p)})();
+function pmLayout(){const W=innerWidth,H=innerHeight,top=64,bot=92,gap=16;const side=Math.max(128,Math.min(240,W*.16));
+  const aw=W-side-gap*3,ah=H-top-bot;let w=Math.min(aw,ah*16/9),h=w*9/16;const left=Math.max(gap,(W-(w+gap+side))/2),y=top+(ah-h)/2;
+  const st_=$('#pm14 .st');Object.assign(st_.style,{left:left+'px',top:y+'px',width:w+'px',height:h+'px'});
+  const sd=$('#pm14 .side');Object.assign(sd.style,{left:(left+w+gap)+'px',top:y+'px',width:side+'px'});
+  document.documentElement.style.setProperty('--cx14',(left+w/2)+'px');
+  const pn=$('#pan14');Object.assign(pn.style,{left:(left+20)+'px',width:(w-40)+'px',top:(y+Math.min(80,h*.14))+'px'})}
+addEventListener('resize',()=>{if(pmOn)pmLayout()});
+function pmShow(){pmOn=true;$('#pm14').classList.add('on');document.body.classList.add('pm14');pmLayout()}
+function pmHide(){if(!pmOn)return;pmOn=false;$('#pm14').classList.remove('on');document.body.classList.remove('pm14');guest14(null);pan14()}
+{const _rp=runPart;runPart=function(i){if(!CHS[curCh].pm)pmHide();return _rp(i)}}
+
+/* the stills: name -> placeholder (emoji + a line of Swedish) until the picture exists */
+const SC14={
+ 'sc14-castle-dusk':['🏰','Slottet på kullen i skymningen'],'sc14-courtyard-dog':['🐶','Hunden på borggården – en stor, blöt nos'],'sc14-portrait-hall':['🖼️','Riddarsalen med djurtavlorna'],
+ 'sc14-tower-stairs':['🕯️','Spiraltrappan upp i tornet'],'sc14-ghost-sleeping':['👻','Tornets spöke sover i hängmattan'],'sc14-ghost-awake':['👻','Spöket vaknar och sträcker på sig'],
+ 'sc14-bottle-genie':['🍾','Anden stiger upp ur flaskan'],'sc14-school-bell':['🔔','Skolans klocka ringer'],'sc14-dog-toy':['🐕','Hunden med sin röda leksak'],
+ 'sc14-squirrel-tail':['🐿️','Ekorren visar sin vackra svans'],'sc14-dirty-car':['🚗','Bilen med leriga rutor'],'sc14-whose-table':['🦴','Bordet med borttappade saker'],
+ 'sc14-dice-game':['🎲','Tärningsspelet vid brasan'],'sc14-bear-forest':['🐻','Björnen i den finska skogen'],'sc14-goodnight-tower':['🌕','Spöket vinkar god natt'],
+ 'sc15-snowy-forest':['🌲','Den snöiga skogen – Peikkos dörr under granen'],'sc15-troll-door':['🚪','Peikkos runda dörr'],'sc15-troll-home':['🧌','Peikko hemma på stubben'],
+ 'sc15-backpack-button':['🎒','Ryggsäckens knapp är öppen'],'sc15-mouse-on-hat':['🐭','Musen på den randiga hatten'],'sc15-torn-pocket':['🧥','Hål i jackans ficka'],
+ 'sc15-tea-cake':['☕','Te och tårta under rötterna'],'sc15-santa-arrives':['🎅','Julgubben kommer med renen'],'sc15-reindeer':['🦌','Julgubbens gråa ren'],
+ 'sc15-elf-cap':['🧑‍🎄','Tomtenissens mössa med tofs'],'sc15-present':['🎁','Paketet med band och rosett'],'sc15-mountain-cave':['⛰️','Bergstrollet i grottan'],
+ 'sc15-forest-troll':['🥄','Skogstrollet med en blank sked'],'sc15-goodnight-hut':['✨','God natt under granen']};
+let stageCur=null,stageFlip=0;
+function stage14(n){if(!n||n===stageCur)return;stageCur=n;const box=$('#pm14 .st'),A=box.querySelectorAll('img'),ph=box.querySelector('.ph');stageFlip^=1;
+  const nxt=A[stageFlip],old=A[stageFlip^1];const show=()=>{ph.classList.remove('on');nxt.className='on kb'+(1+Math.floor(Math.random()*3));old.classList.remove('on')};
+  nxt.onload=show;nxt.onerror=()=>{const s=SC14[n]||['🖼️',n];ph.querySelector('.e').textContent=s[0];ph.querySelector('.t').textContent=s[1];ph.classList.add('on');A.forEach(i=>i.classList.remove('on'))};
+  nxt.src='img14/'+n+'.webp'}
+/* Siili's eight faces */
+const FACE14={talk:'siili-talk',laugh:'siili-laugh',curious:'siili-curious',scared:'siili-scared',amazed:'siili-amazed',proud:'siili-proud',sleepy:'siili-sleepy',confused:'siili-confused'};
+const FACE_E14={talk:'🦔',laugh:'😆',curious:'🤔',scared:'😱',amazed:'😮',proud:'😎',sleepy:'😴',confused:'😕'};
+let faceCur=null;
+function mood14(m){if(!FACE14[m]||m===faceCur)return;faceCur=m;const pc=$('#pm14 .pc.me'),im=pc.querySelector('img');pc.classList.remove('miss');pc.querySelector('.em').textContent=FACE_E14[m];
+  im.onerror=()=>pc.classList.add('miss');im.src='img14/'+FACE14[m]+'.webp'}
+{const _pl=play;const MAP={shake:'confused',happy:'laugh',jump:'proud',think:'curious',scared:'scared',present:'talk',point:'talk',talk:'talk',talk2:'talk',wave:'talk',idle:'talk',curl:'sleepy',yawn:'sleepy',sniff:'curious',nod:'proud',sad:'confused'};
+ play=function(n,...a){if(pmOn&&MAP[n])mood14(MAP[n]);return _pl(n,...a)}}
+/* the guest card */
+const GUEST14={ghost:['guest-ghost','img11/g-torni.webp','👻','Kummitus'],genie:['guest-genie','img11/g-pullo.webp','🧞','Pullon henki'],santa:['guest-santa','img11/joulupukki.webp','🎅','Joulupukki'],
+  elf:['guest-elf','img11/k-tonttu.webp','🧑‍🎄','Tonttu'],peikko:[null,'img11/peikko.webp','🧌','Peikko'],orava:[null,'img6/squirrel.webp','🐿️','Orava']};
+let guestCur=null;
+function guest14(g){const pc=$('#pm14 .pc.gu');guestCur=g;if(!g){pc.classList.remove('on');return}const G=GUEST14[g],im=pc.querySelector('img');pc.classList.remove('miss');
+  pc.querySelector('.em').textContent=G[2];pc.querySelector('.nm').textContent=G[3];
+  const fb=()=>{im.onerror=()=>pc.classList.add('miss');im.src=G[1]};im.onerror=fb;if(G[0])im.src='img14/'+G[0]+'.webp';else fb();pc.classList.add('on');sfx('rustle',.25)}
+/* who is talking: Siili, or the guest */
+function talk14(id,on){if(!pmOn)return;const g=/^k14-/.test(id)?'ghost':/^q14-/.test(id)?'orava':/^pk15-/.test(id)?'peikko':/^jp15-/.test(id)?'santa':null;
+  $('#pm14 .pc.me').classList.toggle('talk',on&&!g);$('#pm14 .pc.gu').classList.toggle('talk',on&&!!g&&g===guestCur)}
+{const _s0=say0;say0=function(id,o={}){const L=LINES[id];talk14(id,true);
+  if(L&&L.t){showSub(L.fi,L.sv,o.sub!==false);return sleep(AUTO?30:1200+L.fi.length*55).then(()=>{hideSub();talk14(id,false)})}
+  return _s0(id,o).then(v=>{talk14(id,false);return v})}}
+/* a panel over the picture for clouds, dice, letters and trolls */
+function pan14(html,q=false){const p=$('#pan14');if(!html){p.classList.remove('on');p.innerHTML='';p.dataset.q='';return p}p.innerHTML=html;p.dataset.q=q?'1':'';p.classList.add('on');return p}
+{const _qa=qActive;qActive=function(){return _qa()||$('#pan14').dataset.q==='1'}}
+function click14(sel,ok=()=>true){const els=[...$('#pan14').querySelectorAll(sel)];if(AUTO)return Promise.resolve(els.find(ok)||els[0]);
+  return new Promise(r=>els.forEach(e=>e.onclick=()=>r(e)))}
+async function toPic14(n,music='home'){ensure14();pmShow();stage14(n);mood14('talk');if(scene!==picS14)await goScene(picS14,()=>{},cam.position.clone(),camLook.clone(),music);else setMusic(music);pmLayout()}
+const pic14=(src,sz=92)=>`<img src="${src}.webp" alt="" style="width:${sz}px;height:${sz}px;object-fit:cover;border-radius:16px;display:block;margin:0 auto">`;
+const card14=(src,cap='')=>showPicSrc(src+'.webp',cap);
+function runs14(k){st.runs14??={};st.runs14[k]=(st.runs14[k]||0)+1;save();return st.runs14[k]}
+/* items not seen for longest first, so a replay brings new ones */
+function fresh14(key,list,n,id=x=>x.k||x){st.seen14??={};const S=st.seen14[key]??=[];const pick=[...shuffle(list.filter(x=>!S.includes(id(x)))),...shuffle(list.filter(x=>S.includes(id(x))))].slice(0,n);
+  for(const x of pick){const i=S.indexOf(id(x));if(i>=0)S.splice(i,1);S.push(id(x))}save();return pick}
+st.m14??={};st.r14??=[];
+function hit14(k,tries){st.m14[k]=(st.m14[k]||0)+(tries?0:1);if(!st.r14.includes(k))st.r14.push(k);save()}
+const POOL14={};const addR14=(k,f)=>{POOL14[k]=f};
+async function review14(n=3,also=[]){const keys=st.r14.filter(k=>POOL14[k]&&(!also.length||also.some(p=>k.startsWith(p)))).map(k=>POOL14[k]);
+  if(keys.length<3)return;showWord('Kertaus!','repetition',1500);await sleep(900);for(const f of shuffle(keys).slice(0,n))await f()}
+async function tell14(id,sc){if(sc)stage14(sc);await say(id);if(has6(id+'s'))await say(id+'s',{sub:false});await sleep(200)}
+const P14=(a,i)=>`p14${a}-${nn(i)}`,P15=(a,i)=>`p15${a}-${nn(i)}`;
+
+{const _f=window.__frame;window.__frame=()=>{if(pmOn&&!AUTO)return;_f()}}
+
+/* ================= Kapitel 14 · Koiran kuono – slottet (sidorna 68–71) ================= */
+const W14=[ // base, genitive, part, phrase, Swedish, picture, line numbers (pair, genitive, part)
+ {k:'koira',g:'koiran',p:'kuono',sv:'hund',sg:'hundens',sp:'nos',img:'img11/g-koira',l:5,lg:17,lp:29,sc:'sc14-courtyard-dog'},
+ {k:'kala',g:'kalan',p:'pyrstö',sv:'fisk',sg:'fiskens',sp:'stjärt',img:'img11/g-kala',l:6,lg:18,lp:30},
+ {k:'koulu',g:'koulun',p:'kello',sv:'skola',sg:'skolans',sp:'klocka',img:'img11/g-koulu',l:7,lg:19,lp:31,sc:'sc14-school-bell'},
+ {k:'auto',g:'auton',p:'ovi',sv:'bil',sg:'bilens',sp:'dörr',img:'img11/g-auto',l:8,lg:20,lp:32},
+ {k:'kani',g:'kanin',p:'korvat',sv:'kanin',sg:'kaninens',sp:'öron',img:'img11/g-kani',l:9,lg:21,lp:33},
+ {k:'orava',g:'oravan',p:'häntä',sv:'ekorre',sg:'ekorrens',sp:'svans',img:'img11/g-orava',l:10,lg:22,lp:34,sc:'sc14-squirrel-tail'},
+ {k:'pullo',g:'pullon',p:'henki',sv:'flaska',sg:'flaskans',sp:'ande',svp:'anden i flaskan',img:'img11/g-pullo',l:11,lg:23,lp:35,sc:'sc14-bottle-genie'},
+ {k:'linna',g:'linnan',p:'torni',sv:'slott',sg:'slottets',sp:'torn',img:'img11/g-linna',l:12,lg:24,lp:null,sc:'sc14-castle-dusk'},
+ {k:'torni',g:'tornin',p:'kummitus',sv:'torn',sg:'tornets',sp:'spöke',img:'img11/g-torni',l:13,lg:25,lp:36,sc:'sc14-ghost-awake'},
+ {k:'kissa',g:'kissan',p:'viikset',sv:'katt',sg:'kattens',sp:'morrhår',img:'img6/kissa',l:14,lg:26,lp:37,x:1},
+ {k:'talo',g:'talon',p:'ikkuna',sv:'hus',sg:'husets',sp:'fönster',img:'img11/h3-omakotitalo',l:15,lg:27,lp:38,x:1},
+ {k:'opettaja',g:'opettajan',p:'auto',sv:'lärare',sg:'lärarens',sp:'bil',img:'img11/g-auto',l:16,lg:28,lp:null,x:2}];
+const B14=W14.filter(w=>!w.x);
+const ph14=w=>w.g+' '+w.p,sph14=w=>w.svp||(w.sg+' '+w.sp);
+for(const w of W14){
+  addR14('g-'+w.k,async()=>{card14(w.img);const t=await typeIt([w.g],`${w.sv} → ${w.sg}. Skriv på finska: ${w.k} → …`);hidePic();showWord(w.g,w.sg,1200);hit14('g-'+w.k,t);addPaws(t?1:2)});
+  addR14('p-'+w.k,async()=>{card14(w.img);const t=await mc11(shuffle([{t:ph14(w),ok:true},{t:w.k+' '+w.p},{t:rnd(W14.filter(x=>x!==w)).g+' '+w.p}]),{q:'Vems? Välj rätt:'});hidePic();showWord(ph14(w),sph14(w),1300);hit14('p-'+w.k,t);addPaws(t?1:2)})}
+
+/* Part 1 · Linnan portilla */
+async function c14Gate(){const r=runs14('14-1');await toPic14('sc14-castle-dusk','search');play('wave');await say(P14('a',0));play('point');await say(P14('a',1));
+  stage14('sc14-ghost-sleeping');play('scared');await say(P14('a',2));stage14('sc14-courtyard-dog');play('think');await say(P14('a',3));play('happy');await say(P14('a',4));
+  ask('Lyssna och titta: ordet får ett N.');await sleep(1600);ask('');
+  const list=r===1?B14:shuffle(W14.filter(w=>!w.x||w.x<=r-1));
+  for(const w of list){if(w.sc)stage14(w.sc);card14(w.img);await say(P14('a',w.l));showWord(w.k+' → '+ph14(w),w.sv+' → '+sph14(w),1700);await sleep(700);hidePic()}
+  stage14('sc14-portrait-hall');
+  // check: picture -> the right phrase
+  for(const w of fresh14('14-1p',list,5)){card14(w.img);const t=await mc11(shuffle([{t:ph14(w),ok:true},{t:w.k+' '+w.p},{t:rnd(W14.filter(x=>x!==w&&x.p!==w.p)).g+' '+w.p}]),{q:'Vilket är rätt?'});
+    hidePic();await say(P14('a',w.l),{sub:false});hit14('p-'+w.k,t);addPaws(t?1:3)}
+  // write the N yourself
+  for(const w of fresh14('14-1g',list,3)){card14(w.img);const t=await typeIt([w.g],`Lägg till N: ${w.k} → …  (${w.sg})`);hidePic();showWord(w.g,w.sg,1200);hit14('g-'+w.k,t);addPaws(t?1:3)}
+  if(r>=2){ // the second time: listen to the owner, find the picture
+    ask('Lyssna! Vems är det?');await sleep(900);
+    for(const w of fresh14('14-1l',W14.filter(w=>w.x!==2),4)){await rep11(()=>say(P14('a',w.lg),{sub:false}));
+      const t=await mc11(shuffle([w,...shuffle(W14.filter(x=>x!==w&&x.x!==2)).slice(0,2)]).map(x=>({t:'',e:pic14(x.img),ok:x===w})),{onWrong:()=>say(P14('a',w.lg),{sub:false})});unrep11();showWord(w.g,w.sg,1100);addPaws(t?1:3)}}
+  if(r>=3){ // the third time: build the phrase from Swedish
+    for(const w of fresh14('14-1t',W14,3)){const t=await typeIt([ph14(w)],`Skriv på finska: ${sph14(w)}`);showWord(ph14(w),sph14(w),1400);hit14('p-'+w.k,t);addPaws(t?1:3)}}
+  stage14('sc14-ghost-sleeping');play('think');await tell14('p14f-00');await tell14('p14f-01');await praise()}
+
+/* Part 2 · Pilvet – both forms, the clouds get their colour */
+const CLOUDC14=['#7fb8e6','#f2a65a','#9ccc65','#f48fb1','#b39ddb','#ffd54f','#4db6ac','#e57373','#90a4ae','#a1887f','#81c784','#64b5f6'];
+async function c14Clouds(){const r=runs14('14-2');await toPic14('sc14-portrait-hall','home');await review14();
+  let list=r===1?shuffle(B14):r===2?shuffle([...shuffle(B14).slice(0,7),...W14.filter(w=>w.x===1)]):shuffle(W14);
+  const draw=k=>pan14(`<div class="cl">${list.map((w,i)=>`<div class="cloud ${i===k?'cur':''} ${i<k?'ok':''}" style="${i<k?'background:'+CLOUDC14[i%CLOUDC14.length]:''}">${w.sv}, ${w.sg}</div>`).join('')}</div>`,true);
+  draw(0);play('present');await say(P14('a',44));
+  for(let i=0;i<list.length;i++){const w=list[i];draw(i);
+    let t=await typeIt([w.k],`${w.sv} – skriv ordet på finska`);hit14('k-'+w.k,t);addPaws(t?1:2);
+    const t2=await typeIt([w.g],`… och ${w.sg}?`);hit14('g-'+w.k,t2);addPaws(t2?1:2);
+    if(r>=3&&i%3===2){const t3=await typeIt([ph14(w)],`Hela uttrycket: ${sph14(w)}`);hit14('p-'+w.k,t3);addPaws(t3?1:2)}
+    draw(i+1);sfx('right',.3);await say(P14('a',w.l),{sub:false});if(i===0||i===list.length-1||Math.random()<.25){play('happy');await say(P14('a',45))}}
+  play('jump');await say(P14('a',46));await sleep(800);pan14();
+  // the parts of the animals
+  stage14('sc14-courtyard-dog');
+  for(const [i,w] of fresh14('14-2q',W14.filter(w=>[29,33,34,30].includes(w.lp)),2).entries()){card14(w.img);await say(P14('a',[40,42,41,43][[29,33,34,30].indexOf(w.lp)]),{sub:false});
+    const t=await mc11(shuffle([{t:`Se on ${w.g} ${w.p}.`,ok:true},{t:`Se on ${w.k} ${w.p}.`},{t:`Se on ${rnd(B14.filter(x=>x!==w)).g} ${w.p}.`}]));hidePic();addPaws(t?1:3)}
+  await praise()}
+
+/* Part 3 · Ympyröi – which sentences tell whose? */
+const YMP14=[[0,0],[1,0],[2,1],[3,1],[4,1],[5,0],[6,1],[7,1],[8,0],[9,1],[10,1,1],[11,0,1],[12,1,1],[13,0,1],[14,1,1],[15,0,1]]; // line, whose?, new
+const BUILD14=[[20,['Oravan','häntä','on','kaunis.'],'Ekorrens svans är vacker.'],[10,['Koiran','lelu','on','punainen.'],'Hundens leksak är röd.'],[12,['Kanin','korvat','ovat','pitkät.'],'Kaninens öron är långa.'],
+  [23,['Kissan','viikset','ovat','valkoiset.'],'Kattens morrhår är vita.'],[25,['Linnan','torni','on','korkea.'],'Slottets torn är högt.'],[26,['Opettajan','auto','on','uusi.'],'Lärarens bil är ny.']];
+async function c14Ymp(){const r=runs14('14-3');await toPic14('sc14-portrait-hall','search');await review14();
+  ask('Vems-meningar har ett N: Eetin skuutti = Eetis sparkcykel.');await sleep(2400);ask('');
+  const pool=YMP14.filter(x=>r>=2||!x[2]),yes=pool.filter(x=>x[1]),no=pool.filter(x=>!x[1]);
+  for(const y of fresh14('14-3',yes,r>=3?5:4,x=>x[0])){const opts=shuffle([y,...shuffle(no).slice(0,2)]);
+    const t=await mc11(opts.map(x=>({t:LINES[P14('b',x[0])]?.fi||'',ok:x===y})),{q:'Vilken mening säger vems något är?'});await say(P14('b',y[0]));addPaws(t?1:3)}
+  // and whose is it?
+  for(const [l,ok,alt] of fresh14('14-3w',[[2,'Eetin',['Eeti','Leon']],[3,'Larin',['Lari','Hopsun']],[4,'Hopsun',['Hopsu','Eetin']],[7,'Leon',['Leo','Larin']],[6,'opettajan',['opettaja','koiran']],[9,'Vilman ja Vallun',['Vilma ja Vallu','Leon ja Larin']]],3,x=>x[0])){
+    await say(P14('b',l),{sub:false});const t=await mc11(shuffle([{t:ok,ok:true},...alt.map(a=>({t:a}))]),{q:'Kenen? Vems?'});addPaws(t?1:3)}
+  // build the sentence
+  for(const [l,W,sv] of fresh14('14-3b',BUILD14.filter((b,i)=>r>=2||i<3),2,x=>x[0])){const t=await order11(W,'Bygg meningen: '+sv);await say(P14('b',l),{sub:false});addPaws(t?1:3)}
+  if(r>=2){const [l,W,sv]=rnd(BUILD14);const t=await typeIt([W.join(' ')],'Skriv hela meningen på finska: '+sv);showWord(W.join(' '),sv,1600);addPaws(t?1:3)}
+  await praise()}
+
+/* Part 4 · Kuuntele ja kirjoita – the missing word (page 70) */
+const GAP14=[{l:16,pre:'',w:'Kenen',sv:'vems',post:'tämä on?',sc:'sc14-whose-table'},{l:17,pre:'Se on',w:'koiran',sv:'hundens',post:'lelu.',sc:'sc14-dog-toy'},
+ {l:18,pre:'Katso,',w:'tornin',sv:'tornets',post:'kummitus herää!',sc:'sc14-ghost-awake'},{l:19,pre:'Nyt',w:'koulun',sv:'skolans',post:'kello soi, tule, tunti alkaa!',sc:'sc14-school-bell'},
+ {l:20,pre:'',w:'Oravan',sv:'ekorrens',post:'häntä on kaunis.',sc:'sc14-squirrel-tail'},{l:21,pre:'En näe mitään!',w:'Auton',sv:'bilens',post:'ikkuna on likainen!',sc:'sc14-dirty-car'},
+ {l:22,pre:'',w:'Pullon',sv:'flaskans',post:'henki asuu pullossa.',sc:'sc14-bottle-genie',x:1},{l:23,pre:'',w:'Kissan',sv:'kattens',post:'viikset ovat valkoiset.',sc:'sc14-portrait-hall',x:1},
+ {l:24,pre:'',w:'Talon',sv:'husets',post:'ikkuna on auki.',sc:'sc14-courtyard-dog',x:1},{l:25,pre:'',w:'Linnan',sv:'slottets',post:'torni on korkea.',sc:'sc14-castle-dusk',x:1},
+ {l:26,pre:'',w:'Opettajan',sv:'lärarens',post:'auto on uusi.',sc:'sc14-school-bell',x:1}];
+async function c14Listen(){const r=runs14('14-4');await toPic14('sc14-whose-table','home');await review14();
+  const list=r===1?GAP14.filter(g=>!g.x):shuffle([...GAP14.filter(g=>!g.x),...fresh14('14-4x',GAP14.filter(g=>g.x),r>=3?5:3,x=>x.l)]);
+  for(const g of list){stage14(g.sc);ask('Lyssna och skriv ordet som saknas');await rep11(()=>say(P14('b',g.l),{sub:false}));
+    const hint=r>=3?'':` (${g.sv})`;const t=await typeIt([g.w],`${g.pre} ____${hint} ${g.post}`.trim());unrep11();ask('');
+    await say(P14('b',g.l));hit14('gap-'+g.l,t);addPaws(t?1:3)}
+  await praise()}
+
+/* Part 5 · Noppapeli against Orava (page 70) */
+const DICE14=[['koira','pullo','torni','linna','kala','auto'],['kani','orava','koulu','kissa','talo','pullo'],['torni','kala','kani','koulu','koira','orava']];
+const DIEF=['⚀','⚁','⚂','⚃','⚄','⚅'];
+async function c14Dice(){const r=runs14('14-5');await toPic14('sc14-dice-game','search');guest14('orava');
+  const board=DICE14[(r-1)%DICE14.length].map(k=>W14.find(w=>w.k===k));const me=new Set(),or=new Set();
+  const draw=(face='🎲',roll=false,btn=true)=>pan14(`<div class="score"><span>Saga ${me.size}/6</span><span>Orava ${or.size}/6</span></div><div class="tiles">${board.map((w,i)=>`<div class="tile ${me.has(i)?'me':''} ${or.has(i)?'or':''}"><div class="d">${DIEF[i]}</div><img src="${w.img}.webp" alt="">${me.has(i)?'<div class="who">💚</div>':''}${or.has(i)&&!me.has(i)?'<div class="who">🐿️</div>':''}</div>`).join('')}</div>
+    <div class="die ${roll?'roll':''}">${face}</div><br>${btn?'<button class="btn" id="kasta14">Kasta tärningen</button>':''}`,true);
+  draw();play('present');await say(P14('b',27));
+  const roll=async(pref)=>{draw('🎲',true,false);sfx('rustle',.3);await sleep(AUTO?10:900);let n=Math.floor(Math.random()*6);if(pref&&Math.random()<.65){const free=[0,1,2,3,4,5].filter(i=>!pref.has(i));if(free.length)n=rnd(free)}draw(DIEF[n],false,false);await say(P14('b',28+n),{sub:false});return n};
+  let turn=0,lastOr=0;
+  while(me.size<6&&or.size<6&&turn<40){turn++;
+    // Saga
+    draw();await click14('#kasta14');const n=await roll(me);const w=board[n];
+    if(me.has(n)){ask('Den är redan din! Orava får kasta.');await sleep(1400);ask('')}
+    else{const t=await typeIt([w.k+' '+w.g,w.k+', '+w.g],`Säg båda formerna: ${w.sv}, ${w.sg} → … (t.ex. pullo pullon)`);me.add(n);draw(DIEF[n],false,false);sfx('right',.3);await say(P14('a',w.l),{sub:false});hit14('g-'+w.k,t);addPaws(t?1:2)}
+    if(me.size>=6)break;
+    // Orava
+    await sleep(500);if(turn===1){await say('q14-03')}
+    const m=await roll(null);if(!or.has(m)){or.add(m);
+      if(Math.random()<.5&&turn-lastOr>1){lastOr=turn;await say(rnd(['q14-01','q14-02','q14-04','q14-07']))}else await say(P14('a',board[m].l),{sub:false})}
+    else if(turn%3===0)await say('q14-00');
+    draw();await say(P14('b',36))}
+  draw('🏆',false,false);
+  if(me.size>=or.size){play('jump');await say(P14('b',34));await say('q14-05')}else{play('happy');await say('q14-06');await say(P14('b',35))}
+  pan14();guest14(null);await praise()}
+
+/* Part 6 · Tornin kummitus */
+const RIDDLE14=[{l:7,a:'kanin',o:['kalan','oravan'],w:'kani'},{l:8,a:'kalan',o:['kanin','koiran'],w:'kala'},{l:9,a:'oravan',o:['kissan','kalan'],w:'orava'},
+  {l:10,a:'auton',o:['talon','koulun'],w:'auto'},{l:11,a:'koiran',o:['kissan','kanin'],w:'koira'},{l:17,a:'koulun',o:['linnan','auton'],w:'koulu'}];
+async function c14Ghost(){const r=runs14('14-6');await toPic14('sc14-tower-stairs','search');await review14();
+  play('think');ask('Uppför trappan … tyst!');await sleep(1600);ask('');stage14('sc14-ghost-sleeping');play('scared');await say(P14('a',2));
+  // wake the ghost: knock on the door three times
+  pan14(`<div class="kop" id="kop14"></div><div class="door" id="door14"></div><br><button class="btn alt" id="dummy14" style="display:none"></button>`,true);ask('Knacka tre gånger på dörren!');
+  for(let i=0;i<3;i++){const d=await click14('#door14');d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit');sfx('door',.35);$('#kop14').textContent='KOP!'.repeat(i+1).replace(/!/g,'! ');await sleep(250)}
+  ask('');pan14();stage14('sc14-ghost-awake');guest14('ghost');await say('k14-00');await say('k14-01');play('scared');await sleep(400);await say('k14-02');play('happy');await say('k14-16');
+  // the bottle
+  stage14('sc14-bottle-genie');await say('k14-03');let t=await mc11(shuffle([{t:'Se on pullon henki!',ok:true},{t:'Se on pullo henki!'},{t:'Se on pullon kummitus!'}]),{q:'Kummitus frågar – svara!'});addPaws(t?1:3);
+  guest14('genie');await sleep(900);guest14('ghost');await say('k14-04');
+  // riddles – new ones each time
+  stage14('sc14-ghost-awake');
+  for(const q of fresh14('14-6r',RIDDLE14,r>=3?4:3,x=>x.l)){await say('k14-'+nn(q.l),{sub:r===1});const w=W14.find(x=>x.k===q.w);
+    t=await mc11(shuffle([{t:q.a,ok:true},...q.o.map(o=>({t:o}))]),{q:'Gåta! Vems?',onWrong:async()=>{await say('k14-'+nn(q.l),{sub:true})}});
+    card14(w.img);await say(rnd(['k14-12','k14-13']));await say(P14('a',w.l),{sub:false});hidePic();hit14('g-'+w.k,t);addPaws(t?1:3)}
+  // whose things are on the table?
+  stage14('sc14-whose-table');
+  const THINGS=[['🦴','koiran','ett ben'],['🥕','kanin','en morot'],['🥜','oravan','nötter'],['🐟','kalan','fiskmat'],['🔔','koulun','en klocka'],['🍾','pullon','en kork']];
+  for(const [e,g,sv] of fresh14('14-6t',THINGS,r>=2?3:2,x=>x[1])){const tt=await typeIt([g],`${e} Kenen? Det är ${sv}. Vems? Skriv på finska (med N)`);showWord(g,'',1000);addPaws(tt?1:3)}
+  if(r>=2){stage14('sc14-courtyard-dog');guest14('ghost');play('scared');await say('k14-06');play('happy');await tell14('p14f-02','sc14-courtyard-dog')}
+  if(r>=3){stage14('sc14-ghost-awake');await say('k14-15');ask('Ett spöke till i källaren? Det får vi kanske se en annan dag …');await sleep(2200);ask('')}
+  stage14('sc14-ghost-sleeping');await say('k14-14');guest14(null);play('curl');await praise()}
+
+/* Part 7 · Lisää! – the quiz (page 71), more questions each time */
+const QUIZ14=[{l:38,a:44,ok:'punainen',o:['ruskea','keltainen']},{l:39,a:45,ok:'sininen ja valkoinen',o:['sininen ja harmaa','sininen ja musta'],pic:'img11/k-lippu'},
+ {l:40,a:46,ok:'Iines Ankka',o:['Iisa Ankka','Iiris Ankka']},{l:41,a:47,ok:'karhu',o:['susi','kettu'],sc:'sc14-bear-forest'},{l:42,a:48,ok:'Hessu Hopo',o:['Hessu Hupu','Hessu Höpö']},
+ {l:43,a:49,ok:'Ruotsi, Norja ja Venäjä',o:['Ruotsi, Venäjä ja Tanska','Ruotsi, Islanti ja Norja']},
+ {l:50,a:51,ok:'Helsinki',o:['Turku','Tampere'],x:2},{l:52,a:53,ok:'Tukholma',o:['Göteborg','Uppsala'],x:2},{l:54,a:55,ok:'Korvatunturilla',o:['Helsingissä','Tukholmassa'],x:2},
+ {l:56,a:57,ok:'kielo',o:['ruusu','voikukka'],x:3},{l:58,a:59,ok:'hunaja',o:['pizza','jäätelö'],x:3,sc:'sc14-bear-forest'}];
+async function c14Quiz(){const r=runs14('14-7');await toPic14('sc14-portrait-hall','home');await review14();
+  const pool=QUIZ14.filter(q=>!q.x||q.x<=r);const list=r===1?shuffle(pool):fresh14('14-7',pool,7,x=>x.l);
+  for(const q of list){stage14(q.sc||rnd(['sc14-portrait-hall','sc14-castle-dusk','sc14-dice-game']));if(q.pic)card14(q.pic);
+    await say(P14('b',q.l));const t=await mc11(shuffle([{t:q.ok,ok:true},...q.o.map(o=>({t:o}))]));hidePic();play('happy');await say(P14('b',q.a));addPaws(t?1:3)}
+  // Suomi -> Suomen: the country also gets an N
+  stage14('sc14-castle-dusk');ask('Suomi → Suomen lippu (Finlands flagga). Landet får också ett N!');await sleep(2600);ask('');
+  let t=await typeIt(['suomen','suomen lippu'],'Finlands flagga = … lippu');showWord('Suomen lippu','Finlands flagga',1300);addPaws(t?1:3);
+  t=await typeIt(['ruotsin','ruotsin pääkaupunki'],'Sveriges huvudstad = … pääkaupunki (Ruotsi)');showWord('Ruotsin pääkaupunki','Sveriges huvudstad',1300);addPaws(t?1:3);
+  if(r>=2){t=await typeIt(['norjan','norjan lippu'],'Norges flagga = … lippu (Norja)');showWord('Norjan lippu','Norges flagga',1300);addPaws(t?1:3)}
+  await praise()}
+
+/* Part 8 · Siili kertoo, Kotona, Siili skriver svenska */
+async function c14Home(){const r=runs14('14-8');await toPic14('sc14-castle-dusk','evening');await review14();
+  const TELL=[[3,'sc14-bottle-genie'],[4,'sc14-portrait-hall'],[5,'sc14-squirrel-tail'],[6,'sc14-portrait-hall'],[7,'sc14-school-bell'],[8,'sc14-dirty-car'],[2,'sc14-courtyard-dog']];
+  for(const [i,sc] of fresh14('14-8t',TELL,3,x=>x[0])){play(rnd(['happy','think','present']));await tell14('p14f-'+nn(i),sc);
+    if(i===4){const t=await mc11(shuffle([{t:'kanin korvat',ok:true},{t:'kalan pyrstö'},{t:'koiran kuono'}]),{q:'Vad hör allt – till och med det du tänker?'});addPaws(t?1:3)}
+    if(i===6){const t=await mc11(shuffle([{t:'airo',e:'🚣',ok:true},{t:'kello',e:'🔔'},{t:'ovi',e:'🚪'}]),{q:'Fiskens stjärt är som en …'});addPaws(t?1:3)}}
+  // Kotona (page 71): write in Finnish
+  stage14('sc14-whose-table');
+  const KOT=[W14[0],W14[2],W14[3],W14[5],W14[7],W14[8]];
+  for(const w of (r===1?KOT:fresh14('14-8k',W14,6))){const t=await typeIt([ph14(w)],'Skriv på finska: '+sph14(w));showWord(ph14(w),sph14(w),1400);hit14('p-'+w.k,t);addPaws(t?1:3)}
+  // Siili writes Swedish with a Finnish N
+  stage14('sc14-portrait-hall');play('think');await say(P14('b',37));
+  const SV=[['Hunden nos','Hundens nos','Hund nos'],['Skolan klocka','Skolans klocka','Skola klocka'],['Ekorren svans','Ekorrens svans','Ekorre svans'],['Bilen dörr','Bilens dörr','Bil dörr'],['Kattan morrhår','Kattens morrhår','Katt morrhår']];
+  for(const [wrong,ok,no] of fresh14('14-8s',SV,2,x=>x[1])){showWord(wrong,'Siili skrev …',2400);await sleep(1600);const t=await mc11(shuffle([{t:ok,ok:true},{t:wrong},{t:no}]),{q:'Siili satte ett finskt N. Vad är rätt på svenska?'});addPaws(t?1:3)}
+  ask('Svenska: S. Finska: N. Siili säger att svenskan väser som en orm!');await sleep(2400);ask('');await praise()}
+
+/* Part 9 · Koe – the test, then good night */
+async function c14Test(){await toPic14('sc14-castle-dusk','search');showWord('Koe!','prov',1700);await sleep(1100);
+  const Q=[];
+  for(const w of shuffle(W14.filter(w=>w.x!==2)).slice(0,5))Q.push({k:'g-'+w.k,f:async()=>{card14(w.img);const t=await typeIt([w.g],`${w.k} → … (${w.sg})`);hidePic();return t},ok:()=>showWord(w.g,w.sg,1100)});
+  for(const w of shuffle(B14).slice(0,4))Q.push({k:'p-'+w.k,f:()=>typeIt([ph14(w)],'Skriv på finska: '+sph14(w)),ok:()=>showWord(ph14(w),sph14(w),1200)});
+  for(const w of shuffle(B14).slice(0,3))Q.push({k:'l-'+w.k,f:async()=>{ask('Lyssna! Vems?');await say(P14('a',w.lg),{sub:false});const t=await mc11(shuffle([w,...shuffle(B14.filter(x=>x!==w)).slice(0,2)]).map(x=>({t:'',e:pic14(x.img),ok:x===w})),{onWrong:()=>say(P14('a',w.lg),{sub:false})});ask('');return t},ok:()=>showWord(w.g,w.sg,1000)});
+  Q.push({k:'kenen',f:()=>typeIt(['kenen'],'Vems? på finska'),ok:()=>showWord('Kenen?','Vems?',1100)});
+  const need={};Q.forEach(q=>need[q.k]=2);const queue=shuffle(Q.concat(shuffle(Q)));let right=0;
+  while(queue.length){const q=queue.shift();if(need[q.k]<=0)continue;stage14(rnd(['sc14-castle-dusk','sc14-portrait-hall','sc14-dice-game','sc14-whose-table']));const tt=await q.f();q.ok();
+    if(tt){sfx('wrong',.3);queue.splice(Math.min(3,queue.length),0,q);addPaws(1)}else{need[q.k]--;right++;addPaws(2)}hit14(q.k,tt)}
+  showWord(`${right} rätt på första försöket!`,'',2600);await praise();
+  setMusic('evening');stage14('sc14-goodnight-tower');guest14('ghost');await say('k14-14');play('happy');await tell14('p14f-09');guest14(null);play('curl');
+  ask('Hyvää yötä, linna!');await sleep(1600);ask('');await sticker11(14)}
+
+const PARTS14=[{n:'Linnan portilla',d:'Ordet får ett N',f:c14Gate},{n:'Pilvet',d:'Båda formerna',f:c14Clouds},{n:'Ympyröi',d:'Vems-meningarna',f:c14Ymp},
+  {n:'Kuuntele ja kirjoita',d:'Ordet som saknas',f:c14Listen},{n:'Noppapeli',d:'Tärningsspel mot Orava',f:c14Dice},{n:'Tornin kummitus',d:'Spöket och gåtorna',f:c14Ghost},
+  {n:'Lisää!',d:'Frågesport om Finland',f:c14Quiz},{n:'Kotona',d:'Siili berättar och skriver',f:c14Home},{n:'Koe',d:'Provet och klistermärket',f:c14Test}];
+CHS.push({n:'14 · Koiran kuono',h:'Koiran kuono',sub:'Kapitel 14 · Slottet',P:PARTS14,key:'done14',pm:1});st.done14??=[];
+
+/* ================= Kapitel 15 · Kop kop kop! – Peikkos hem under granen (sidorna 72–75) =================
+   KoPuTa: a double K, P or T loses one letter in the second form (peikko -> peikon). LL, NN, SS stay. */
+const K15=[ // base, second form, Swedish, picture, line (pair line, or base/genitive lines)
+ {k:'peikko',g:'peikon',sv:'troll',img:'img11/peikko',pl:9},{k:'reppu',g:'repun',sv:'ryggsäck',img:'img11/k-reppu',pl:10},{k:'nappi',g:'napin',sv:'knapp',img:'img11/k-nappi',pl:11},
+ {k:'hattu',g:'hatun',sv:'hatt',img:'img11/k-hattu',pl:12},{k:'takki',g:'takin',sv:'jacka',img:'img11/k-takki',bl:27},{k:'kuppi',g:'kupin',sv:'kopp',img:'img2/kuppi',bl:29},
+ {k:'katto',g:'katon',sv:'tak',img:'img11/k-katto',bl:31},{k:'laukku',g:'laukun',sv:'väska',img:'img11/k-laukku',bl:33},{k:'tonttu',g:'tontun',sv:'tomtenisse',img:'img11/k-tonttu',bl:35},
+ {k:'lippu',g:'lipun',sv:'flagga',img:'img11/k-lippu',bl:37},{k:'kakku',g:'kakun',sv:'tårta',img:'img6/kakku',bl:39},
+ {k:'matto',g:'maton',sv:'matta',img:'img6/matto',pl:42,w:1},{k:'kukka',g:'kukan',sv:'blomma',img:'img6/kukka',pl:43,w:1},{k:'raketti',g:'raketin',sv:'raket',img:'img6/raketti',pl:44,w:1},
+ {k:'lappu',g:'lapun',sv:'lapp',img:'img11/k-lappu',pl:45,w:1},{k:'sukka',g:'sukan',sv:'strumpa',img:'img2/sukka',pl:46,w:1},{k:'tutti',g:'tutin',sv:'napp',img:'img11/k-tutti',pl:47,w:1},
+ {k:'mekko',g:'mekon',sv:'klänning',img:'img11/k-mekko',pl:48,w:1},{k:'lakki',g:'lakin',sv:'mössa',img:'img11/k-lakki',pl:49,x:1},{k:'paketti',g:'paketin',sv:'paket',img:'img6/paketti',pl:50,x:1},
+ {k:'rusetti',g:'rusetin',sv:'rosett',img:'img11/k-rusetti',pl:51,x:1}];
+const NOK15=[{k:'hiiri',g:'hiiren',sv:'mus',img:'img11/k-hiiri',pl:13},{k:'tasku',g:'taskun',sv:'ficka',img:'img11/k-tasku',pl:14},
+ ...['koira','kala','kani','orava','pullo','linna','kissa','auto','koulu','talo','torni'].map(k=>{const w=W14.find(x=>x.k===k);return {k,g:w.g,sv:w.sv,img:w.img,l14:w.l}})];
+const sayPair15=w=>w.pl?say(P15('a',w.pl),{sub:false}):w.bl?say(P15('a',w.bl+1),{sub:false}):w.l14?say(P14('a',w.l14),{sub:false}):Promise.resolve();
+const dbl15=w=>{const m=w.k.match(/(kk|pp|tt)/);return m?m.index:-1};
+for(const w of K15){addR14('kg-'+w.k,async()=>{card14(w.img);const t=await typeIt([w.g],`Andra formen: ${w.k} → … (kom ihåg KoPuTa)`);hidePic();showWord(w.k+' → '+w.g,w.sv,1200);hit14('kg-'+w.k,t);addPaws(t?1:2)})}
+for(const w of NOK15.slice(0,2))addR14('kg-'+w.k,async()=>{card14(w.img);const t=await typeIt([w.g],`Andra formen: ${w.k} → …`);hidePic();showWord(w.k+' → '+w.g,w.sv,1200);hit14('kg-'+w.k,t);addPaws(t?1:2)});
+
+/* Part 1 · Kop kop kop! */
+async function c15Door(){const r=runs15('1');await toPic14('sc15-snowy-forest','evening');await review14(2,['g-','p-']);
+  play('think');await say(P15('a',0));stage14('sc15-troll-door');play('happy');await say(P15('a',1));
+  pan14(`<div class="kop" id="kop14"></div><div class="door" id="door14"></div>`,true);ask('Knacka på Peikkos dörr: kop kop kop!');
+  for(let i=0;i<3;i++){const d=await click14('#door14');d.classList.remove('hit');void d.offsetWidth;d.classList.add('hit');sfx('door',.4);$('#kop14').textContent=['KOP!','KOP! KOP!','KOP! KOP! KOP!'][i];await sleep(200)}
+  ask('');pan14();guest14('peikko');await say('pk15-00');await say('pk15-01');stage14('sc15-troll-home');play('happy');await say(P15('a',2));
+  // the text on page 72, sentence by sentence
+  const BOOK=[[3,'sc15-troll-home',null],[4,'sc15-backpack-button','pk15-02'],[5,'sc15-backpack-button','pk15-03'],[6,'sc15-torn-pocket',null],[7,'sc15-mouse-on-hat','pk15-04'],[8,'sc15-torn-pocket','pk15-05']];
+  for(const [l,sc,pk] of BOOK){stage14(sc);await say(P15('a',l));if(pk&&(r===1||Math.random()<.6))await say(pk);await sleep(200)}
+  // the words, both forms
+  stage14('sc15-troll-home');
+  for(const i of[9,10,11,12,13,14]){const w=[...K15,...NOK15].find(x=>x.pl===i);card14(w.img);await say(P15('a',i));showWord(w.k+', '+w.g,w.sv,1300);await sleep(400);hidePic()}
+  for(const [i,fi,sv,img] of[[15,'kotona','hemma',null],[16,'auki','öppen','img11/k-reppu'],[17,'ruudullinen','rutig','img11/k-takki'],[18,'raidallinen','randig','img11/k-hattu']]){if(img)card14(img);await say(P15('a',i));showWord(fi,sv,1200);await sleep(300);hidePic()}
+  // check: picture -> word
+  for(const w of fresh14('15-1',[...K15.slice(0,4),...NOK15.slice(0,2)],4)){card14(w.img);const t=await mc11(shuffle([{t:w.k,ok:true},...shuffle([...K15.slice(0,4),...NOK15.slice(0,2)].filter(x=>x!==w)).slice(0,2).map(x=>({t:x.k}))]),{q:'Mikä se on?'});hidePic();addPaws(t?1:3)}
+  let t=await mc11(shuffle([{t:'raidallinen',e:'〰️',ok:true},{t:'ruudullinen',e:'▦'}]),{q:'Peikon hattu on …'});addPaws(t?1:3);
+  t=await mc11(shuffle([{t:'ruudullinen',e:'▦',ok:true},{t:'raidallinen',e:'〰️'}]),{q:'Peikon takki on …'});addPaws(t?1:3);
+  t=await typeIt(['auki'],'Repun nappi on … (öppen)');showWord('auki','öppen',1100);addPaws(t?1:3);
+  if(r>=2){ // the second time: what did the text say?
+    for(const [q,ok,o] of fresh14('15-1q',[['Missä Peikko on?','kotona',['koulussa','metsässä']],['Millainen Peikon reppu on?','ruskea ja harmaa',['punainen ja valkoinen','sininen ja musta']],
+      ['Mikä on hatun päällä?','hiiri',['kissa','orava']],['Mikä on rikki?','takin tasku',['repun nappi','Peikon hattu']]],3,x=>x[0])){const tt=await mc11(shuffle([{t:ok,ok:true},...o.map(x=>({t:x}))]),{q});addPaws(tt?1:3)}}
+  if(r>=3){const tt=await order11(['Hatun','päällä','on','hiiri.'],'Bygg meningen: Det är en mus på hatten.');await say(P15('a',7),{sub:false});addPaws(tt?1:3)}
+  await tell14('p15f-00','sc15-snowy-forest');stage14('sc15-mouse-on-hat');await tell14('p15f-01');guest14(null);await praise()}
+function runs15(k){return runs14('15-'+k)}
+
+/* Part 2 · Etsivä: KoPuTa – knock a letter away */
+function word15(w,stage){const letters=[...w.k];return `<div class="kop" id="kop15"></div><div class="wordk" id="wk15">${letters.map((c,i)=>`<span data-i="${i}" class="${/[kpt]/.test(c)&&letters[i+1]===c||/[kpt]/.test(c)&&letters[i-1]===c?'k':''}">${c}</span>`).join('')}</div>
+  ${stage==='no'?'<button class="btn alt" id="nokop15">Ingen kop!</button>':''}`}
+async function knock15(w,{allowNo=false}={}){const d=dbl15(w);pan14(word15(w,allowNo?'no':''),true);
+  const ok=e=>d>=0?(+e.dataset?.i===d||+e.dataset?.i===d+1):e.id==='nokop15';
+  let tries=0;for(;;){const e=await click14(allowNo?'#wk15 span,#nokop15':'#wk15 span',ok);
+    if(ok(e))break;tries++;sfx('wrong',.35);e.classList.remove('bad');void e.offsetWidth;e.classList.add('bad');ask(d>=0?'Leta efter två likadana: KK, PP eller TT.':'Här finns inget KK, PP eller TT!')}
+  ask('');if(d>=0){const sp=$('#wk15').children;sp[d+1].classList.add('fall');sfx('door',.4);$('#kop15').textContent='KOP!';await sleep(AUTO?10:650);
+    $('#wk15').innerHTML=[...w.g].map(c=>`<span class="${c==='n'?'':''}">${c}</span>`).join('');const last=$('#wk15').lastElementChild;last.classList.add('n')}
+  else{$('#kop15').textContent='—';$('#wk15').insertAdjacentHTML('beforeend','<span class="n">n</span>')}
+  await sleep(AUTO?10:700);return tries}
+async function c15Kop(){const r=runs15('2');await toPic14('sc15-troll-door','search');await review14();guest14('peikko');
+  play('think');await say(P15('a',19));
+  // the detective's three pairs
+  for(const [w,l] of[[K15[0],20],[K15[1],21],[K15[3],22]]){pan14(word15(w),false);await say(P15('a',l));
+    const sp=$('#wk15').children,d=dbl15(w);sp[d+1].classList.add('fall');sfx('door',.4);$('#kop15').textContent='KOP!';await sleep(AUTO?10:700);
+    $('#wk15').innerHTML=[...w.g].map(c=>`<span>${c}</span>`).join('');$('#wk15').lastElementChild.classList.add('n');await sleep(AUTO?10:900)}
+  play('jump');await say(P15('a',23));await say(P15('a',24));pan14();ask('KoPuTa-regeln: KK → K, PP → P, TT → T. Och på slutet ett N.');await sleep(2600);ask('');
+  await say('pk15-06');await say(P15('a',25));
+  // Saga knocks herself
+  const pool=r===1?K15.filter(w=>!w.w&&!w.x).slice(4):K15;
+  for(const w of fresh14('15-2',pool,r>=2?7:6)){card14(w.img,'');ask(`Knacka bort en bokstav: ${w.k} (${w.sv})`);const t=await knock15(w);ask('');hidePic();
+    if(w.bl)await say(P15('a',w.bl+1),{sub:false});else await sayPair15(w);showWord(w.k+' → '+w.g,'',1000);hit14('kg-'+w.k,t);addPaws(t?1:3)}
+  // no knock: tasku, hiiri
+  play('think');await say(P15('a',26));
+  for(const w of NOK15.slice(0,2)){ask(`${w.k}: finns det KK, PP eller TT?`);const t=await knock15(w,{allowNo:true});ask('');await sayPair15(w);addPaws(t?1:3)}
+  if(r>=2){ // mixed: knock or no knock
+    ask('Blandat! Knacka – eller tryck Ingen kop.');await sleep(1600);ask('');
+    for(const w of shuffle([...fresh14('15-2m',K15,3),...fresh14('15-2n',NOK15.slice(2),3)])){card14(w.img,'');const t=await knock15(w,{allowNo:true});hidePic();await sayPair15(w);showWord(w.k+' → '+w.g,'',900);addPaws(t?1:3)}}
+  pan14();guest14(null);await praise()}
+
+/* Part 3 · Eeti ja Hopsu – one says the word, the other the second form */
+async function c15Pair(){const r=runs15('3');await toPic14('sc15-tea-cake','home');await review14();guest14('peikko');await say('pk15-07');guest14(null);
+  play('present');await say(P15('a',41));
+  const SET=K15.filter(w=>w.bl);
+  // Siili says the word, Saga answers with the second form
+  for(const w of fresh14('15-3a',SET,r===1?6:4)){card14(w.img);await rep11(()=>say(P15('a',w.bl),{sub:false}));
+    const t=await mc11(shuffle([{t:w.g,ok:true},{t:w.k+'n'},{t:w.k.slice(0,-1)}]),{q:'Säg andra formen!'});unrep11();hidePic();await say(P15('a',w.bl+1),{sub:false});hit14('kg-'+w.k,t);addPaws(t?1:3)}
+  // turned round: Siili says the second form, Saga writes the word (the letter comes back!)
+  ask('Nu byter vi! Siili säger andra formen – du skriver ordet. Bokstaven kommer tillbaka!');await sleep(2400);ask('');
+  for(const w of fresh14('15-3b',SET,r===1?3:5)){await rep11(()=>say(P15('a',w.bl+1),{sub:false}));const t=await typeIt([w.k],`${w.g} → … (${w.sv})`);unrep11();await say(P15('a',w.bl),{sub:false});showWord(w.g+' → '+w.k,w.sv,1100);addPaws(t?1:3)}
+  if(r>=3){for(const w of fresh14('15-3c',SET,3)){const t=await typeIt([w.g],`Bara på svenska: ${w.sv}s → …`);showWord(w.g,'',1000);hit14('kg-'+w.k,t);addPaws(t?1:3)}}
+  await praise()}
+
+/* Part 4 · Putoaako kirjain? – does a letter fall away? */
+async function c15Sort(){const r=runs15('4');await toPic14('sc15-troll-home','search');await review14();
+  ask('Faller en bokstav bort? Bara vid KK, PP och TT.');await sleep(2000);ask('');
+  const items=shuffle([...fresh14('15-4k',K15,5),...fresh14('15-4n',NOK15,5)]);
+  for(const w of items){card14(w.img,'');const d=dbl15(w);showWord(w.k,'',1400);
+    let t=await mc11(shuffle([{t:'Kop! En bokstav faller bort',e:'🚪',ok:d>=0},{t:'Ingen kop',e:'✋',ok:d<0}]),{q:`${w.k} → ?`});
+    const t2=await typeIt([w.g],`Skriv andra formen: ${w.k} → …`);hidePic();await sayPair15(w);hit14('kg-'+w.k,t2);addPaws(t||t2?2:1)}
+  pan14();ask('LL, NN och SS (pullo, linna, kissa) får vara kvar. Bara K, P och T knackar!');await sleep(2800);ask('');
+  if(r>=2){const t=await mc11(shuffle([{t:'pullon',ok:true},{t:'pulon'}]),{q:'pullo → ?'});addPaws(t?1:3);const t2=await mc11(shuffle([{t:'kissan',ok:true},{t:'kisan'}]),{q:'kissa → ?'});addPaws(t2?1:3)}
+  await praise()}
+
+/* Part 5 · Kirjoita (page 74) */
+async function c15Write(){const r=runs15('5');await toPic14(rnd(['sc15-troll-home','sc15-tea-cake']),'home');await review14();
+  const W=K15.filter(w=>w.w||w.k==='reppu'||w.k==='nappi');
+  const list=r===1?shuffle(W):r===2?shuffle([...W,...K15.filter(w=>w.x)]):fresh14('15-5',K15,10);
+  for(const w of list){if(r<3)card14(w.img);const t=await typeIt([w.g],r>=3?`Skriv andra formen av: ${w.sv} (på finska: ${w.k[0]}…)`:`${w.k} → …  (ett K, P eller T faller bort)`);hidePic();
+    await sayPair15(w);showWord(w.k+' → '+w.g,w.sv,1000);hit14('kg-'+w.k,t);addPaws(t?1:3)}
+  if(r>=3){const t=await typeIt(['kakun'],'Tårtans (kakku) → …');showWord('kakun','tårtans',900);addPaws(t?1:3)}
+  await praise()}
+
+/* Part 6 · Joulupukki tulee (page 74, exercise 3) */
+async function c15Santa(){const r=runs15('6');await toPic14('sc15-snowy-forest','evening');await review14();
+  play('jump');await say(P15('b',0));stage14('sc15-santa-arrives');guest14('santa');await say('jp15-00');await say('jp15-01');await say('jp15-02');
+  const EX=[{l:1,w:'Joulupukin',b:'Joulupukki',post:'poro on harmaa.',sc:'sc15-reindeer'},{l:2,w:'Tontun',b:'Tonttu',post:'lakki on punainen.',sc:'sc15-elf-cap'},
+    {l:3,w:'Lakin',b:'Lakki',post:'tupsu on iso ja valkoinen.',sc:'sc15-elf-cap'},{l:4,w:'Paketin',b:'Paketti',post:'nauha on kaunis ja rusetti on hieno.',sc:'sc15-present'}];
+  for(const e of EX){stage14(e.sc);if(e.l===2)guest14('elf');const t=await typeIt([e.w],`(${e.b}) ____ ${e.post}`);await say(P15('b',e.l));hit14('kg-'+e.b.toLowerCase(),t);addPaws(t?1:3)}
+  guest14('santa');
+  // the new words
+  for(const [l,fi,sv,img] of[[5,'poro','ren','img11/k-poro'],[6,'tupsu','tofs','img11/k-lakki'],[7,'nauha','band','img6/paketti'],[8,'rusetti','rosett','img11/k-rusetti']]){card14(img);await say(P15('b',l));showWord(fi,sv,1100);await sleep(200);hidePic()}
+  // Joulupukki asks
+  stage14('sc15-santa-arrives');
+  for(const [id,ok,o] of fresh14('15-6q',[['jp15-03','Tontun',['Peikon','Poron']],['jp15-04','Joulupukin',['Tontun','Hiiren']],['jp15-05','iso ja valkoinen',['pieni ja musta','punainen']]],r>=2?3:2,x=>x[0])){
+    await say(id,{sub:r===1});const t=await mc11(shuffle([{t:ok,ok:true},...o.map(x=>({t:x}))]));await say('jp15-07');addPaws(t?1:3)}
+  // the present for Peikko
+  stage14('sc15-present');await say('jp15-06');await tell14('p15f-07','sc15-present');guest14('peikko');await say('pk15-08');await tell14('p15f-08','sc15-troll-home');
+  if(r>=2){ // listen: what does it mean?
+    for(const l of fresh14('15-6l',[14,15,16,17,18],3)){ask('Lyssna! Vad betyder det?');await rep11(()=>say(P15('b',l),{sub:false}));const sv=LINES[P15('b',l)]?.sv||'';
+      const others=shuffle([14,15,16,17,18].filter(x=>x!==l)).slice(0,2).map(x=>LINES[P15('b',x)]?.sv||'');const t=await mc11(shuffle([{t:sv,ok:true},...others.map(o=>({t:o}))]));unrep11();ask('');addPaws(t?1:3)}}
+  if(r>=3)await tell14('p15f-06','sc15-reindeer');
+  stage14('sc15-snowy-forest');guest14('santa');await say('jp15-08');await say('jp15-09');guest14(null);await praise()}
+
+/* Part 7 · Meningar enligt modellen (Kotona, page 74) */
+const SENT15=[[10,['peikko','reppu','ruskea'],'Peikon reppu on ruskea.','Trollets ryggsäck är brun.'],[11,['reppu','nappi','auki'],'Repun nappi on auki.','Ryggsäckens knapp är öppen.'],
+ [12,['peikko','hattu','ruudullinen'],'Peikon hattu on ruudullinen.','Trollets hatt är rutig.'],[13,['takki','tasku','raidallinen ja rikki'],'Takin tasku on raidallinen ja rikki.','Jackans ficka är randig och trasig.'],
+ [14,['tonttu','takki','punainen'],'Tontun takki on punainen.','Tomtenissens jacka är röd.',1],[15,['Joulupukki','laukku','iso'],'Joulupukin laukku on iso.','Julgubbens säck är stor.',1],
+ [16,['hiiri','häntä','pitkä'],'Hiiren häntä on pitkä.','Musens svans är lång.',1],[17,['kuppi','tee','kuuma'],'Kupin tee on kuuma.','Teet i koppen är varmt.',1],[18,['katto','lumi','valkoinen'],'Katon lumi on valkoinen.','Snön på taket är vit.',1]];
+async function c15Sent(){const r=runs15('7');await toPic14('sc15-troll-home','home');await review14();
+  ask('Modellen: peikko – reppu – ruskea → Peikon reppu on ruskea.');await sleep(2600);ask('');await say(P15('b',10));
+  const pool=SENT15.filter(s=>r>=2||!s[4]);const list=r===1?pool.slice(1):fresh14('15-7',pool,5,x=>x[0]);
+  for(const [i,[l,W,ok,sv]] of list.entries()){const words=ok.replace('.','').split(' ');
+    let t;if(i<2&&r<3){t=await order11(words.map((x,j)=>j===words.length-1?x+'.':x),`${W.join(' – ')} → bygg meningen`)}
+    else t=await typeIt([ok],`${W.join(' – ')} → skriv meningen`);
+    await say(P15('b',l));showWord(ok,sv,1500);addPaws(t?1:3)}
+  await praise()}
+
+/* Part 8 · Millainen peikko? – the trolls (Lisää, page 75) */
+const TROLLS15=[{i:1},{i:2,miss:22},{i:3,miss:20},{i:4,miss:[19,21]}];
+async function c15Trolls(){const r=runs15('8');await toPic14('sc15-forest-troll','search');await review14();
+  ask('Vilket troll är det? Lyssna – och klicka bort trollen som inte stämmer.');await sleep(2000);ask('');
+  const gone=new Set();const draw=()=>pan14(`<div class="tiles">${TROLLS15.map(x=>`<div class="tile big ${gone.has(x.i)?'gone':''}" data-i="${x.i}"><img src="img14/troll-${x.i}.webp" alt="" onerror="this.replaceWith('🧌')"><div class="d">${x.i}</div></div>`).join('')}</div>`,true);
+  draw();const feats=shuffle([19,20,21,22]);
+  for(const f of feats){await say(P15('b',f));const wrong=TROLLS15.find(x=>!gone.has(x.i)&&[].concat(x.miss||[]).includes(f));
+    if(!wrong){await sleep(500);continue}
+    let tries=0;for(;;){const e=await click14('.tile:not(.gone)',el=>+el.dataset.i===wrong.i);if(+e.dataset.i===wrong.i)break;tries++;sfx('wrong',.35);await say(P15('b',f))}
+    gone.add(wrong.i);sfx('right',.3);draw();addPaws(tries?1:3)}
+  await say(P15('b',23));const left=TROLLS15.filter(x=>!gone.has(x.i));
+  let t=await mc11(left.map(x=>({t:'Troll '+x.i,ok:x.i===1})),{q:'Vilket troll är kvar?'});addPaws(t?1:3);pan14();
+  // the words of the description
+  for(const [fi,sv] of fresh14('15-8w',[['nenä','näsa'],['tukka','hår'],['hampaat','tänder'],['silmät','ögon'],['iso','stor'],['keltaiset','gula']],r>=2?4:3,x=>x[0])){const tt=await typeIt([fi],'Skriv på finska: '+sv);showWord(fi,sv,900);addPaws(tt?1:3)}
+  // vuorenpeikko or metsänpeikko
+  stage14('sc15-mountain-cave');for(const l of[24,25,26,27,28])await say(P15('b',l));
+  stage14('sc15-forest-troll');for(const l of[29,30,31,32,33])await say(P15('b',l));
+  const Q=[['Vuorenpeikko asuu …','luolassa, vuorella','metsässä'],['Metsänpeikko on …','samankokoinen kuin ihminen','jättiläisen kokoinen'],['Metsänpeikko on …','hyvä tai paha','aina ilkeä ja paha'],
+    ['Vuorenpeikko …','liikkuu vain yöllä','liikkuu päivällä ja yöllä'],['Metsänpeikko …','ei voi muuttua karhuksi','voi muuttua karhuksi']];
+  for(const [q,ok,no] of (r===1?Q:fresh14('15-8q',Q,3,x=>x[0]+x[1]))){const tt=await mc11(shuffle([{t:ok,ok:true},{t:no}]),{q});addPaws(tt?1:3)}
+  if(r>=2){stage14(rnd(['sc15-mountain-cave','sc15-forest-troll']));
+    for(const [l,ok] of fresh14('15-8k',[[24,'vuorenpeikko'],[25,'vuorenpeikko'],[28,'vuorenpeikko'],[29,'metsänpeikko'],[31,'metsänpeikko'],[33,'metsänpeikko']],3,x=>x[0])){
+      await say(P15('b',l),{sub:false});await say(P15('b',34),{sub:false});const tt=await mc11(shuffle([{t:'vuorenpeikko',e:'⛰️',ok:ok==='vuorenpeikko'},{t:'metsänpeikko',e:'🌲',ok:ok==='metsänpeikko'}]));addPaws(tt?1:3)}}
+  stage14('sc15-troll-home');guest14('peikko');await say('pk15-09');await say('pk15-10');play('happy');await say(P15('b',35));
+  if(r>=2){await tell14('p15f-03','sc15-forest-troll');await tell14('p15f-05','sc15-mountain-cave')}else{await tell14('p15f-02','sc15-torn-pocket')}
+  guest14(null);await praise()}
+
+/* Part 9 · Koe */
+async function c15Test(){await toPic14('sc15-snowy-forest','search');showWord('Koe!','prov',1700);await sleep(1100);
+  const Q=[];
+  for(const w of shuffle(K15).slice(0,6))Q.push({k:'kg-'+w.k,f:async()=>{card14(w.img);const t=await typeIt([w.g],`${w.k} → … (KoPuTa!)`);hidePic();return t},ok:()=>showWord(w.k+' → '+w.g,w.sv,1000)});
+  for(const w of shuffle(NOK15).slice(0,3))Q.push({k:'kg-'+w.k,f:async()=>{card14(w.img);const t=await typeIt([w.g],`${w.k} → …`);hidePic();return t},ok:()=>showWord(w.k+' → '+w.g,w.sv,1000)});
+  for(const [l,,ok,sv] of shuffle(SENT15.slice(0,4)).slice(0,2))Q.push({k:'s15-'+l,f:()=>typeIt([ok],'Skriv på finska: '+sv),ok:()=>showWord(ok,sv,1300)});
+  for(const [fi,sv] of shuffle([['auki','öppen'],['ruudullinen','rutig'],['raidallinen','randig'],['kotona','hemma']]).slice(0,2))Q.push({k:'w15-'+fi,f:()=>typeIt([fi],'Skriv på finska: '+sv),ok:()=>showWord(fi,sv,1000)});
+  for(const w of shuffle(B14).slice(0,2))Q.push({k:'p-'+w.k,f:()=>typeIt([ph14(w)],'Kapitel 14: '+sph14(w)),ok:()=>showWord(ph14(w),sph14(w),1100)});
+  const need={};Q.forEach(q=>need[q.k]=2);const queue=shuffle(Q.concat(shuffle(Q)));let right=0;
+  while(queue.length){const q=queue.shift();if(need[q.k]<=0)continue;stage14(rnd(['sc15-snowy-forest','sc15-troll-home','sc15-tea-cake','sc15-troll-door']));const tt=await q.f();q.ok();
+    if(tt){sfx('wrong',.3);queue.splice(Math.min(3,queue.length),0,q);addPaws(1)}else{need[q.k]--;right++;addPaws(2)}hit14(q.k,tt)}
+  showWord(`${right} rätt på första försöket!`,'',2600);await praise();
+  setMusic('evening');stage14('sc15-goodnight-hut');await tell14('p15f-04','sc15-mouse-on-hat');stage14('sc15-goodnight-hut');play('curl');await tell14('p15f-09');
+  ask('Hyvää yötä, Peikko! Hyvää joulua!');await sleep(1800);ask('');await sticker11(15)}
+
+const PARTS15=[{n:'Kop kop kop!',d:'Peikko är hemma',f:c15Door},{n:'Etsivä: KoPuTa',d:'Knacka bort en bokstav',f:c15Kop},{n:'Eeti ja Hopsu',d:'Ordet och andra formen',f:c15Pair},
+  {n:'Putoaako kirjain?',d:'Kop eller ingen kop',f:c15Sort},{n:'Kirjoita',d:'Skriv andra formen',f:c15Write},{n:'Joulupukki tulee',d:'Julgubben kommer',f:c15Santa},
+  {n:'Peikon reppu',d:'Meningar enligt modellen',f:c15Sent},{n:'Millainen peikko?',d:'Trollen',f:c15Trolls},{n:'Koe',d:'Provet och klistermärket',f:c15Test}];
+CHS.push({n:'15 · Kop kop kop!',h:'Kop kop kop!',sub:'Kapitel 15 · Peikkos hem',P:PARTS15,key:'done15',pm:1});st.done15??=[];
+if(AUTO){const _v=window.__view;window.__view=async(n,q=0)=>{const m=n.match(/^pic:([^:]+):?([^:]*):?([^:]*)$/);if(m){await ready;$('#menu').classList.add('hidden');$('#start')?.classList.add('hidden');await toPic14(m[1]);if(m[2])guest14(m[2]);if(m[3])mood14(m[3]);return 'ok'}return _v(n,q)}}
+
 /* ---------- buttons ---------- */
 $('#bSub').onclick=()=>{st.sub=!st.sub;save();$('#bSub').textContent='Text: '+(st.sub?'på':'av')};
 $('#bSnd').onclick=()=>{st.snd=!st.snd;save();$('#bSnd').textContent=st.snd?'🔊':'🔇';if(!st.snd){audio.pause();music.pause()}else{music.play().catch(()=>{})}};
