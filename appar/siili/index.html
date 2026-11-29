@@ -3733,7 +3733,7 @@ const SC14={
  'sc15-snowy-forest':['🌲','Den snöiga skogen – Peikkos dörr under granen'],'sc15-troll-door':['🚪','Peikkos runda dörr'],'sc15-troll-home':['🧌','Peikko hemma på stubben'],
  'sc15-backpack-button':['🎒','Ryggsäckens knapp är öppen'],'sc15-mouse-on-hat':['🐭','Musen på den randiga hatten'],'sc15-torn-pocket':['🧥','Hål i jackans ficka'],
  'sc15-tea-cake':['☕','Te och tårta under rötterna'],'sc15-santa-arrives':['🎅','Julgubben kommer med renen'],'sc15-reindeer':['🦌','Julgubbens gråa ren'],
- 'sc15-elf-cap':['🧑‍🎄','Tomtenissens mössa med tofs'],'sc15-present':['🎁','Paketet med band och rosett'],'sc15-mountain-cave':['⛰️','Bergstrollet i grottan'],
+ 'sc15-elf-cap':['🧑‍🎄','Tomtenissens mössa med tofs'],'sc15-elf-cap-2':['🧑‍🎄','Tomtenissen i röd mössa'],'sc15-present':['🎁','Paketet med band och rosett'],'sc15-mountain-cave':['⛰️','Bergstrollet i grottan'],
  'sc15-forest-troll':['🥄','Skogstrollet med en blank sked'],'sc15-goodnight-hut':['✨','God natt under granen']};
 let stageCur=null,stageFlip=0;
 function stage14(n){if(!n||n===stageCur)return;stageCur=n;const box=$('#pm14 .st'),A=box.querySelectorAll('img'),ph=box.querySelector('.ph');stageFlip^=1;
@@ -4085,7 +4085,7 @@ async function c15Write(){const r=runs15('5');await toPic14(rnd(['sc15-troll-hom
 /* Part 6 · Joulupukki tulee (page 74, exercise 3) */
 async function c15Santa(){const r=runs15('6');await toPic14('sc15-snowy-forest','evening');await review14();
   play('jump');await say(P15('b',0));stage14('sc15-santa-arrives');guest14('santa');await say('jp15-00');await say('jp15-01');await say('jp15-02');
-  const EX=[{l:1,w:'Joulupukin',b:'Joulupukki',post:'poro on harmaa.',sc:'sc15-reindeer'},{l:2,w:'Tontun',b:'Tonttu',post:'lakki on punainen.',sc:'sc15-elf-cap'},
+  const EX=[{l:1,w:'Joulupukin',b:'Joulupukki',post:'poro on harmaa.',sc:'sc15-reindeer'},{l:2,w:'Tontun',b:'Tonttu',post:'lakki on punainen.',sc:'sc15-elf-cap-2'},
     {l:3,w:'Lakin',b:'Lakki',post:'tupsu on iso ja valkoinen.',sc:'sc15-elf-cap'},{l:4,w:'Paketin',b:'Paketti',post:'nauha on kaunis ja rusetti on hieno.',sc:'sc15-present'}];
   for(const e of EX){stage14(e.sc);if(e.l===2)guest14('elf');const t=await typeIt([e.w],`(${e.b}) ____ ${e.post}`);await say(P15('b',e.l));hit14('kg-'+e.b.toLowerCase(),t);addPaws(t?1:3)}
   guest14('santa');
