@@ -897,6 +897,8 @@ async function toHome(){sfx('door',.4);setMusic('home');await fadeTo(homeS);door
    film can't play, the live flight runs as before. ?film runs the live flight at full quality with nothing
    on screen, for recording the film. */
 const FILM_SRC='intro.mp4';let filmP=null;
+/* 2026-12-01: the intro film is switched off for now so the game starts lighter. Set NO_FILM=false to bring it back. */
+const NO_FILM=true;
 function startFilm(){if(filmP)return filmP;filmP=new Promise(done=>{
   const v=document.createElement('video');v.src=FILM_SRC;v.muted=true;v.playsInline=true;v.preload='auto';
   Object.assign(v.style,{position:'fixed',inset:0,width:'100%',height:'100%',objectFit:'cover',zIndex:40,background:'#2a211b',transition:'opacity .8s'});
@@ -914,7 +916,7 @@ function startFilm(){if(filmP)return filmP;filmP=new Promise(done=>{
   (function watch(){if(over)return;if(flyCancel)return end(true);requestAnimationFrame(watch)})()});
   return filmP}
 
-let flyCancel=false;async function flyIn(){const ok=await startFilm().catch(()=>false);filmP=null;if(ok)return;return flyLive()}
+let flyCancel=false;async function flyIn(){if(NO_FILM)return;const ok=await startFilm().catch(()=>false);filmP=null;if(ok)return;return flyLive()}
 async function flyLive(){flyCancel=false;
   const P=new THREE.CatmullRomCurve3([[96,22,-6],[86,13,8],[76,7,19],[71,3.2,31],[67.6,1.2,37.9],[65.4,.45,40],[64.95,.3,40.75]].map(a=>new THREE.Vector3(...a)));
   const T=new THREE.CatmullRomCurve3([[66,1,24],[66,1,27],[66,1,30],[65,.8,38],[64.8,.25,41.2],[64.65,.1,41.65],[64.6,.08,41.73]].map(a=>new THREE.Vector3(...a)));
@@ -4184,7 +4186,7 @@ async function introOnly(){setMusic('theme',false);useScene(outS);outS.remove(si
   await walkLeg(new THREE.Vector3(HOLE.x,0,HOLE.z-.02),.06);play('sniff');await sleep(900);
   play('walk',.2);await walkLeg(new THREE.Vector3(HOLE.x,0,HOLE.z-.4),.1);play('idle',.25);face(cam.position);await sleep(700);play('wave');await sleep(2500);play('happy');await sleep(2000);play('idle',.3);
   const b=document.createElement('button');b.textContent='Spela ›';b.className='big';Object.assign(b.style,{position:'absolute',left:'50%',bottom:'40px',transform:'translateX(-50%)',pointerEvents:'auto'});b.style.zIndex=50;b.onclick=()=>{location.href=location.pathname};$('#ui').append(b)}
-$('#go').onclick=async()=>{st.snd=true;save();$('#bSnd').textContent='🔊';const qs_=new URLSearchParams(location.search);if(qs_.has('film')){$('#start').classList.add('hidden');await ready;window.__noAuto=true;setQuality(0);document.querySelectorAll('#ui,#menu,#loading').forEach(e=>e.style.display='none');useScene(outS);outS.remove(siili);await sleep(1500);await flyLive();return}const today_=new Date().toLocaleDateString('sv-SE'),vinj=st.done.includes(0)&&!qs_.has('intro')&&st.vinjett!==today_;let fp_=null;if(!st.done.includes(0)||qs_.has('intro')||vinj){setMusic('theme',false);fp_=startFilm()}if(vinj){st.vinjett=today_;save()}await ready;initAudio();$('#start').classList.add('hidden');if(new URLSearchParams(location.search).has('intro')){introOnly();return}if(!st.done.includes(0))runPart(0);else{if(vinj&&fp_){await fp_.catch(()=>{});filmP=null;afterTheme()}renderMenu();$('#menu').classList.remove('hidden')}};
+$('#go').onclick=async()=>{st.snd=true;save();$('#bSnd').textContent='🔊';const qs_=new URLSearchParams(location.search);if(qs_.has('film')){$('#start').classList.add('hidden');await ready;window.__noAuto=true;setQuality(0);document.querySelectorAll('#ui,#menu,#loading').forEach(e=>e.style.display='none');useScene(outS);outS.remove(siili);await sleep(1500);await flyLive();return}const today_=new Date().toLocaleDateString('sv-SE'),vinj=!NO_FILM&&st.done.includes(0)&&!qs_.has('intro')&&st.vinjett!==today_;let fp_=null;if(!NO_FILM&&(!st.done.includes(0)||qs_.has('intro')||vinj)){setMusic('theme',false);fp_=startFilm()}if(vinj){st.vinjett=today_;save()}await ready;initAudio();$('#start').classList.add('hidden');if(new URLSearchParams(location.search).has('intro')){introOnly();return}if(!st.done.includes(0))runPart(0);else{if(vinj&&fp_){await fp_.catch(()=>{});filmP=null;afterTheme()}renderMenu();$('#menu').classList.remove('hidden')}};
 </script>
 </body>
 </html>
