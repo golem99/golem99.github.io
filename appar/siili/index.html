@@ -4132,7 +4132,8 @@ async function c15Trolls(){const r=runs15('8');await toPic14('sc15-forest-troll'
     let tries=0;for(;;){const e=await click14('.tile:not(.gone)',el=>+el.dataset.i===wrong.i);if(+e.dataset.i===wrong.i)break;tries++;sfx('wrong',.35);await say(P15('b',f))}
     gone.add(wrong.i);sfx('right',.3);draw();addPaws(tries?1:3)}
   await say(P15('b',23));const left=TROLLS15.filter(x=>!gone.has(x.i));
-  let t=await mc11(left.map(x=>({t:'Troll '+x.i,ok:x.i===1})),{q:'Vilket troll är kvar?'});addPaws(t?1:3);pan14();
+  /* 2026-12-03: click the troll that is left, right in the pictures (the old answer buttons sat behind the pictures and Saga got stuck) */
+  ask('Vilket troll är kvar? Klicka på det!');await click14('.tile:not(.gone)');ask('');sfx('right',.3);$('#pan14 .tile:not(.gone)')?.classList.add('me');addPaws(3);await sleep(1200);pan14();
   // the words of the description
   for(const [fi,sv] of fresh14('15-8w',[['nenä','näsa'],['tukka','hår'],['hampaat','tänder'],['silmät','ögon'],['iso','stor'],['keltaiset','gula']],r>=2?4:3,x=>x[0])){const tt=await typeIt([fi],'Skriv på finska: '+sv);showWord(fi,sv,900);addPaws(tt?1:3)}
   // vuorenpeikko or metsänpeikko
