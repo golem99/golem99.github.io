@@ -692,7 +692,7 @@ function sfx(n,v=.5){if(n==='wrong')streak=0;if(!st.snd)return;const a=SFX[n].cl
 /* ---------- audio with mouth movement ---------- */
 let AC,an,buf=new Uint8Array(256),level=0;
 const audio=new Audio();audio.crossOrigin='anonymous';
-function initAudio(){AC=new AudioContext();const src=AC.createMediaElementSource(audio);an=AC.createAnalyser();an.fftSize=512;src.connect(an);an.connect(AC.destination)}
+function initAudio(){if(AC)return;AC=new AudioContext();const src=AC.createMediaElementSource(audio);an=AC.createAnalyser();an.fftSize=512;src.connect(an);an.connect(AC.destination)}
 function say(id,o={}){const idle=siili&&current===actions.idle&&scene===homeS&&Math.random()<.6;if(idle)play(rnd(['talk','talk2','present']),.3);return say0(id,o).then(v=>{if(idle&&(current===actions.talk||current===actions.talk2||current===actions.present))play('idle',.4);return v})}
 function say0(id,{word,sub=true}={}){
   const L=LINES[id]; if(!L) return Promise.resolve();
@@ -876,7 +876,7 @@ let lastP,streak=0;function praise(){streak++;if(streak===3){return say('g-kolme
 /* ---------- parts ---------- */
 const PARTS=[{n:'Vid trappan',d:'Siili tittar ut',f:partIntro},{n:'Missä on …?',d:'Hitta sakerna',f:partFind},{n:'Miltä tuntuu?',d:'Ljudorden',f:partFeel},
  {n:'Pitkä vai lyhyt?',d:'Långt eller kort',f:partLong},{n:'Opeta Siiliä!',d:'Lär Siili svenska',f:partTeach},{n:'Iltakierros',d:'Kvällsrundan',f:partEvening}];
-function renderMenu(){const C=CHS[curCh];$('#menu h1').textContent=C.h;$('#menu h2').textContent=C.sub;
+function renderMenu(){if(!CHS[curCh]){curCh=CHS.length-1;st.ch=curCh;save()}const C=CHS[curCh];if(!st[C.key])st[C.key]=[];$('#menu h1').textContent=C.h;$('#menu h2').textContent=C.sub;
   let tabs=$('#chtabs');if(!tabs){tabs=document.createElement('div');tabs.id='chtabs';$('#doors').before(tabs)}
   tabs.innerHTML='';CHS.forEach((c,j)=>{const b=document.createElement('button');b.className='chtab'+(j===curCh?' on':'');b.textContent=c.n;b.onclick=()=>{curCh=j;st.ch=j;save();renderMenu()};tabs.append(b)});
   const done=st[C.key];const d=$('#doors');d.innerHTML='';C.P.forEach((p,i)=>{const open=i===0||done.includes(i-1)||done.includes(i);const b=document.createElement('button');b.className='door'+(done.includes(i)?' done':'')+(open?'':' locked');
@@ -3230,7 +3230,7 @@ const PARTS3=[{n:'Hei!',d:'Kuka sinä olet?',f:c3Hei},{n:'Kuka hän on?',d:'Orav
   {n:'Olen, olet, on',d:'Fyll i luckorna',f:c3Olla},{n:'Etsi ja kirjoita!',d:'Ordsöket',f:c3Etsi},{n:'Missä sinä asut?',d:'Höghus, radhus, villa',f:c3Asut},
   {n:'Siili berättar',d:'Lekplatsen',f:c3Tell},{n:'Koe',d:'Provet',f:c3Test}];
 CHS.splice(2,0,{n:'3 · Kiva tavata!',h:'Kiva tavata!',sub:'Kapitel 3 · Lekplatsen',P:PARTS3,key:'done3'});st.done3??=[];
-if(st.chv!==3){if(typeof st.ch==='number'&&st.ch>=2)st.ch++;st.chv=3;save()}
+if((st.chv||0)<3){if(typeof st.ch==='number'&&st.ch>=2)st.ch++;st.chv=3;save()}
 if(typeof st.ch==='number')curCh=st.ch;
 /* the album: sticker 3 shows once it is earned (a star until the picture exists) */
 {const _sa=showAlbum;showAlbum=function(){_sa();const box=$('#album6 .g').children[2];if(box&&st.stk3){const s=box.querySelector('.s');s.innerHTML='<img src="img11/sticker3.webp" alt="" onerror="this.replaceWith(\'⭐\')">'}}}
@@ -3373,7 +3373,7 @@ const PARTS4=[{n:'Kymmenen omenaa',d:'Ramsan i äppelträdet',f:c4Apples},{n:'Ku
   {n:'Yksi plus yksi',d:'Plus och minus',f:c4Plus},{n:'Skåpkoden',d:'Siili har glömt koden',f:c4Code},{n:'Lisää 13–20',d:'Talen upp till tjugo',f:c4Teen},
   {n:'Siili berättar',d:'Under äppelträdet',f:c4Tell},{n:'Koe',d:'Provet',f:c4Test}];
 CHS.splice(3,0,{n:'4 · Yksi plus yksi',h:'Yksi plus yksi',sub:'Kapitel 4 · Äppelträdet',P:PARTS4,key:'done4'});st.done4??=[];
-if(st.chv!==4){if(typeof st.ch==='number'&&st.ch>=3)st.ch++;st.chv=4;save()}
+if((st.chv||0)<4){if(typeof st.ch==='number'&&st.ch>=3)st.ch++;st.chv=4;save()}
 if(typeof st.ch==='number')curCh=st.ch;
 {const _sa=showAlbum;showAlbum=function(){_sa();const box=$('#album6 .g').children[3];if(box&&st.stk4){box.querySelector('.s').innerHTML='<img src="img11/sticker4.webp" alt="" onerror="this.replaceWith(\'⭐\')">'}}}
 
@@ -3552,7 +3552,7 @@ const PARTS5=[{n:'Terve!',d:'Me olemme …',f:c5Terve},{n:'Me, te, he vai ne?',d
   {n:'Piiloleikki',d:'Kurragömma på torget',f:c5Piilo},{n:'Ristinolla',d:'Tre i rad mot Siili',f:c5Risti},{n:'Kirjoita!',d:'Olen, olet … ovat',f:c5Write},
   {n:'Siili berättar',d:'På torget',f:c5Tell},{n:'Koe',d:'Provet',f:c5Test}];
 CHS.splice(4,0,{n:'5 · Hyvä idea!',h:'Hyvä idea!',sub:'Kapitel 5 · Torget',P:PARTS5,key:'done5'});st.done5??=[];
-if(st.chv!==5){if(typeof st.ch==='number'&&st.ch>=4)st.ch++;st.chv=5;save()}
+if((st.chv||0)<5){if(typeof st.ch==='number'&&st.ch>=4)st.ch++;st.chv=5;save()}
 if(typeof st.ch==='number')curCh=st.ch;
 {const _sa=showAlbum;showAlbum=function(){_sa();const box=$('#album6 .g').children[4];if(box&&st.stk5){box.querySelector('.s').innerHTML='<img src="img11/sticker5.webp" alt="" onerror="this.replaceWith(\'⭐\')">'}}}
 if(AUTO){const _v=window.__view;window.__view=async(n,q=0)=>{if(n==='square'){await ready;setQuality(q);$('#menu').classList.add('hidden');$('#start')?.classList.add('hidden');await toSquare5();play('idle');return 'ok'}
@@ -4187,6 +4187,12 @@ async function introOnly(){setMusic('theme',false);useScene(outS);outS.remove(si
   play('walk',.2);await walkLeg(new THREE.Vector3(HOLE.x,0,HOLE.z-.4),.1);play('idle',.25);face(cam.position);await sleep(700);play('wave');await sleep(2500);play('happy');await sleep(2000);play('idle',.3);
   const b=document.createElement('button');b.textContent='Spela ›';b.className='big';Object.assign(b.style,{position:'absolute',left:'50%',bottom:'40px',transform:'translateX(-50%)',pointerEvents:'auto'});b.style.zIndex=50;b.onclick=()=>{location.href=location.pathname};$('#ui').append(b)}
 $('#go').onclick=async()=>{st.snd=true;save();$('#bSnd').textContent='🔊';const qs_=new URLSearchParams(location.search);if(qs_.has('film')){$('#start').classList.add('hidden');await ready;window.__noAuto=true;setQuality(0);document.querySelectorAll('#ui,#menu,#loading').forEach(e=>e.style.display='none');useScene(outS);outS.remove(siili);await sleep(1500);await flyLive();return}const today_=new Date().toLocaleDateString('sv-SE'),vinj=!NO_FILM&&st.done.includes(0)&&!qs_.has('intro')&&st.vinjett!==today_;let fp_=null;if(!NO_FILM&&(!st.done.includes(0)||qs_.has('intro')||vinj)){setMusic('theme',false);fp_=startFilm()}if(vinj){st.vinjett=today_;save()}await ready;initAudio();$('#start').classList.add('hidden');if(new URLSearchParams(location.search).has('intro')){introOnly();return}/* 2026-12-03: always straight to the menu after Börja; the arrival scene is door 1 in the menu */{if(vinj&&fp_){await fp_.catch(()=>{});filmP=null;afterTheme()}renderMenu();$('#menu').classList.remove('hidden')}};
+/* 2026-12-03: no start button. The lesson menu opens as soon as the world has loaded (straight from the Sagaskolan door);
+   sound starts on the first click, since browsers only allow sound after one. ?film and ?intro keep the old start. */
+{const q_=new URLSearchParams(location.search);if(!q_.has('film')&&!q_.has('intro')&&!AUTO){
+  $('#go').style.display='none';
+  addEventListener('pointerdown',()=>{try{initAudio()}catch(e){}},{once:true,capture:true});
+  ready.then(()=>{if($('#start').classList.contains('hidden'))return;$('#start').classList.add('hidden');renderMenu();$('#menu').classList.remove('hidden')})}}
 </script>
 </body>
 </html>
