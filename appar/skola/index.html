@@ -115,6 +115,14 @@ main{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
 }
 @media (max-width:420px){.slate{min-width:0;flex:1}.clock svg{width:70px;height:70px}}
 
+
+/* Helskärmsknappen */
+.fsbtn{position:fixed;bottom:14px;right:16px;z-index:6;display:flex;align-items:center;gap:8px;cursor:pointer;
+  font:600 15px/1 Grandstander,system-ui,sans-serif;color:#3a2348;background:#fffaf2e6;border:3px solid #a87645;border-radius:999px;
+  padding:7px 14px 7px 10px;box-shadow:0 4px 0 #00000022;transition:transform .15s}
+.fsbtn:hover{transform:translateY(-1px)}.fsbtn:focus-visible{outline:3px solid #ff5fa2;outline-offset:2px}
+.fsbtn svg{width:20px;height:20px}
+.fsbtn[hidden]{display:none}
 /* Vinjett före ett klassrum (Krax) */
 .vig{position:fixed;inset:0;z-index:20;background:#000;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
 .vig.on{opacity:1;visibility:visible;transition:opacity .6s ease}
@@ -128,6 +136,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
 </head>
 <body>
 <div class="paper" aria-hidden="true"></div>
+<button class="fsbtn" id="fsBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="fsIco" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fsTxt">Helskärm</span></button>
 
 <header>
   <div>
@@ -255,6 +264,19 @@ function vignette(src,href){
 $("#vigSkip").addEventListener("click",()=>vigGo&&vigGo());
 addEventListener("keydown",e=>{if(e.key==="Escape"&&vigGo&&$("#vig").classList.contains("on"))vigGo()});
 addEventListener("pageshow",()=>{const b=$("#vig"),v=$("#vigVideo");b.classList.remove("on","play");b.setAttribute("aria-hidden","true");v.pause();vigGo=null});
+
+// Helskärm: döljer webbläsarens flikar och adressfält
+(function(){
+  const b=$("#fsBtn"),d=document,el=d.documentElement;
+  const req=el.requestFullscreen||el.webkitRequestFullscreen, ex=d.exitFullscreen||d.webkitExitFullscreen;
+  if(!req||!ex||matchMedia("(display-mode: standalone)").matches) return;
+  b.hidden=false;
+  const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+  const upd=()=>{const on=isFs();$("#fsTxt").textContent=on?"Lämna helskärm":"Helskärm";
+    $("#fsIco").setAttribute("d",on?"M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5":"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")};
+  b.addEventListener("click",()=>{try{isFs()?ex.call(d):req.call(el)}catch(e){}});
+  d.addEventListener("fullscreenchange",upd);d.addEventListener("webkitfullscreenchange",upd);upd();
+})();
 
 // Hälsningen
 const DAYS=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
