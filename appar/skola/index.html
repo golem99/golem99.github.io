@@ -114,6 +114,15 @@ main{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
   .room.locked:last-child{display:none}
 }
 @media (max-width:420px){.slate{min-width:0;flex:1}.clock svg{width:70px;height:70px}}
+
+/* Vinjett före ett klassrum (Krax) */
+.vig{position:fixed;inset:0;z-index:20;background:#000;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.vig.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.vig video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .5s ease}
+.vig.play video{opacity:1}
+.vig .skip{position:absolute;right:22px;bottom:20px;font:600 17px/1 Grandstander,system-ui,sans-serif;color:#fff;background:#ffffff22;
+  border:2px solid #ffffff66;border-radius:999px;padding:10px 18px;cursor:pointer;opacity:0;transition:opacity .4s ease .8s}
+.vig.play .skip{opacity:.75}.vig .skip:hover,.vig .skip:focus-visible{opacity:1;background:#ffffff38}
 @media (prefers-reduced-motion:reduce){.door,.inside,.toast{transition:none}.room.nudge .door{animation:none}}
 </style>
 </head>
@@ -150,6 +159,8 @@ main{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
   <div class="floor" aria-hidden="true"></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div class="vig" id="vig" aria-hidden="true"><video id="vigVideo" playsinline preload="none"></video>
+  <button class="skip" id="vigSkip" type="button">Hoppa över ›</button></div>
 
 <script>
 "use strict";
@@ -160,7 +171,7 @@ function load(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e)
 const ROOMS=[
   {id:"finska",name:"Finska",c:"var(--fi)",href:"../siili/",img:"../siili/img6/vilkutan.webp",alt:"Siili vinkar",who:"Siili lär dig finska",inside:"Tervetuloa!"},
   {id:"matte",name:"Matematik",c:"var(--ma)",href:"../sjuan/",img:"../sjuan/img/troll-friendly.webp",alt:"Matematiktrollet",who:"Tabellresan",inside:"Välkommen ombord!"},
-  {id:"omg",name:"Omgivningslära",c:"var(--sv)",href:"../omgivningslara/",img:"../omgivningslara/icon-192.png",alt:"Korpen Krax",who:"Ut med Krax",inside:"Krax!"},
+  {id:"omg",name:"Omgivningslära",c:"var(--sv)",href:"../omgivningslara/",img:"../omgivningslara/icon-192.png",alt:"Korpen Krax",who:"Ut med Krax",inside:"Krax!",vignette:"../omgivningslara/video/vignette-krax.mp4"},
   {id:"religion",name:"Religion",c:"var(--re)",href:"../religion/",img:"../religion/icon-192.png",alt:"Kamelen Selma",who:"Selmas tält",inside:"Välkommen!"},
   {id:"rum5",name:"Klassrum 5",c:"var(--li)",locked:true,who:"Snart"},
 ];
@@ -208,6 +219,7 @@ function build(){
         toast(`${r.name} är inte klart än. Det kommer!`);return}
       if(e.metaKey||e.ctrlKey) return;
       e.preventDefault();
+      if(r.vignette){el.classList.add("open");vignette(r.vignette,r.href);return}
       if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.href=r.href;return}
       el.classList.add("open");setTimeout(()=>location.href=r.href,650);
     });
@@ -218,6 +230,31 @@ function build(){
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)}
 // Tillbaka med bakåtknappen: stäng dörren igen
 addEventListener("pageshow",()=>document.querySelectorAll(".room.open").forEach(r=>r.classList.remove("open")));
+
+// Vinjetten: skärmen tonar ner, videon spelas i hela fönstret, sedan in i klassrummet.
+// Videon startas i själva klicket så att webbläsaren tillåter ljud.
+let vigGo=null;
+function vignette(src,href){
+  const box=$("#vig"),v=$("#vigVideo");
+  let gone=false,started=false;
+  const go=()=>{if(gone)return;gone=true;v.pause();box.classList.remove("play");setTimeout(()=>location.href=href,450)};
+  vigGo=go;
+  v.src=src;v.currentTime=0;
+  box.classList.add("on");box.setAttribute("aria-hidden","false");
+  const p=v.play();
+  if(p&&p.catch) p.then(()=>{if(!started)v.pause()}).catch(()=>{});
+  v.onended=go;v.onerror=go;
+  setTimeout(()=>{
+    if(gone)return;
+    started=true;v.currentTime=0;
+    const q=v.play();
+    if(q&&q.catch) q.catch(go);
+    box.classList.add("play");$("#vigSkip").focus();
+  },650);
+}
+$("#vigSkip").addEventListener("click",()=>vigGo&&vigGo());
+addEventListener("keydown",e=>{if(e.key==="Escape"&&vigGo&&$("#vig").classList.contains("on"))vigGo()});
+addEventListener("pageshow",()=>{const b=$("#vig"),v=$("#vigVideo");b.classList.remove("on","play");b.setAttribute("aria-hidden","true");v.pause();vigGo=null});
 
 // Hälsningen
 const DAYS=["söndag","måndag","tisdag","onsdag","torsdag","fredag","lördag"];
