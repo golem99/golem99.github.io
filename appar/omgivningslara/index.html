@@ -108,8 +108,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   border:.6cqh solid #f2efe6;box-shadow:0 8px 26px #000a,0 0 0 1px #0006;background:#2f4a3a}
 #krax .kbg{position:absolute;inset:-12%;background:center/cover;filter:blur(7px) brightness(.85) saturate(1.1);transform:scale(1.1)}
 #krax img{position:absolute;left:50%;top:6%;height:170%;width:auto;transform:translateX(-50%) scaleX(-1);transform-origin:50% 30%;filter:drop-shadow(0 6px 10px #0007)}
-#krax video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .12s linear}
-#krax video.on,#krax.vid video[data-k=listen]{opacity:1}
+#krax video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#krax.vid video.on{opacity:1}
 #krax.vid img{display:none}
 #krax.talk img{animation:bobk .5s ease-in-out infinite alternate}
 @keyframes bobk{to{transform:translateX(-50%) scaleX(-1) translateY(-1.6%) rotate(1.5deg)}}
@@ -1102,12 +1102,12 @@ const kv={};let kState="listen",kCurFile=null,kTalkClip="talk1",kWrongT=0;
 function kraxInit(){
   const alpha=!/^((?!chrome|android).)*safari/i.test(navigator.userAgent),ext=alpha?"webm":"mp4";
   document.querySelectorAll("#krax video").forEach(v=>{kv[v.dataset.k]=v;v.src=`video/krax-${v.dataset.k}.${ext}`;v.muted=true;v.play().catch(()=>{})});
-  kv.listen.addEventListener("playing",()=>$("#krax").classList.add("vid"),{once:true});
+  kv.listen.addEventListener("playing",()=>{$("#krax").classList.add("vid");kShow(kState,true)},{once:true});
   // om webbläsaren väntar på ett klick innan videon får spela
   document.addEventListener("pointerdown",()=>Object.values(kv).forEach(v=>{if(v.paused)v.play().catch(()=>{})}),{once:true});
   requestAnimationFrame(kTick);
 }
-function kShow(k){if(k===kState)return;kState=k;for(const n of ["talk1","talk2","wrong"])kv[n].classList.toggle("on",n===k)}
+function kShow(k,force){if(k===kState&&!force)return;kState=k;for(const n in kv)kv[n].classList.toggle("on",n===k)}
 function kTick(){requestAnimationFrame(kTick);let k="listen";
   if(kCurFile&&vCur&&!vCur.paused){const t=vCur.currentTime;if((KVAD[kCurFile]||[]).some(([a,b])=>t>=a-.04&&t<b))k=kTalkClip}
   if(performance.now()<kWrongT)k="wrong";kShow(k)}
