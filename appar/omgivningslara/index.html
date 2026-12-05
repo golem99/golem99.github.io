@@ -108,7 +108,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   border:.6cqh solid #f2efe6;box-shadow:0 8px 26px #000a,0 0 0 1px #0006;background:#2f4a3a}
 #krax .kbg{position:absolute;inset:-12%;background:center/cover;filter:blur(7px) brightness(.85) saturate(1.1);transform:scale(1.1)}
 #krax img{position:absolute;left:50%;top:6%;height:170%;width:auto;transform:translateX(-50%) scaleX(-1);transform-origin:50% 30%;filter:drop-shadow(0 6px 10px #0007)}
-#krax video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#krax video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .12s linear}
+#krax video.on,#krax.vid video[data-k=listen]{opacity:1}
+#krax.vid img{display:none}
 #krax.talk img{animation:bobk .5s ease-in-out infinite alternate}
 @keyframes bobk{to{transform:translateX(-50%) scaleX(-1) translateY(-1.6%) rotate(1.5deg)}}
 #krax.hide{opacity:0}
@@ -279,7 +281,7 @@ dialog p,dialog li{font-size:.92rem}
   <div class="stage" id="stage">
     <img class="bg" id="bgA" alt=""><img class="bg" id="bgB" alt="">
     <div id="sprites"></div>
-    <div id="krax"><div class="kbg" id="kbg"></div><img id="kraxImg" alt="Krax"></div>
+    <div id="krax"><div class="kbg" id="kbg"></div><img id="kraxImg" alt="Krax"><video data-k="listen" muted loop playsinline preload="auto"></video><video data-k="talk1" muted loop playsinline preload="auto"></video><video data-k="talk2" muted loop playsinline preload="auto"></video><video data-k="wrong" muted loop playsinline preload="auto"></video></div>
     <div class="card" id="card"></div>
     <div class="scenetitle" id="sceneTitle"></div>
     <div class="sub" id="sub"><p id="say"></p></div>
@@ -637,7 +639,7 @@ const vEls={};
 function vEl(f){let e=vEls[f];if(!e){e=vEls[f]=new Audio("voice/"+f+".mp3");e.preload="auto"}return e}
 let vCur=null,vStopT=null,vToken=0;
 function playSeg(f,s,e){ // lovar att lösas när repliken är slut (eller avbruten)
-  stopVoice();const tok=++vToken;const el=vEl(f);vCur=el;
+  stopVoice();const tok=++vToken;const el=vEl(f);vCur=el;kCurFile=f.includes("krax")?f:null;if(kCurFile)kTalkClip=Math.random()<.5?"talk1":"talk2";
   return new Promise(res=>{
     const done=()=>{if(tok!==vToken)return;clearInterval(vStopT);el.pause();duck(false);kraxTalk(false);res(true)};
     const go=()=>{if(tok!==vToken)return;el.currentTime=s;el.play().then(()=>{if(tok!==vToken){el.pause();return}duck(true);
@@ -755,7 +757,7 @@ async function run(i){
       applyLine(si);preload(si);
       $("#say").innerHTML=`<b class="${st.l.w==="K"?"k":""}">${st.l.w==="K"?"Krax":"Berättaren"}</b><span>${st.l.t}</span>`;
       $("#sub").classList.toggle("hide",!showTxt);
-      kraxTalk(st.l.w==="K");
+      kraxTalk(st.l.w==="K");if(st.l.w==="N"&&KCORR.test(st.l.t))kWrong();
       const o=st.o;if(o.img2){const[nm,at,cd]=o.img2;const dur=(st.l.e-st.l.s)*1000;setTimeout(()=>{if(tok===runTok){setBg(nm);if(cd)setCard(cd)}},dur*at)}
       if(o.sfxAt){const dur=(st.l.e-st.l.s)*1000;setTimeout(()=>{if(tok===runTok)sfx(o.sfxAt[1])},dur*o.sfxAt[0])}
       const ok=await playSeg(st.l.f,st.l.s,st.l.e);
@@ -810,7 +812,7 @@ let taskDone=null;
 function closeTask(){$("#player").classList.remove("tasking");const t=$("#task");t.hidden=true;t.innerHTML="";$("#krax").classList.remove("hide");if(taskDone){const d=taskDone;taskDone=null;d(false)}}
 function finishTask(){sfx("achievement-bell");const d=taskDone;taskDone=null;setTimeout(()=>{$("#player").classList.remove("tasking");const t=$("#task");t.hidden=true;t.innerHTML="";$("#krax").classList.remove("hide");d&&d(true)},900)}
 function right(){sfx("quick-positive");if(Math.random()<.35)say(pick(Math.random()<.5?GEN.nRight:GEN.kRight))}
-function wrong(){sfx("cartoon-boing");if(Math.random()<.5)say(pick(GEN.kWrong))}
+function wrong(){sfx("cartoon-boing");kWrong();if(Math.random()<.5)say(pick(GEN.kWrong))}
 function runTask(T,tok){
   return new Promise(res=>{taskDone=res;$("#player").classList.add("tasking");const t=$("#task");t.hidden=false;t.innerHTML="";
     ({find:taskFind,hot:taskHot,sort:taskSort,pick:taskPick,explore:taskExplore,count:taskCount,layers:taskLayers,rounds:taskRounds,order:taskOrder})[T.kind](T,t)});
@@ -1092,6 +1094,26 @@ function endSelf(){
   $("#again").onclick=startSelf;$("#home2").onclick=()=>{music(null);renderHome();show("home")};
   sfx(n>=12?"level-completed":"page-turn");if(n>=12)say(GEN.nDone);
 }
+
+
+// ---------- Krax i cirkeln: video som pratar när hans röst hörs ----------
+const KVAD={"omg-ch09-a-krax":[[0.1,0.84],[1.08,1.76],[2.04,5.06],[6.44,7.74],[8.36,8.66],[9.16,9.94],[10.46,10.92],[12.48,16.76],[17.06,18.66],[18.98,19.76],[20.96,21.6],[21.96,25.06],[26.06,28.86],[30.0,33.48],[34.84,35.6],[36.12,37.34],[38.8,40.92],[41.44,42.02],[43.3,44.5],[44.94,46.52],[46.92,47.64],[47.92,48.94]],"omg-ch09-b-krax":[[0.06,1.86],[2.18,2.54],[2.76,3.68],[3.98,6.08],[6.44,7.48],[7.94,9.42],[10.0,11.74],[12.06,12.96],[13.5,15.54],[15.88,16.66],[16.98,18.92]],"omg-ch09-c-krax":[[0.14,2.0],[2.46,4.58],[4.98,6.68],[6.94,7.88],[8.24,8.98],[9.28,12.46]],"omg-ch09-d-krax":[[0.1,3.22],[3.66,4.52],[5.02,6.12],[6.64,7.52],[7.96,9.74],[10.28,11.18],[11.66,12.64],[13.04,14.32]],"omg-ch09-e-krax":[[0.1,1.62],[1.96,3.3],[3.82,4.94],[5.24,6.48],[7.08,7.54],[7.82,10.88],[11.38,12.62]],"omg-ch09-f-krax":[[0.12,2.3],[2.68,9.1],[9.52,11.38]],"omg-ch09-g-krax":[[0.14,1.76],[2.08,2.88],[3.44,6.4],[6.92,9.04],[9.36,12.06]],"omg-ch09-h-krax":[[0.08,1.78],[2.06,4.18],[4.58,8.16],[8.6,13.2],[13.52,15.62],[15.94,17.48],[17.7,18.32]],"omg-ch10-a-krax":[[0.12,1.68],[2.2,3.38],[3.74,5.12]],"omg-ch10-b-krax":[[0.1,2.76],[3.2,4.18],[4.72,6.14],[6.64,8.78],[9.1,10.74],[11.4,12.02],[12.56,13.42],[14.06,16.34]],"omg-ch10-c-krax":[[0.14,3.24],[3.8,6.16],[6.56,7.6],[8.0,9.42]],"omg-ch10-d-krax":[[0.12,0.92],[1.26,2.56],[2.86,3.78],[4.3,4.86],[5.4,7.14],[7.74,10.42]],"omg-ch10-e-krax":[[0.04,1.62],[1.88,3.2],[3.58,6.54],[6.8,7.78],[8.28,9.92],[10.22,11.98]],"omg-ch10-f-krax":[[0.08,1.4],[1.62,2.62],[2.94,5.74],[6.58,8.32]],"omg-ch10-g-krax":[[0.08,1.06],[1.48,3.76],[4.2,7.28],[7.56,8.26],[8.82,12.02]],"omg-ch10-h-krax":[[0.1,2.38],[2.64,4.3],[4.52,8.36],[8.6,12.7],[13.24,14.08],[14.38,15.64],[16.2,16.82],[17.04,17.44],[17.92,18.5]],"omg-ch11-a-krax":[[0.08,5.02],[5.86,8.38],[8.84,11.88],[12.38,13.16],[13.5,15.14],[15.5,16.48],[16.94,18.94],[19.2,20.88]],"omg-ch11-b-krax":[[0.1,4.2],[4.6,7.78],[8.36,9.32],[9.74,10.86],[11.26,15.02],[15.56,17.34]],"omg-ch11-c-krax":[[0.12,3.54],[4.1,6.96],[7.48,10.26],[10.58,11.32]],"omg-ch11-d-krax":[[0.06,4.32],[4.62,8.54],[9.0,10.52],[10.78,12.26],[12.66,14.1]],"omg-ch11-e-krax":[[0.06,2.46],[2.74,5.54],[6.02,7.8],[8.24,8.68],[9.0,10.92],[11.46,12.68],[13.06,14.68]],"omg-ch11-f-krax":[[0.14,0.78],[1.08,3.62],[4.18,5.48],[6.06,8.1],[8.68,9.82],[10.06,10.82],[11.4,12.2],[12.52,13.66],[14.12,15.0]],"omg-ch11-g-krax":[[0.04,1.68],[1.92,2.94],[3.18,4.74],[5.0,7.8],[8.28,11.4],[11.78,12.92]],"omg-ch11-h-krax":[[0.04,0.94],[1.16,3.52],[4.2,6.48],[6.96,9.72],[10.08,11.42],[11.96,19.0],[19.42,24.38],[24.88,27.58],[27.88,28.52]],"omg-general-krax":[[0.08,1.64],[2.04,3.46],[3.88,6.46],[6.86,7.5],[8.1,8.22],[8.78,9.7],[10.2,13.3],[13.74,14.26],[14.82,20.1],[20.42,21.58],[22.04,22.52]]};
+const kv={};let kState="listen",kCurFile=null,kTalkClip="talk1",kWrongT=0;
+function kraxInit(){
+  const alpha=!/^((?!chrome|android).)*safari/i.test(navigator.userAgent),ext=alpha?"webm":"mp4";
+  document.querySelectorAll("#krax video").forEach(v=>{kv[v.dataset.k]=v;v.src=`video/krax-${v.dataset.k}.${ext}`;v.muted=true;v.play().catch(()=>{})});
+  kv.listen.addEventListener("playing",()=>$("#krax").classList.add("vid"),{once:true});
+  // om webbläsaren väntar på ett klick innan videon får spela
+  document.addEventListener("pointerdown",()=>Object.values(kv).forEach(v=>{if(v.paused)v.play().catch(()=>{})}),{once:true});
+  requestAnimationFrame(kTick);
+}
+function kShow(k){if(k===kState)return;kState=k;for(const n of ["talk1","talk2","wrong"])kv[n].classList.toggle("on",n===k)}
+function kTick(){requestAnimationFrame(kTick);let k="listen";
+  if(kCurFile&&vCur&&!vCur.paused){const t=vCur.currentTime;if((KVAD[kCurFile]||[]).some(([a,b])=>t>=a-.04&&t<b))k=kTalkClip}
+  if(performance.now()<kWrongT)k="wrong";kShow(k)}
+function kWrong(){if(!kv.wrong)return;try{kv.wrong.currentTime=9.6}catch(e){}kv.wrong.play().catch(()=>{});kWrongT=performance.now()+3000}
+const KCORR=/^(Nej|Inte |Krax\.|Det är ingen|Stenen sover inte|Den fryser inte|Den är inte sjuk|Lägger du ägg|Lycka till|Det fanns ingen affär|Motorvägar hör|Lång och hängande|Varm, ja)/;
+kraxInit();
 
 // ---------- Start ----------
 const ALIGNMAP={"omg-general-narrator": [[0, 0.82], [0.71, 2.08], [1.99, 3.42], [3.51, 6.34], [6.57, 8.76], [9.05, 10.26], [10.35, 13.48]], "omg-general-krax": [[0.57, 1.58], [1.81, 3.62], [3.79, 7.74], [8.55, 9.9], [9.99, 14.62], [14.67, 16.58], [18.55, 22.75]]};
