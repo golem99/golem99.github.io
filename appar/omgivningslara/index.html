@@ -802,7 +802,8 @@ $("#plBack").onclick=()=>{pause();closeTask();atmo(null);music(null);stopSfx();r
 function finishChapter(){
   pause();saveS();
   sfx("level-completed");setCard(null);
-  bigStart(`<h3>Kapitel ${CH.n} klart!</h3><p>Nu får du visa vad du kommer ihåg.</p><div class="row"><button class="btn big light" id="goBtn" type="button">Frågor om kapitlet</button><button class="btn big alt" style="color:#fff" id="homeBtn" type="button">Tillbaka</button></div>`,()=>startQuiz(CH.id));
+  bigStart(`<h3>Kapitel ${CH.n} klart!</h3><p>Nu får du visa vad du kommer ihåg.</p><div class="row"><button class="btn big light" id="goBtn" type="button">Frågor om kapitlet</button>${CH.id==="k11"?'<button class="btn big light" id="selfGo" type="button">Bokens frågor inför provet</button>':""}<button class="btn big alt" style="color:#fff" id="homeBtn" type="button">Tillbaka</button></div>`,()=>startQuiz(CH.id));
+  if($("#selfGo"))$("#selfGo").onclick=()=>{$("#bigstart").hidden=true;atmo(null);startSelf()};
   $("#homeBtn").onclick=()=>{$("#bigstart").hidden=true;atmo(null);music(null);renderHome();show("home")};
   say(GEN.nDone);
 }
