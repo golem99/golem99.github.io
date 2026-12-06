@@ -483,24 +483,24 @@ const DIR={
    7:{card:"Människan är också\nett däggdjur",bg:"ch10-b-fox-den-family",atmo:"forest-quiet",sp:[]},
    9:{bg:"ch10-b-forest-animals",atmo:"forest-european-ambience",
      task:{kind:"find",title:"Hitta djuren i skogen",items:[
-     {hot:{x:12.8,y:35.8,r:3},n:"Hackspett",d:"hackspetten"},{hot:{x:35.6,y:51.7,r:7},n:"Älg",d:"älgen"},{hot:{x:57.7,y:83.2,r:3.5},n:"Räv",d:"räven"}]}}},
+     {hot:{x:12.8,y:33.2,r:3},n:"Hackspett",d:"hackspetten"},{hot:{x:35.6,y:52.0,r:7},n:"Älg",d:"älgen"},{hot:{x:57.7,y:89.4,r:3.5},n:"Räv",d:"räven"}]}}},
  "ch10-c":{bg:"ch10-c-pond-summer-animals",atmo:"forest-frogs",
-   1:{zoom:[49,85,1.7,-24],card:"Växelvarma:\ngroda, ödla, orm"},
+   1:{zoom:[49,82.2,2,-17],card:"Växelvarma:\ngroda, ödla, orm"},
    3:{card:"Växelvarm: kroppen följer\nvädrets temperatur",sfx:"long-pop"},
    4:{bg:"ch10-c-pond-winter",zoom:0,atmo:"winter-wind-loop",sp:[],card:"Dvala"},5:{card:null,pose:"talk-06"},
    6:{bg:"ch10-c-pond-summer-animals",atmo:"forest-frogs"}},
  "ch10-d":{bg:"ch10-d-anthill",atmo:"forest-quiet",
-   1:{sp:[{id:"ch10-small-creatures-01",x:30,y:82,h:12,move:40}],pose:"talk-04"},
+   1:{sp:[{id:"ch10-small-creatures-01",x:30,y:86.1,h:14.2,move:40}],pose:"talk-04"},
    2:{card:"Insekt: tre kroppsdelar,\nsex ben, antenner,\nhårt skal"},
    3:{card:null,sp:[],task:{kind:"count",title:"Hur många ben har myran?",img:"ch10-small-creatures-03",opts:["4","6","8"],ok:"6"}},
-   5:{sp:[{id:"ch10-small-creatures-04",x:22,y:60,h:22}]},
+   5:{sp:[{id:"ch10-small-creatures-04",x:22,y:60.0,h:26.1}]},
    6:{sp:[],task:{kind:"count",title:"Hur många ben har spindeln?",img:"ch10-small-creatures-04",opts:["6","8","10"],ok:"8"}},
    7:{card:"Spindeln är ett spindeldjur"}},
  "ch10-e":{bg:"ch10-e-trees-summer",atmo:"forest-windy-birds",
    1:{card:"Gran och tall:\nupp till 40 meter"},2:{card:null,pose:"action-01"},3:{card:"Barrträd:\nbarr med vaxyta"},
    4:{bg:"ch10-e-trees-winter",atmo:"winter-wind-loop",card:null,pose:"talk-06"},5:{card:"Lövträd tappar\nlöven på vintern"},
    6:{bg:"ch10-e-trees-summer",atmo:"forest-windy-birds",card:"Gran: långa kottar, ett barr\nTall: små kottar, två barr"},
-   7:{card:null,sp:[{id:"ch09-sort-icons-09",x:30,y:80,h:16}]},8:{sp:[]}},
+   7:{card:null,sp:[{id:"ch09-sort-icons-09",x:30,y:86,h:19}]},8:{sp:[]}},
  "ch10-f":{bg:"ch10-f-forest-layers",atmo:"forest-european-ambience",
    1:{card:"Skogen växer i skikt"},2:{card:null,pose:"talk-02"},3:{card:"Trädskiktet\nBuskskiktet"},5:{card:"Fältskiktet\nBottenskiktet"},6:{card:null},
    7:{task:{kind:"layers",title:"Sätt varje växt på rätt våning",items:[
@@ -508,9 +508,9 @@ const DIR={
      ["ch10-layer-plants-02","Lav","b"],["ch10-layer-plants-04","Harsyra","f"],["ch10-layer-plants-08","Vide","bu"],["ch10-layer-plants-03","Gräs","f"]]}}},
  "ch10-g":{bg:"ch10-g-underground",atmo:"forest-quiet",
    1:{sfx:"digging-in-garden"},2:{pose:"action-08"},3:{card:"Svampar är inte växter"},
-   4:{card:"Hatt, ring, fot\noch mycel",sp:[{id:"ch10-fungi-03",x:22,y:92,h:62}]},5:{card:null},
-   6:{card:"Flugsvampen är giftig!",sp:[{id:"ch10-fungi-03",x:22,y:92,h:62}],img2:null},
-   7:{card:null,sp:[{id:"ch10-fungi-04",x:20,y:82,h:16},{id:"ch10-fungi-05",x:40,y:84,h:18}]},
+   4:{card:"Hatt, ring, fot\noch mycel",sp:[{id:"ch10-fungi-03",x:22,y:96.1,h:73.5}]},5:{card:null},
+   6:{card:"Flugsvampen är giftig!",sp:[{id:"ch10-fungi-03",x:22,y:96.1,h:73.5}],img2:null},
+   7:{card:null,sp:[{id:"ch10-fungi-04",x:20,y:84.2,h:19.0},{id:"ch10-fungi-05",x:40,y:86.6,h:21.3}]},
    8:{sp:[],card:"Svampar gör ny jord\nav döda växter"},10:{card:"Släng aldrig skräp\ni skogen"}},
  "ch10-h":{bg:"ch10-h-forest-sunset",atmo:"summer-night-forest",
    3:{pose:"talk-06"},5:{card:"Uppdrag: leta upp\nskogens fyra skikt"},6:{card:null,pose:"action-01",sfxAt:[.85,"raven-call"]}},
@@ -575,7 +575,7 @@ const DIR={
 };
 const CHAPTERS=[
  {id:"k9",n:9,music:"town",title:"Din omgivning är din närmiljö",cover:"ch09-a-water-tower-view",scenes:["ch09-a","ch09-b","ch09-c","ch09-d","ch09-e","ch09-f","ch09-g","ch09-h"]},
- {id:"k10",n:10,title:"Naturmiljö",cover:"ch10-b-forest",scenes:["ch10-a","ch10-b","ch10-c","ch10-d","ch10-e","ch10-f","ch10-g","ch10-h"]},
+ {id:"k10",n:10,title:"Naturmiljö",cover:"ch10-b-forest",wide:1,music:"forest",scenes:["ch10-a","ch10-b","ch10-c","ch10-d","ch10-e","ch10-f","ch10-g","ch10-h"]},
  {id:"k11",n:11,title:"Jorden påverkar växterna",cover:"ch11-a-gravel-pit",wide:1,music:"gravel-pit",scenes:["ch11-a","ch11-b","ch11-c","ch11-d","ch11-e","ch11-f","ch11-g","ch11-h"]}
 ];
 const SHORT={"ch09-a":"Vattentornet","ch09-b":"Sjön","ch09-c":"Dalen förr och nu","ch09-d":"Kalhygget och maskrosen","ch09-e":"Parken","ch09-f":"Torget","ch09-g":"Taken","ch09-h":"Solnedgång vid tornet",
@@ -720,8 +720,11 @@ function sceneState(idx){
 function resetStage(sc){const D=DIR[sc]||{};setZoom(0);setBg(D.bg,true);setSprites([]);setCard(null);$("#say").innerHTML="";setPose("talk-01")}
 let front,back,curBg=null;front=$("#bgA");back=$("#bgB");
 let bgGen=0;
+// 3:2-bilder i 16:9-kapitel: hur bilden beskärs i höjdled (0 = behåll toppen, 100 = behåll botten, annars mitten)
+const CROPY={"ch10-c-pond-summer-animals":100,"ch10-c-pond-winter":100,"ch10-d-anthill":60,"ch10-e-trees-summer":0,"ch10-e-trees-winter":0,"ch10-f-forest-layers":100,"ch10-g-underground":70};
 function setBg(name,instant){
   if(!name||name===curBg)return;curBg=name;const url="img/"+name+".webp";const gen=++bgGen;
+  back.style.objectPosition="50% "+(CROPY[name]??50)+"%";
   $("#blur").style.backgroundImage=`url(${url})`;if(!$("#kbg").style.backgroundImage)$("#kbg").style.backgroundImage=`url(${url})`;
   const t=back,o=front;t.onload=null;
   const swap=()=>{if(gen!==bgGen)return;t.classList.add("show");o.classList.remove("show");front=t;back=o};
