@@ -582,11 +582,11 @@ const SHORT={"ch09-a":"Vattentornet","ch09-b":"Sjön","ch09-c":"Dalen förr och 
  "ch11-a":"Grustaget","ch11-b":"Berggrunden","ch11-c":"Istiden","ch11-d":"Grus, sand och lera","ch11-e":"Morän","ch11-f":"Mull och torv","ch11-g":"Fyra tallar","ch11-h":"Fossilet"};
 // korta repliker: [fil, stycke]
 const GEN={
- nRight:[["omg-general-narrator",0],["omg-general-narrator",1]],
- nWrong:[["omg-general-narrator",3],["omg-general-narrator",4]],
+ nRight:[["omg-general-narrator",0],["omg-general-narrator",1],["omg-gen-narrator-r1",0],["omg-gen-narrator-r2",0],["omg-gen-narrator-r3",0],["omg-gen-narrator-r4",0],["omg-gen-narrator-r5",0]],
+ nWrong:[["omg-general-narrator",3],["omg-general-narrator",4],["omg-gen-narrator-w1",0],["omg-gen-narrator-w2",0],["omg-gen-narrator-w3",0],["omg-gen-narrator-w4",0],["omg-gen-narrator-w5",0]],
  nNext:["omg-general-narrator",5], nDone:["omg-general-narrator",6],
- kRight:[["omg-general-krax",0],["omg-general-krax",1],["omg-general-krax",2]],
- kWrong:[["omg-general-krax",3],["omg-general-krax",4]], kStreak:["omg-general-krax",5], kHello:["omg-general-krax",6]
+ kRight:[["omg-general-krax",0],["omg-general-krax",1],["omg-general-krax",2],["omg-gen-krax-r1",0],["omg-gen-krax-r2",0],["omg-gen-krax-r3",0],["omg-gen-krax-r4",0],["omg-gen-krax-r5",0]],
+ kWrong:[["omg-general-krax",3],["omg-general-krax",4],["omg-gen-krax-w1",0],["omg-gen-krax-w2",0],["omg-gen-krax-w3",0],["omg-gen-krax-w4",0],["omg-gen-krax-w5",0]], kStreak:["omg-general-krax",5], kHello:[["omg-general-krax",6],["omg-gen-krax-h1",0],["omg-gen-krax-h2",0],["omg-gen-krax-h3",0]]
 };
 
 // ---------- Sparat ----------
@@ -817,7 +817,7 @@ let taskDone=null;
 function closeTask(){$("#player").classList.remove("tasking");const t=$("#task");t.hidden=true;t.innerHTML="";$("#krax").classList.remove("hide");if(taskDone){const d=taskDone;taskDone=null;d(false)}}
 function finishTask(){sfx("achievement-bell");const d=taskDone;taskDone=null;setTimeout(()=>{$("#player").classList.remove("tasking");const t=$("#task");t.hidden=true;t.innerHTML="";$("#krax").classList.remove("hide");d&&d(true)},900)}
 function right(){sfx("quick-positive");if(Math.random()<.35)say(pick(Math.random()<.5?GEN.nRight:GEN.kRight))}
-function wrong(){sfx("cartoon-boing");kWrong();if(Math.random()<.5)say(pick(GEN.kWrong))}
+function wrong(){sfx("cartoon-boing");kWrong();if(Math.random()<.5)say(pick(Math.random()<.5?GEN.nWrong:GEN.kWrong))}
 function runTask(T,tok){
   return new Promise(res=>{taskDone=res;$("#player").classList.add("tasking");const t=$("#task");t.hidden=false;t.innerHTML="";
     ({find:taskFind,hot:taskHot,sort:taskSort,pick:taskPick,explore:taskExplore,count:taskCount,layers:taskLayers,rounds:taskRounds,order:taskOrder})[T.kind](T,t)});
@@ -1129,10 +1129,10 @@ const KCORR=/^(Nej|Inte |Krax\.|Det är ingen|Stenen sover inte|Den fryser inte|
 kraxInit();
 
 // ---------- Start ----------
-const ALIGNMAP={"omg-general-narrator": [[0, 0.82], [0.71, 2.08], [1.99, 3.42], [3.51, 6.34], [6.57, 8.76], [9.05, 10.26], [10.35, 13.48]], "omg-general-krax": [[0.57, 1.58], [1.81, 3.62], [3.79, 7.74], [8.55, 9.9], [9.99, 14.62], [14.67, 16.58], [18.55, 21.75]]};
+const ALIGNMAP={"omg-gen-krax-h1": [[0, 3.38]],"omg-gen-krax-h2": [[0, 2.4]],"omg-gen-krax-h3": [[0.02, 3.6]],"omg-gen-krax-r1": [[0, 2.9]],"omg-gen-krax-r2": [[0, 2.96]],"omg-gen-krax-r3": [[0, 3.48]],"omg-gen-krax-r4": [[0, 1.72]],"omg-gen-krax-r5": [[0, 1.98]],"omg-gen-krax-w1": [[0, 4.98]],"omg-gen-krax-w2": [[0, 3.08]],"omg-gen-krax-w3": [[0, 4.8]],"omg-gen-krax-w4": [[0, 2.4]],"omg-gen-krax-w5": [[0, 2.96]],"omg-gen-narrator-r1": [[0, 1.26]],"omg-gen-narrator-r2": [[0, 1.52]],"omg-gen-narrator-r3": [[0, 1.0]],"omg-gen-narrator-r4": [[0, 1.28]],"omg-gen-narrator-r5": [[0, 1.44]],"omg-gen-narrator-w1": [[0, 2.68]],"omg-gen-narrator-w2": [[0, 3.84]],"omg-gen-narrator-w3": [[0, 2.48]],"omg-gen-narrator-w4": [[0, 3.28]],"omg-gen-narrator-w5": [[0, 3.32]], "omg-general-narrator": [[0, 0.82], [0.71, 2.08], [1.99, 3.42], [3.51, 6.34], [6.57, 8.76], [9.05, 10.26], [10.35, 13.48]], "omg-general-krax": [[0.57, 1.58], [1.81, 3.62], [3.79, 7.74], [8.55, 9.9], [9.99, 14.62], [14.67, 16.58], [18.55, 21.75]]};
 renderHome();
 let welcomed=false;
-document.addEventListener("pointerdown",()=>{if(welcomed)return;welcomed=true;if($("#home").classList.contains("on")&&Object.keys(S.scenes).length)say(GEN.kHello)});
+document.addEventListener("pointerdown",()=>{if(welcomed)return;welcomed=true;if($("#home").classList.contains("on")&&Object.keys(S.scenes).length)say(pick(GEN.kHello))});
 </script>
 </body>
 </html>
