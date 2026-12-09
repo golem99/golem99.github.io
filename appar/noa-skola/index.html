@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noa-skolan</title>
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131b" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Noa-skolan">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1b1f2e;--muted:#676b7a;--line:#e2dacb;--accent:#2f4fd8;--accent2:#6a3fc9;--ok:#1d8553;--bad:#c33f2c;--okbg:#e2f2e9;--badbg:#fbe5e0;--mid:#b7791f;--midbg:#fbf0dc;--chip:#ebe5d8}
+@media (prefers-color-scheme:dark){:root{--bg:#11131b;--card:#1a1d29;--ink:#ecebf2;--muted:#9a9db0;--line:#2c3042;--accent:#7f96ff;--accent2:#ab8dff;--ok:#4cc38a;--bad:#ff7d69;--okbg:#15301f;--badbg:#3a1d19;--mid:#f0b85a;--midbg:#3a2c12;--chip:#242838}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.top{position:relative;padding:22px 18px 18px;overflow:hidden}
+.top h1{font-size:34px;font-weight:800;line-height:1.05;position:relative}
+.top p{margin:6px 0 0;color:var(--muted);position:relative;max-width:70%}
+.mosaic{position:absolute;right:-10px;top:-10px;width:190px;height:150px;opacity:.95;pointer-events:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.chap{display:block;width:100%;text-align:left}
+.chap .no{font-family:Fraunces,serif;font-weight:800;font-size:28px;color:var(--accent);line-height:1}
+.row{display:flex;gap:12px;align-items:center}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.bar{height:7px;background:var(--chip);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9px;transition:width .4s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;min-height:52px}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:96px}
+.mode b{display:block;font-size:17px}
+.mode span{font-size:14px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.mode .ic{font-size:22px;display:block;margin-bottom:4px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);padding:8px 0;font-size:15px}
+.tip{background:var(--chip);border-radius:14px;padding:12px 14px;font-size:15px;margin:12px 0}
+.tip b{color:var(--accent)}
+.qhead{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.qhead .bar{flex:1;margin:0}
+.x{width:40px;height:40px;border-radius:12px;background:var(--chip);font-size:20px}
+.qtype{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);font-weight:700}
+.qtext{font-size:21px;line-height:1.35;margin:6px 0 16px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;margin:8px 0;border-radius:14px;background:var(--card);border:1.5px solid var(--line);min-height:52px;line-height:1.35}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.mid{background:var(--midbg)}
+.fb b{display:block;margin-bottom:2px}
+textarea{width:100%;min-height:110px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px;resize:vertical}
+.model{background:var(--card);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:12px 0}
+.grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grade button{padding:12px 6px;border-radius:14px;font-weight:700;min-height:52px}
+.g0{background:var(--badbg);color:var(--bad)}.g1{background:var(--midbg);color:var(--mid)}.g2{background:var(--okbg);color:var(--ok)}
+.flip{perspective:1000px;margin:14px 0}
+.fc{position:relative;min-height:230px;transition:transform .45s;transform-style:preserve-3d}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.b{transform:rotateY(180deg);font-size:18px}
+.face h2{font-size:28px}
+.read h2{font-size:22px;margin:26px 0 6px}
+.read h3{font-size:19px;margin:20px 0 4px}
+.read p{margin:8px 0}
+.remember{background:var(--chip);border-radius:16px;padding:14px 16px}
+.remember li{margin:4px 0}
+.tabs{display:flex;gap:6px;background:var(--chip);padding:4px;border-radius:14px;margin:10px 0}
+.tabs button{flex:1;padding:9px 4px;border-radius:11px;font-size:15px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--card);color:var(--ink)}
+.term{padding:10px 0;border-bottom:1px solid var(--line)}
+.term:last-child{border:0}
+.big{font-family:Fraunces,serif;font-size:56px;font-weight:800;line-height:1}
+.miss{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.miss:last-child{border:0}
+.stack>*+*{margin-top:10px}
+.foot{text-align:center;margin-top:28px}
+.foot button{color:var(--muted);font-size:14px;text-decoration:underline}
+.fade{animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SUBJECTS=[];
+// ===== ÄMNE: RELIGION (etik, åk 9) =====
+// Format:
+//  mc:   ['id','fråga','rätt svar',['fel1','fel2','fel3'],'förklaring']
+//  tf:   ['id','påstående',true/false,'förklaring']
+//  open: ['id','fråga','modellsvar']
+SUBJECTS.push({
+id:'religion', name:'Religion', sub:'Etik · åk 9',
+chapters:[
+
+// ---------- KAPITEL 3 ----------
+{id:'r3', no:3, title:'Ordets makt', pages:'s. 35–45',
+remember:['Åsikts- och yttrandefrihet är mänskliga rättigheter, men yttrandefriheten har gränser.','Handlingar kan bedömas enligt följder, plikter och dygder.','De flesta religioner betonar ärlighet och att tala sanning.'],
+read:[
+{h:'Edward Snowden',p:['Edward Snowden arbetade för USA:s underrättelsetjänst. Han tyckte att orsakerna till att samla in information var rätt, men att sättet var fel.','Han blev världskänd när han berättade för medier att NSA (Nationella säkerhetsmyndigheten) i USA avlyssnar vanliga människors telefonsamtal. Det väckte frågan om det är rätt att avlyssna människor för landets säkerhet, och om något är viktigare än rätten till ett skyddat privatliv.','Han bröt mot arbetsgivarens regler genom att offentliggöra hemligstämplad information och blev avskedad. Han förlorade jobbet, hemmet och möjligheten att träffa familj och vänner. Han flydde utomlands, passet drogs in och han vågar inte återvända.','Många ser honom som en hjälte, andra som en landsförrädare. Hans historia visar att det kan vara svårt att välja rätt.']},
+{h:'Åsikts- och yttrandefrihet',p:['Enligt FN:s deklaration om de mänskliga rättigheterna har alla rätt till åsiktsfrihet och yttrandefrihet. Man får skapa sin egen uppfattning och berätta den offentligt. Alla har också rätt att skaffa och ta emot information från medier, och ingen får hindra det.','Rättigheterna förbjuder också att diskriminera och förolämpa andra. När man bedömer vad man kan säga ska man tänka på både sina skyldigheter och följderna av det man säger.','Politiker kritiseras hårt och måste stå ut med det. Öppen diskussion och kritik är viktigt för att demokratin ska fungera, men man måste skilja på yttrandefrihet och orimliga angrepp på andra personer.']},
+{h:'Hatprat',p:['Tidskriften Charlie Hebdo i Paris utsattes 2015 för ett terrordåd, eftersom den hade publicerat karikatyrer av muslimska figurer. Dådet fördömdes i många länder, också av en del islamska samfund. Efteråt kom en våg av hatprat mot muslimer.','Hatprat är åsikter som är avsedda att såra och förolämpa andra och som publiceras offentligt. Det sprids särskilt i sociala medier där man kan vara anonym.','Den gyllene regeln gäller också yttrandefrihet: säg och skriv inte sådant som du själv skulle uppfatta som sårande. Man kan diskutera svåra frågor utan att såra.']},
+{h:'Hädelse',p:['Islam tillåter inte kritik av profeten Muhammed eller Koranen. Judendomen och kristendomen har genom historien sett mycket allvarligt på hädelse, alltså att tala illa om Gud.','Hädelse var straffbart i Finland, men avskaffades som brottsrubricering 1999. Författaren Hannu Salama dömdes på 1960-talet till villkorligt fängelse för boken Midsommardansen. Förlaget fick förstöra osålda böcker och texten censurerades. Först 1990 kom boken ut i sin ursprungliga form.']},
+{h:'Tre etiska teorier',p:['Konsekvensetik: en handling är god om följderna är goda. Snowdens handlingar var olagliga, men ledde till att NSA ändrade sina metoder och att domstolar i USA konstaterade att avlyssningen var olaglig. Ur konsekvensetisk synvinkel var det alltså rätt.','Pliktetik: en handling är god om den följer gemensamt överenskomna regler, till exempel lagar. Snowden bröt mot USA:s lagar och arbetsgivarens regler, så enligt pliktetiken var det fel.','Dygdetik: en handling är god om den visar goda karaktärsdrag, som hederlighet och mod. Snowden ville vara ärlig och handlade därför troligen rätt. Motsatsen till dygd är last. I hans fall hade lasten varit att vara oärlig och gömma undan det han visste.','Aristoteles (384–322 f.Kr.) var en grekisk filosof som ansåg att bland annat vishet, mod, rättvisa och måttfullhet är dygder.']},
+{h:'Gränser och censur',p:['Yttrandefriheten ger inte rätt till hatprat. I många länder begränsas den också av andra skäl. Makthavarna säger att det är för att skydda samhället, men det stämmer vanligen inte.','I till exempel Kina granskar myndigheterna texter och bilder innan de publiceras, och folkets tillgång till internet och sociala medier begränsas. Myndigheterna säger att det skyddar folket, men i verkligheten är det censur som ska hindra motståndare att sprida sitt budskap och bygga upp en opposition.','I Finland finns ingen censur. Men föräldrar kan använda barnlås så att barn inte kommer åt skadliga sidor, till exempel med pornografi eller grovt våld. Det godkänns eftersom det skyddar barn.','Internet har använts för att planera bombattacker och sälja narkotika. Brott är olagliga var de än sker, och myndigheterna övervakar internet. Polisen är aktiv på sociala medier.']},
+{h:'Storebror ser dig',p:['Uttrycket kommer från George Orwells roman 1984 som kom ut 1949. Där övervakar Storebror alla medborgare, privatlivet är inte skyddat och staten har skapat nyspråk, ett så förenklat språk att det är omöjligt att kritisera makthavarna.','Capitol i Hungerspelen påminner om Storebror. Båda beskriver en totalitär stat där statens makt når alla delar av samhället.']},
+{h:'Medier och felaktig information',p:['De flesta medier i Finland följer journalistreglerna: informationen ska vara sanningsenlig och kontrolleras så noga som möjligt. Om en redaktion bryter mot reglerna kan vem som helst anmäla det till Opinionsnämnden för massmedier, som kan kräva en offentlig rättelse.','Mediaföretagens reklamintäkter beror på antalet klick. Därför görs rubrikerna lockande, men nyheten bakom är inte vad rubriken lovar. Det kallas klickbete.','Alternativa medier har uppstått som protest mot de traditionella medierna. De förbinder sig inte till journalistreglerna, och artiklarna kan vara helt felaktiga eftersom ingen kontrollerar innehållet.','I sociala medier kan vem som helst uttrycka sina åsikter, ofta anonymt, och felaktig information sprids snabbt.','På 2010-talet blev fake news (falska nyheter) ett vanligt begrepp. Det används också för att avfärda nyheter som är sanna.']},
+{h:'Exempel på journalistreglerna',p:['Journalister är i första hand ansvariga inför läsare, lyssnare och tittare. Besluten om innehållet ska fattas på journalistiska grunder och får inte överlåtas till någon utanför redaktionen. Journalister ska avvisa påtryckningar. De ska sträva efter sanning och kontrollera uppgifter, även sådana som publicerats tidigare. Allas människovärde ska respekteras: etniskt ursprung, nationalitet, kön, sexuell orientering eller övertygelse får inte framställas nedlåtande.']},
+{h:'Privatlivet är skyddat',p:['En finländsk 16-årig pojke och hans vänner mobbades på Instagram med redigerade bilder och sårande texter. Mobbaren öppnade nya konton och påstod att hen bara ville imitera dem.','Yttrandefriheten kan missbrukas genom att publicera text eller bilder utan tillstånd. Vill du lägga upp bilder på en kompis måste du först fråga om lov. Alla har rätt till privatlivets skydd. Det som publiceras kan spridas vidare, även om man tar bort det.','Att skriva kränkande saker om någon kan vara ärekränkning, och den som utsatts kan anmäla det till polisen. Kvällstidningar skriver ofta om kända personers privatliv, men man får inte skriva om vanliga människors privatliv utan tillstånd.','I de tio budorden ingår att man inte ska tala osant om sin nästa, och buddhismen betonar sanning. Ärlighet och omsorg om andra är viktigt i många religioner. När den som skrivit elakheter träffar den drabbade öga mot öga ångrar hen sig ofta.','Sociala medier har också goda sidor. Benjamin Peltonen blev först känd i sociala medier, och det hjälpte hans karriär som artist.']},
+{h:'Anna Politkovskaja',p:['Anna Politkovskaja (1958–2006) var en rysk journalist och redaktör på veckotidningen Novaja Gazeta. Hon har blivit en symbol för yttrandefriheten.','Hon skrev om krigen i Tjetjenien, som försökte bli självständigt efter Sovjetunionens fall 1991, och beskrev kriget ur vanliga människors synvinkel. Hon kritiserade Rysslands ledning för krigen, korruption och brott mot de mänskliga rättigheterna.','Hon hotades och arresterades flera gånger, och hennes familj hotades. År 2006 mördades hon i hissen i huset där hon bodde. Ett pris till hennes minne delas ut till kvinnliga journalister i konfliktområden. Det första gick 2007 till hennes vän Natalia Estemirova, som mördades 2009 i Tjetjenien.']}
+],
+deep:[
+{h:'Bra att veta om Snowden',p:['Boken skriver att Snowden arbetade för CIA. Han hade jobbat där tidigare, men när han läckte uppgifterna 2013 arbetade han som konsult åt NSA. På provet räcker det att säga att han arbetade för USA:s underrättelsetjänst.','Den som avslöjar missförhållanden inifrån en organisation kallas visselblåsare. Ordet finns inte i boken, men kan vara bra att kunna.']},
+{h:'Vem kom på teorierna?',p:['Dygdetiken går tillbaka till Aristoteles. Pliktetiken förknippas ofta med den tyske filosofen Immanuel Kant (1700-talet), som menade att man ska handla efter regler som borde gälla alla. Konsekvensetiken förknippas med engelsmännen Jeremy Bentham och John Stuart Mill, som ville att handlingar ska ge så mycket lycka som möjligt för så många som möjligt. Namnen står inte i boken, men de ger pluspoäng i ett resonemang.']},
+{h:'Censur och musik: Sjostakovitj',p:['Även musik har censurerats. År 1936 sågades den ryske tonsättaren Dmitrij Sjostakovitjs opera Lady Macbeth från Mtsensk i partitidningen Pravda, sannolikt på order av Stalin. Sjostakovitj levde sedan i rädsla för att arresteras, och fick anpassa sin musik efter vad makthavarna godkände. Det är ett tydligt exempel på hur censur i en totalitär stat inte bara stoppar texter utan också styr konst och tankar.']},
+{h:'Så skriver du ett bra etiskt resonemang',p:['1) Beskriv situationen kort. 2) Visa minst två synvinklar, till exempel konsekvensetik och pliktetik. 3) Använd ett exempel ur boken, som Snowden eller Politkovskaja. 4) Ta ställning själv och motivera med ett ”eftersom”. Det är just motiveringen som ger poäng.']}
+],
+terms:[
+['Åsiktsfrihet','Rätten att ha och skapa sina egna åsikter och uppfattningar.'],
+['Yttrandefrihet','Rätten att uttrycka sina åsikter offentligt och att skaffa och ta emot information. En mänsklig rättighet, men den har gränser.'],
+['Hatprat','Åsikter som är avsedda att såra och förolämpa andra och som publiceras offentligt.'],
+['Hädelse','Att tala illa om Gud. Var straffbart i Finland fram till 1999.'],
+['Censur','När makthavare granskar och stoppar texter och bilder för att hindra kritik och opposition.'],
+['Konsekvensetik','En handling är god om dess följder är goda.'],
+['Pliktetik','En handling är god om den följer gemensamt överenskomna regler, till exempel lagar.'],
+['Dygdetik','En handling är god om den visar goda karaktärsdrag som hederlighet och mod.'],
+['Dygd','Ett gott karaktärsdrag, till exempel vishet, mod, rättvisa eller måttfullhet.'],
+['Last','Motsatsen till dygd: ett dåligt karaktärsdrag, till exempel oärlighet.'],
+['Den gyllene regeln','Behandla andra så som du själv vill bli behandlad. Säg inte sådant du själv skulle uppfatta som sårande.'],
+['Journalistreglerna','Regler som de flesta medier i Finland följer: informationen ska vara sann och kontrolleras noga.'],
+['Opinionsnämnden för massmedier','Övervakar att journalistreglerna följs. Vem som helst kan anmäla, och nämnden kan kräva en offentlig rättelse.'],
+['Klickbete','En lockande rubrik som ger klick, men nyheten bakom är inte vad rubriken låter förstå.'],
+['Alternativa medier','Medier som uppstått som protest mot de traditionella medierna och som inte förbinder sig till journalistreglerna.'],
+['Fake news','Falska nyheter. Begreppet används också för att avfärda nyheter som är sanna.'],
+['Privatlivets skydd','Allas rätt till ett skyddat privatliv. Man får inte publicera bilder eller texter om andra utan lov.'],
+['Ärekränkning','Att skriva eller säga kränkande saker eller osanningar om någon. Kan anmälas till polisen.'],
+['Storebror','Makthavaren i Orwells roman 1984 som övervakar alla medborgare.'],
+['Nyspråk','Det förenklade språket i romanen 1984 som gör det omöjligt att kritisera makthavarna.'],
+['Barnlås','Gör att barn inte kommer åt skadliga webbsidor. Godkänns för att skydda barn.']
+],
+mc:[
+['r3m1','Vilken myndighet avslöjade Snowden att den avlyssnade vanliga människors telefonsamtal?','NSA i USA',['CIA i USA','FBI i USA','Supo i Finland'],'Snowden berättade för medier att NSA, Nationella säkerhetsmyndigheten i USA, avlyssnar vanliga människors telefonsamtal.'],
+['r3m2','Vad hände med Edward Snowden efter avslöjandena?','Han förlorade jobbet, flydde utomlands och fick passet indraget',['Han fick ett nytt jobb inom CIA och flyttade till Washington','Han dömdes till fängelse i USA men släpptes efter ett år','Han fick Nobels fredspris och blev rådgivare åt FN'],'Han förlorade jobb, hem och kontakten med familj och vänner. Han flydde, passet drogs in och han vågar inte återvända.'],
+['r3m3','Enligt konsekvensetiken var Snowdens handling …','rätt, eftersom följderna blev goda',['fel, eftersom han bröt mot lagen','rätt, eftersom han var modig och ärlig','fel, eftersom han var oärlig'],'Konsekvensetiken ser på följderna. NSA ändrade sina metoder och domstolar konstaterade att avlyssningen var olaglig.'],
+['r3m4','Enligt pliktetiken var Snowdens handling …','fel, eftersom han bröt mot USA:s lagar och arbetsgivarens regler',['rätt, eftersom följderna för vanliga människor blev goda','rätt, eftersom han visade mod och ärlighet inför alla','fel, eftersom han blev känd och tjänade pengar på det'],'Pliktetiken frågar om man följer gemensamma regler, till exempel lagar. Snowden bröt medvetet mot dem.'],
+['r3m5','Enligt dygdetiken handlade Snowden troligen rätt, eftersom …','han ville vara ärlig',['följderna blev goda','han följde lagen','han lydde sin arbetsgivare'],'Dygdetiken ser på karaktärsdrag. Att vara ärlig och modig är dygder. Att gömma undan det han visste hade varit en last.'],
+['r3m6','Vilken filosof nämner boken i samband med dygder?','Aristoteles',['Konfucius','Martin Luther','Augustinus'],'Aristoteles (384–322 f.Kr.) ansåg att bland annat vishet, mod, rättvisa och måttfullhet är dygder.'],
+['r3m7','Vilka dygder nämner Aristoteles enligt boken?','Vishet, mod, rättvisa och måttfullhet',['Rikedom, makt, skönhet och berömmelse','Lydnad, tystnad, flit och sparsamhet','Tro, hopp, kärlek och tålamod'],'Boken: Aristoteles ansåg att bland annat vishet, mod, rättvisa och måttfullhet är dygder.'],
+['r3m8','Vilket dokument säger att alla har rätt till åsikts- och yttrandefrihet?','FN:s deklaration om de mänskliga rättigheterna',['Genèvekonventionerna från efter andra världskriget','Journalistreglerna från Opinionsnämnden','FN:s konvention om barnens rättigheter'],'Enligt FN:s deklaration om de mänskliga rättigheterna har alla människor rätt till åsikts- och yttrandefrihet.'],
+['r3m9','Varför utsattes Charlie Hebdo för ett terrordåd 2015?','Tidskriften hade publicerat karikatyrer av muslimska figurer',['Tidskriften hade avslöjat hemliga dokument från polisen','Tidskriften hade spridit falska nyheter om en politiker','Tidskriften hade kritiserat den franska regeringen hårt'],'Orsaken var karikatyrerna. Dådet fördömdes i många länder, också av en del islamska samfund.'],
+['r3m10','Vad hände efter terrordådet mot Charlie Hebdo?','Det kom en våg av hatprat mot muslimer',['Hädelse förbjöds i hela Europa','Alla sociala medier stängdes i Frankrike','Tidskriften slutade skriva om religion'],'Efter dådet uppkom en våg av hatprat som riktade sig mot muslimer.'],
+['r3m11','När avskaffades hädelse som brottsrubricering i Finland?','1999',['1949','1969','1990'],'Hädelse var tidigare straffbart men avskaffades som brottsrubricering 1999.'],
+['r3m12','Vilken finländsk författare dömdes på 1960-talet för hädelse?','Hannu Salama',['Väinö Linna','Tove Jansson','Kari Mäkinen'],'Salama fick villkorligt fängelse för boken Midsommardansen. Boken kom ut i sin ursprungliga form först 1990.'],
+['r3m13','Vad hette boken som Hannu Salama dömdes för?','Midsommardansen',['Okänd soldat','Nitton åttiofyra','Kalevala'],'Salama ansågs ha hädat Gud i Midsommardansen. Förlaget fick förstöra osålda böcker.'],
+['r3m14','Hur motiverar myndigheterna i till exempel Kina sin granskning av medier?','Att det skyddar folket från skadliga inflytanden',['Att det sparar pengar åt staten och medierna','Att FN kräver det av alla stora länder','Att journalisterna själva har bett om det'],'Myndigheterna säger att det skyddar folket. I verkligheten är det censur som ska hindra motståndare och opposition.'],
+['r3m15','Vem skrev romanen 1984?','George Orwell',['Suzanne Collins','Hannu Salama','Aldous Huxley'],'Den brittiske författaren George Orwell skrev 1984, som kom ut 1949.'],
+['r3m16','Vad är nyspråk i romanen 1984?','Ett förenklat språk som gör det omöjligt att kritisera makthavarna',['Ett hemligt språk som motståndsrörelsen använder för att gömma sig','Ett nytt skolspråk som alla barn måste lära sig från början','Ett datorspråk som staten använder för att övervaka alla'],'Staten har skapat nyspråket (Newspeak) så att det inte går att kritisera makthavarna.'],
+['r3m17','Vad i Hungerspelen påminner om Orwells Storebror?','Capitol',['Distrikt 12','Arenan','Spotthärmarna'],'Capitol påminner om Storebror. Båda beskriver en totalitär stat där makten når alla delar av samhället.'],
+['r3m18','Vart kan vem som helst anmäla en redaktion som brutit mot journalistreglerna?','Opinionsnämnden för massmedier',['Polisen','Riksdagen','FN:s flyktingorgan'],'Opinionsnämnden för massmedier övervakar journalistreglerna och kan kräva en offentlig rättelse.'],
+['r3m19','Varför använder mediaföretag klickbete?','Reklamintäkterna beror på hur många klick de får',['Lagen kräver att rubriker ska vara lockande','Journalistreglerna säger att rubriker ska locka','Läsarna betalar en avgift för varje rubrik de läser'],'Ju fler klick, desto mer reklampengar. Rubriken lockar, men nyheten bakom är något annat.'],
+['r3m20','Vad skiljer alternativa medier från traditionella medier enligt boken?','De förbinder sig inte till journalistreglerna',['De ägs alltid av staten','De är förbjudna i Finland','De publicerar bara positiva nyheter'],'Ingen kontrollerar innehållet, så artiklarna kan vara helt felaktiga.'],
+['r3m21','Hur används begreppet fake news förutom om falska nyheter?','För att strunta i nyheter som är riktiga och sanna',['Om skämt och satir som sprids på sociala medier','Om nyheter som kommer från andra länder än Finland','Om reklam som ser ut som vanliga nyhetsartiklar'],'Boken: begreppet används också som ett sätt att strunta i nyheter som är riktiga och sanna.'],
+['r3m22','Vad måste du göra innan du lägger upp en bild av en kompis på sociala medier?','Fråga hen om lov',['Tagga hen','Redigera bilden','Ingenting, bilder är fria'],'Alla har rätt till privatlivets skydd. Det man publicerar kan spridas vidare, även om man tar bort det.'],
+['r3m23','Vad kan det vara fråga om när någon skriver sårande saker om en annan person på nätet?','Ärekränkning',['Hädelse','Censur','Klickbete'],'Ärekränkning kan anmälas till polisen.'],
+['r3m24','Vilket bud i de tio budorden handlar om att inte ljuga om andra?','Det åttonde',['Det första','Det femte','Det tionde'],'Det åttonde budet: Du skall inte vittna falskt mot din nästa.'],
+['r3m25','Vad händer ofta när den som skrivit elakheter träffar den drabbade öga mot öga?','Hen ångrar sig och ber om ursäkt',['Hen blir ännu elakare','Hen anmäler den drabbade','Ingenting förändras'],'När den andras lidande blir synligt är det inte längre så lätt att tycka som man gjorde anonymt på nätet.'],
+['r3m26','Vilken tidning var Anna Politkovskaja redaktör för?','Novaja Gazeta',['Pravda','Charlie Hebdo','Hufvudstadsbladet'],'Hon var redaktör på den ryska veckotidningen Novaja Gazeta.'],
+['r3m27','Vilken del av Ryssland skrev Politkovskaja särskilt om?','Tjetjenien',['Sibirien','Karelen','Krim'],'Tjetjenien försökte bli självständigt efter Sovjetunionens fall 1991, vilket ledde till flera krig.'],
+['r3m28','Vad hände med Anna Politkovskaja 2006?','Hon mördades i hissen i huset där hon bodde',['Hon fick Nobels fredspris för sitt arbete','Hon flydde till Finland och fick asyl där','Hon dömdes till fängelse för att ha hädat'],'Hon hade hotats och arresterats flera gånger innan hon mördades.'],
+['r3m29','Vem fick det första priset till Anna Politkovskajas minne 2007?','Natalia Estemirova',['Hannu Salama','Martti Ahtisaari','Benjamin Peltonen'],'Estemirova var Politkovskajas vän och kollega. Hon mördades 2009 i Tjetjenien.'],
+['r3m30','Hur blev Benjamin Peltonen känd?','Genom sociala medier, vilket hjälpte hans karriär som artist',['Genom en tv-tävling i Sverige som han vann flera gånger','Genom att han utsattes för hatprat som blev en stor nyhet','Genom att skriva artiklar om kriget i Tjetjenien'],'Boken använder honom som exempel på att sociala medier också har goda sidor.'],
+['r3m31','Vad säger journalistreglerna om människovärde?','Etniskt ursprung, nationalitet, kön, sexuell orientering eller övertygelse får inte framställas nedlåtande',['Journalister får skriva vad de vill om alla, så länge det är sant och kontrollerat','Bara kända personer och politiker har rätt till skydd av sitt människovärde','Människovärdet nämns inte i reglerna, eftersom det regleras i lagen'],'Allas människovärde ska respekteras.'],
+['r3m32','Vilket av följande är en av journalistreglerna?','Journalister ska kontrollera uppgifter, även sådana som publicerats tidigare',['Journalister ska alltid skriva positiva nyheter så att läsarna mår bra','Ägaren av tidningen bestämmer själv vad som får publiceras','Journalister får ta emot pengar för att skriva om ett företag'],'Reglerna säger också att journalister ska sträva efter sanning och avvisa påtryckningar.']
+],
+tf:[
+['r3t1','Yttrandefriheten ger rätt till hatprat.',false,'Nej. Yttrandefriheten ger inte rätt till hatprat och är därför inte obegränsad.'],
+['r3t2','De mänskliga rättigheterna förbjuder också att diskriminera och förolämpa andra.',true,'Ja. De garanterar yttrandefrihet men förbjuder diskriminering och förolämpningar.'],
+['r3t3','I Finland granskar myndigheterna texter innan de publiceras.',false,'Nej. I Finland finns ingen censur. Det är så i till exempel Kina.'],
+['r3t4','Hädelse är fortfarande ett brott i Finland.',false,'Nej. Hädelse avskaffades som brottsrubricering 1999.'],
+['r3t5','Enligt boken tillåter islam inte kritik av profeten Muhammed eller Koranen.',true,'Ja, så står det i boken.'],
+['r3t6','Politiker måste stå ut med hård kritik i offentligheten.',true,'Ja. Öppen diskussion och kritik anses viktigt för demokratin.'],
+['r3t7','Barnlås räknas som förbjuden censur i Finland.',false,'Nej. Samhället godkänner barnlås eftersom de skyddar barn.'],
+['r3t8','Polisen är aktiv på sociala medier.',true,'Ja. Myndigheterna arbetar för att förhindra brott också genom att övervaka internet.'],
+['r3t9','Om man tar bort ett inlägg försvinner det alltid från internet.',false,'Nej. Det kan redan ha kopierats och spridits vidare.'],
+['r3t10','Man får skriva om vanliga människors privatliv utan tillstånd.',false,'Nej. Alla har rätt till ett skyddat privatliv.'],
+['r3t11','Snowden tyckte att orsakerna till att samla in information var rätt, men att sättet var fel.',true,'Ja. Därför bestämde han sig för att göra något åt saken.'],
+['r3t12','Alla anser att Edward Snowden är en hjälte.',false,'Nej. Många ser honom som hjälte, men andra som landsförrädare.'],
+['r3t13','Domstolar i USA har konstaterat att avlyssningen var olaglig.',true,'Ja. Det används som argument för att Snowdens handlingar var rätt enligt konsekvensetiken.'],
+['r3t14','Journalister får överlåta besluten om innehållet till någon utanför redaktionen.',false,'Nej. Den beslutanderätten får inte överlåtas under några omständigheter.'],
+['r3t15','Hatprat sprids särskilt i sociala medier, där man kan vara anonym.',true,'Ja. Där är det lätt att anonymt föra fram mycket starka åsikter.'],
+['r3t16','En del islamska samfund fördömde terrordådet mot Charlie Hebdo.',true,'Ja, och dådet kritiserades starkt i många länder.'],
+['r3t17','Motsatsen till dygd kallas last.',true,'Ja. I Snowdens fall hade lasten varit att vara oärlig.'],
+['r3t18','Romanen 1984 kom ut år 1984.',false,'Nej, den kom ut 1949. Titeln är framtiden som Orwell föreställde sig.']
+],
+open:[
+['r3o1','Förklara skillnaden mellan konsekvensetik, pliktetik och dygdetik. Använd Snowden som exempel.','Konsekvensetik: handlingen är god om följderna är goda. Snowdens avslöjanden ledde till att NSA ändrade sina metoder och att domstolar sa att avlyssningen var olaglig, alltså rätt. Pliktetik: handlingen är god om den följer regler och lagar. Snowden bröt mot USA:s lagar och arbetsgivarens regler, alltså fel. Dygdetik: handlingen är god om den visar goda karaktärsdrag. Snowden var ärlig och modig, alltså troligen rätt.'],
+['r3o2','Varför skyddar yttrandefriheten inte hatprat?','Hatprat är åsikter som är avsedda att såra och förolämpa andra och som publiceras offentligt. De mänskliga rättigheterna ger yttrandefrihet, men förbjuder samtidigt diskriminering och förolämpningar. Hatprat kan snabbt skapa negativa åsikter om en person eller grupp. Därför är yttrandefriheten inte obegränsad.'],
+['r3o3','Jämför yttrandefriheten i Finland med ett land som Kina.','I Finland finns ingen censur, och medier får fritt föra fram sina budskap. Vissa begränsningar finns, som barnlås för att skydda barn, och brott är olagliga också på nätet. I Kina granskar myndigheterna texter och bilder innan de publiceras och begränsar internet och sociala medier. De säger att det skyddar folket, men i verkligheten är det censur som ska hindra kritik och opposition.'],
+['r3o4','Vad är klickbete, och varför kan det vara ett etiskt problem?','Klickbete är lockande rubriker som ska ge många klick, eftersom reklamintäkterna beror på antalet klick. Nyheten bakom är inte vad rubriken låter förstå. Det är ett etiskt problem eftersom läsaren kan bli lurad och informationen blir vilseledande, även om journalistreglerna inte direkt bryts.'],
+['r3o5','Hur kan du använda den gyllene regeln på sociala medier?','Behandla andra som du själv vill bli behandlad: skriv inte sådant du själv skulle uppfatta som sårande, lägg inte upp bilder på andra utan lov, sprid inte skvaller eller osanningar och tänk på att det du publicerar kan spridas vidare. Man kan diskutera svåra frågor utan att såra.'],
+['r3o6','Vad handlar Orwells 1984 om, och vad betyder ”Storebror ser dig”?','1984 (utgiven 1949) beskriver ett totalitärt samhälle där Storebror övervakar alla medborgare. Privatlivet är inte skyddat, och staten har skapat nyspråk som gör det omöjligt att kritisera makthavarna. ”Storebror ser dig” betyder att man alltid är övervakad. Capitol i Hungerspelen påminner om samma idé.'],
+['r3o7','Vad visar fallet med Hannu Salama om synen på hädelse i Finland?','Salama dömdes på 1960-talet till villkorligt fängelse för Midsommardansen, där han ansågs ha hädat Gud. Förlaget fick böter, osålda böcker förstördes och texten censurerades. Boken kom ut i original först 1990, och hädelse avskaffades som brott 1999. Det visar att synen på hädelse och yttrandefrihet har förändrats mycket.'],
+['r3o8','Varför är privatlivets skydd extra viktigt på internet?','Bilder, videor och texter kan spridas mycket mer än man tänkt, och kan ha kopierats även om man tar bort dem. Därför ska man fråga om lov innan man publicerar något om andra. Kränkande inlägg kan vara ärekränkning och anmälas till polisen. Exemplet med 16-åringen som mobbades på Instagram visar hur snabbt det kan skada.']
+],
+tasks:[
+['r3u1','Uppgift 1a: Vad är yttrandefrihet?','Yttrandefrihet är rätten att uttrycka sina åsikter, också offentligt, och att skaffa och ta emot information från medier. Den är en mänsklig rättighet enligt FN:s deklaration om de mänskliga rättigheterna, men har gränser.'],
+['r3u2','Uppgift 1b: Vilka rättigheter och skyldigheter ingår i yttrandefriheten?','Rättigheter: att skapa sin egen åsikt, uttrycka den offentligt och skaffa och ta emot information. Skyldigheter: att inte diskriminera, förolämpa eller skada andra, att inte sprida hatprat eller osanningar, att respektera andras privatliv och att tänka på följderna av det man säger.'],
+['r3u3','Uppgift 2: Förklara kort skillnaden mellan konsekvensetik och pliktetik.','Konsekvensetik bedömer en handling efter dess följder: goda följder betyder god handling. Pliktetik bedömer en handling efter om den följer gemensamt överenskomna regler, som lagar. Därför kan Snowden vara rätt enligt konsekvensetiken men fel enligt pliktetiken.'],
+['r3u4','Uppgift 3a: Vad betyder hatprat?','Åsikter som är avsedda att såra och förolämpa andra och som publiceras offentligt. Hatprat kan snabbt skapa negativa åsikter om en person eller grupp.'],
+['r3u5','Uppgift 3b: Ge ett exempel på hatprat i skolan.','Till exempel att någon skriver nedsättande kommentarer om en elevs ursprung, religion eller sexuella läggning i en klassgrupp på sociala medier, eller sprider en redigerad bild för att förnedra någon.'],
+['r3u6','Uppgift 4: Skriv tre goda råd om hur man uttrycker sin åsikt utan att såra.','1) Kritisera åsikten eller handlingen, inte personen. 2) Tänk på den gyllene regeln: skriv inget du själv skulle bli sårad av. 3) Håll dig till sanningen och skriv bara sådant du kan stå för öga mot öga, med ditt eget namn.'],
+['r3u7','Uppgift 5: Det åttonde budet säger ”Du skall inte vittna falskt mot din nästa”. Vad kan det betyda på sociala medier?','Att inte sprida lögner, skvaller eller rykten om andra, inte dela falska nyheter, inte skapa falska konton eller redigera bilder för att förnedra någon, och att kontrollera innan man delar något.'],
+['r3u8','Uppgift 6a: Kan man säga vad som helst om andra med förklaringen att det bara är ett skämt?','Nej. Det som avgör är hur det påverkar den andra. Ett ”skämt” kan vara mobbning eller ärekränkning, som i Instagramfallet där mobbaren sa att hen bara imiterade. Yttrandefriheten ger inte rätt att såra eller förolämpa.'],
+['r3u9','Uppgift 6b: Vad är skillnaden mellan förolämpning och konstruktiv kritik?','En förolämpning är till för att såra och angriper personen. Konstruktiv kritik riktar sig mot en sak eller handling, är saklig och vill hjälpa till att förbättra något.'],
+['r3u10','Uppgift 7: Hur innehåller journalistreglerna a) yttrandefrihet, b) människovärde, c) den gyllene regeln?','a) Journalister ska avvisa påtryckningar som vill styra eller begränsa informationen, och allmänheten har rätt att veta vad som händer. b) Allas människovärde ska respekteras: ursprung, kön, sexuell orientering eller övertygelse får inte framställas nedlåtande. c) Man ska behandla de människor man skriver om rättvist och sanningsenligt, så som man själv vill bli behandlad.'],
+['r3u11','Uppgift 9: Vad måste du tänka på när du tar en selfie?','Fråga om lov innan du publicerar en bild där andra syns, tänk på att bilden kan spridas och inte går att ta tillbaka, visa inte andras privatliv och lägg inte upp bilder som kan såra eller förnedra någon.'],
+['r3u12','Varför har Anna Politkovskaja blivit en symbol för yttrandefriheten?','Hon skrev öppet om kriget i Tjetjenien ur vanliga människors synvinkel och kritiserade Rysslands ledning för krig, korruption och brott mot mänskliga rättigheter, trots hot och arresteringar. Hon mördades 2006 för det hon skrev. Hon visar att yttrandefriheten kan kosta livet.']
+]
+},
+
+// ---------- KAPITEL 4 ----------
+{id:'r4', no:4, title:'Krig och våld', pages:'s. 47–57',
+remember:['Flyktingar flyr ofta undan krig och våldsamheter.','Kristna godkänner i allmänhet försvarskrig.','Med diplomati försöker man förhindra att våldsamheter uppstår eller fortsätter.'],
+read:[
+{h:'Reino och Pirkko',p:['Reino var fem år och hans syster Pirkko tre år när de skickades från Finland till Sverige för att komma undan kriget. Livet hemma var farligt och det var brist på allt.','På stationen stod de tysta med namnlappar runt halsen. Tåget var så fullt att en del barn låg på hatthyllorna. Reino försökte trösta de andra.','De fick ett bra hem i Sverige, men känslan av att vara övergivna lämnade djupa spår. Efter nästan sju år fick de resa hem, men då hade de glömt finskan och kunde inte prata med sina föräldrar. De fick lära sig modersmålet på nytt och bara sitta och lyssna det första skolåret.']},
+{h:'Många flyr från krig',p:['Hur man ska förhålla sig till våld, och om våld någonsin kan vara berättigat, är några av etikens stora frågor.','Finland var senast i krig under vinter- och fortsättningskriget 1939–1944. Finland måste lämna stora delar av Karelen till Sovjetunionen. Karelarna evakuerades och blev internflyktingar i Finland. Många krigsbarn fördes i säkerhet till Sverige. I dag tar Finland emot flyktingar och asylsökande.','Enligt UNHCR var nästan 80 miljoner människor på flykt 2019, och 40 procent av dem var barn och unga under 18. En fjärdedel av världens barn lever i fara eller rädsla för krig. I en del länder tvingas barn bli soldater, särskilt i mellersta Afrika, Somalia och Syrien. Barnsoldater som överlever får ofta svåra mentala problem.','Åren 2010–2019 tvingades mer än 100 miljoner människor lämna sina hem. Rätten att söka skydd i ett annat land är en grundläggande mänsklig rättighet.','2019 hade Syrien, Venezuela och Afghanistan flest flyktingar. Turkiet, Colombia och Pakistan tog emot flest. I Finland fanns omkring 34 000 flyktingar, asylsökande och statslösa.']},
+{h:'Våldet finns överallt',p:['Bland unga och vuxna förekommer våld som mobbning, skvaller, misshandel och slagsmål. Våld kan eskalera från individer till större grupper och i värsta fall bli väpnad konflikt.','I dag pågår flera tiotal väpnade konflikter, och omkring 100 000 människor dör i dem varje år. Antalet har minskat sedan 1900-talet, då flera miljoner kunde dö per år. Världen är fredligare i dag än på länge.','Cyberkrig går ut på att störa internet och spionera via nätet med datavirus, sabotageprogram och spionprogram. I ett hybridkrig används förutom vanlig krigföring också skrämseltaktik och felaktiga uppgifter som får grupper i landet att ställa sig mot varandra.','Krigsspel intresserar oftare pojkar än flickor. Spelarna säger att det är ofarligt men förstår problemen: man kan bli beroende, och spelen kan påverka unga negativt.']},
+{h:'Terrorism',p:['Krig mellan länder är inte lika vanliga längre. I stället har interna konflikter blivit vanligare, där grupper slåss om makten. De drabbar också civila.','Terrorism är när någon genom att sprida våld och skräck försöker förändra samhället enligt sina politiska eller religiösa uppfattningar. Också stater och större grupper använder terrorism.','ISIS verkar främst i Syrien och Irak och vill skapa ett konservativt muslimskt samhälle. De accepterar inte andra religioner, religionslösa eller vissa muslimer. De flesta muslimer godkänner inte ISIS och anser att de strider mot islams grundtankar. Många muslimer drabbas själva av terrorism.','Terrorism beror ofta på ekonomisk orättvisa, fattigdom och utnyttjande. Terrororganisationer värvar unga som är utslagna, ångestfyllda och inte ser något hopp, alltså som inte har något att förlora. En del ISIS-medlemmar hade invandrat till Europa och blivit diskriminerade. ISIS värvade också via internet.','ISIS hade stora framgångar i början av 2010-talet. Efter att USA, Ryssland och andra länder förenade sig mot ISIS 2014 gick det sämre, och 2019 ansåg man att ISIS förlorat kriget i Syrien och Irak. Men ISIS blev i stället en global terrorrörelse, bland annat i Libyen, Egypten, Afghanistan, Nigeria, Somalia och Filippinerna.']},
+{h:'Pacifism och militarism',p:['Pacifism är ideologin som motsätter sig krig: fred ska uppnås med fredliga medel. I sin extrema form godkänns inget våld alls, men en del pacifister godkänner våld i självförsvar.','Jesus, Mohandas Gandhi och Martin Luther King var fullständiga pacifister. De lärde att våld bara föder mer våld och att bestående fred bara nås genom kärlek och förlåtelse. I Bergspredikan (Matt. 5:39) säger Jesus att om någon slår dig på ena kinden ska du vända andra kinden till. Gandhi var hindu men uppskattade Bergspredikan och tanken att älska sin fiende.','Militarism är den motsatta ideologin: man tror på militär styrka och att det är rätt att använda våld och krig för att skydda och utöka sitt lands intressen. En militarist anser att militären ska leda landet eller åtminstone ha en mycket stark ställning.']},
+{h:'Värnplikt i Finland',p:['Finland har allmän försvarsplikt (grundlagen § 127). Alla män mellan 18 och 60 år är värnpliktiga och måste göra antingen beväringstjänst eller civiltjänst. Den som inte vill göra någotdera kallas totalvägrare och kan straffas med övervakningsstraff eller fängelse.','Män med hembygdsrätt på Åland är befriade från värnplikt enligt Ålands självstyrelselag. Tanken var ursprungligen att de skulle tjäna inom civilförvaltningen.','Det finns också präster i den finländska försvarsmakten.']},
+{h:'Religionerna och krig',p:['Inom kristendomen anses krig i regel inte önskvärt, men försvarskrig är allmänt accepterat. Försvarskrig betyder att ett land försvarar sig när en fiende anfaller eller skadar landet. Om kriget är oundvikligt får man inte orsaka onödigt lidande och förstörelse.','Biskopen Augustinus (354–430) från Nordafrika lade fram läran om det rättfärdiga kriget: det är rätt att gå i krig på vissa villkor. Orsaken ska vara legitim, och avsikten ska vara att återställa fred, inte att förstöra så mycket som möjligt.','Islam godkänner också försvarskrig. Enligt Koranen har muslimerna rätt att försvara sig själva, islam och det muslimska samfundet. Det kan också tolkas som att varje muslim i sitt inre ska kämpa för att islams värderingar förverkligas. Islam fördömer entydigt anfallskrig och terrorism.','Fred är en huvudprincip för religionerna i Asien, men krig har ändå förekommit. Buddhismens fem moralregler uppmanar att skydda allt liv, och buddhismen anses mycket fredlig, men många krig har utkämpats i buddhistiska områden. Hinduerna motsätter sig våld men godkänner försvarskrig. I det urgamla hinduiska kastsystemet har soldater en hög ställning.']},
+{h:'Diplomati',p:['Den internationella diplomatin har en nyckelroll när man försöker hindra eller avsluta krig. Opartisk diplomati ska avbryta våldet och få parterna att tala med varandra. Redan upplevelsen av att bli hörd kan hjälpa parterna att komma överens.','Genèvekonventionerna kom till redan på 1800-talet och förnyades senast 1949, efter andra världskriget. De säger att man inte får använda inhumana vapen, att civilbefolkningen ska skyddas och att krigsfångar ska behandlas bra. Förbud mot kemiska och biologiska vapen ingår också.','FN:s grundfördrag förpliktigar länder att lösa konflikter fredligt. FN får till och med ingripa med vapen och skickar ofta fredsbevarare för att lugna situationen och hindra att konflikter eskalerar.','Konstnären Banksy, som förblivit anonym, har gjort en känd graffiti mot våld: en aktivist som kastar en blombukett i stället för en sten.']},
+{h:'Martti Ahtisaari',p:['Finlands tidigare president Martti Ahtisaari (1937–) fick Nobels fredspris 2008 för sitt arbete för fred. Han är den enda finländare som fått priset.','Han har gjort utvecklingssamarbete i Pakistan och arbetade med Namibias självständighetsprocess, som ledde till självständighet 1990. Han var också med i fredsprocesser i Kosovo, Indonesien och Mellanöstern, främst genom föreningen Crisis Management Initiative som han grundade 2000. Han lämnade ordförandeposten 2017.','Hans styrka som förmedlare är förmågan att lyssna på alla och välja rätt tidpunkt. Han är mjuk och vänlig men bestämd när det behövs. Enligt honom är fredsarbete främst ett grupparbete.','Han menar att varje människa ansvarar för sina gärningar, att vi lätt ser fel hos andra men inte hos oss själva, att vi ska fråga oss om vi gjort tillräckligt och att man alltid ska ifrågasätta det som är fel.']}
+],
+deep:[
+{h:'Krigsbarnen i siffror',p:['Under krigsåren skickades omkring 70 000 finländska barn till Sverige. Många stannade kvar där för gott. Reino och Pirkko är alltså ett exempel på något som berörde väldigt många familjer.']},
+{h:'Bra att veta om Ahtisaari',p:['Boken skriver ”1937–” eftersom Ahtisaari levde när boken trycktes. Han dog i oktober 2023. På provet räcker det att kunna vad han gjorde för fred.']},
+{h:'Mäkinens tal (uppgift 10)',p:['Ärkebiskop Kari Mäkinen sa 2015 ungefär att flyktingarnas berättelser med tiden blir en del av vårt gemensamma liv i Finland och Europa, att det inte är något att vara rädd för, och att det beror på oss om medkänsla eller likgiltighet tar över. Alla ska känna att de är människor, inte en belastning. I en insändare ska du ta ställning för eller emot och motivera med argument.']},
+{h:'Rättfärdigt krig: villkoren',p:['Utöver det boken nämner (legitim orsak och avsikten att återställa fred) brukar läran om det rättfärdiga kriget också säga att krig ska vara sista utvägen när allt annat prövats, och att våldet ska stå i proportion till hotet. Det stämmer med bokens mening om att man inte får orsaka onödigt lidande.']}
+],
+terms:[
+['Internflykting','En person som tvingats fly men stannar i sitt eget land, som karelarna i Finland.'],
+['Krigsbarn','Finska barn som under krigsåren fördes i säkerhet till Sverige.'],
+['Asylsökande','En person som söker skydd i ett annat land. Rätten att söka skydd är en mänsklig rättighet.'],
+['UNHCR','FN:s flyktingorgan.'],
+['Barnsoldat','Ett barn som tvingas bli soldat och delta i krig.'],
+['Cyberkrig','Att störa internet och spionera via nätet, med datavirus, sabotage- och spionprogram.'],
+['Hybridkrig','Vanlig krigföring plus skrämseltaktik och felaktiga uppgifter som får grupper i landet att vända sig mot varandra.'],
+['Terrorism','När någon genom att sprida våld och skräck försöker förändra samhället enligt sina politiska eller religiösa uppfattningar.'],
+['Pacifism','Ideologin som motsätter sig krig: fred ska uppnås med fredliga medel.'],
+['Militarism','Ideologin som tror på militär styrka och att det är rätt att använda krig för att skydda och utöka landets intressen.'],
+['Allmän försvarsplikt','Enligt grundlagen § 127 är alla män mellan 18 och 60 år värnpliktiga i Finland.'],
+['Totalvägrare','Den som vägrar både beväringstjänst och civiltjänst. Kan straffas med övervakningsstraff eller fängelse.'],
+['Försvarskrig','När ett land försvarar sig mot en fiende som anfaller eller skadar landet.'],
+['Det rättfärdiga kriget','Augustinus lära: krig är rätt på vissa villkor. Orsaken ska vara legitim och avsikten att återställa fred.'],
+['Legitim','Godtagbar, rättmätig.'],
+['Diplomati','Samtal och förhandlingar för att hindra eller avsluta krig och få parterna att tala med varandra.'],
+['Genèvekonventionerna','Internationella avtal om krig: inga inhumana vapen, civila skyddas, krigsfångar behandlas bra, förbud mot kemiska och biologiska vapen.'],
+['Fredsbevarare','Trupper som FN skickar för att lugna en situation och hindra att en konflikt eskalerar.']
+],
+mc:[
+['r4m1','Hur gamla var Reino och Pirkko när de skickades till Sverige?','Reino fem år och Pirkko tre år',['Reino tio och Pirkko åtta','Båda var fem år','Reino tre och Pirkko fem'],'Reino var fem, och Pirkko var två år yngre.'],
+['r4m2','Varför kunde Reino och Pirkko inte prata med sina föräldrar när de kom hem?','De hade glömt sitt finska modersmål',['Föräldrarna hade flyttat','Föräldrarna var arga på dem','De hade lärt sig engelska'],'Efter nästan sju år i Sverige hade de glömt finskan och fick lära sig den på nytt.'],
+['r4m3','Hur länge var Reino och Pirkko i Sverige?','Nästan sju år',['Ett år','Tre månader','Tjugo år'],'Efter nästan sju år fick barnen resa hem till Finland.'],
+['r4m4','Vilka krig var Finland senast med i?','Vinter- och fortsättningskriget 1939–1944',['Första världskriget 1914–1918','Koreakriget','Kalla kriget'],'Berättelser om de krigen lever kvar i många släkter.'],
+['r4m5','Varför blev karelarna internflyktingar?','Finland måste lämna stora delar av Karelen till Sovjetunionen',['Karelen drabbades av stora översvämningar efter kriget','De flesta karelare flydde till Sverige som krigsbarn','Staten ville att karelarna skulle flytta in till städerna'],'De evakuerades och fick nya platser att bo på inom Finland.'],
+['r4m6','Hur många människor var på flykt 2019 enligt UNHCR?','Nästan 80 miljoner',['8 miljoner','800 miljoner','34 000'],'Av dem var 40 procent barn och unga under 18 år.'],
+['r4m7','Hur stor del av flyktingarna 2019 var under 18 år?','40 procent',['10 procent','25 procent','75 procent'],'Barn lider extra mycket av att vara på flykt.'],
+['r4m8','Vilket land hade flest flyktingar 2019?','Syrien',['Venezuela','Afghanistan','Turkiet'],'Ordningen var Syrien, Venezuela, Afghanistan. Turkiet tog emot flest.'],
+['r4m9','Vilket land tog emot flest flyktingar 2019?','Turkiet',['Colombia','Pakistan','Syrien'],'Ordningen var Turkiet, Colombia, Pakistan.'],
+['r4m10','Ungefär hur många flyktingar, asylsökande och statslösa fanns i Finland 2019?','34 000',['3 400','340 000','3,4 miljoner'],'Siffran kommer från UNHCR.'],
+['r4m11','Ungefär hur många dör varje år i väpnade konflikter i dag?','Omkring 100 000',['Omkring 1 000','Flera miljoner','Omkring 80 miljoner'],'Antalet har minskat sedan 1900-talet, då flera miljoner kunde dö per år.'],
+['r4m12','Vad är ett hybridkrig?','Vanlig krigföring plus skrämseltaktik och falska uppgifter som ställer grupper mot varandra',['Ett krig som bara förs på internet med datavirus, sabotageprogram och spionprogram','Ett krig där två religioner strider om samma heliga plats och dess historia','Ett krig som FN leder med fredsbevarare från många olika länder i världen'],'Att störa internet och spionera kallas däremot cyberkrig.'],
+['r4m13','Vad är ett cyberkrig?','Att störa internet och använda nätet för spionage',['Krig som förs med satelliter i rymden','Krig som förs med drönare och robotar','Datorspel om krig som unga spelar online'],'Man kan använda datavirus och sabotageprogram eller spionprogram för att stjäla information.'],
+['r4m14','Var verkar ISIS främst enligt boken?','I Syrien och Irak',['I Finland och Sverige','I Kina','I Sydamerika'],'Senare blev ISIS en global terrorrörelse, bland annat i Libyen, Egypten, Afghanistan, Nigeria, Somalia och Filippinerna.'],
+['r4m15','Vad anser de flesta muslimer om ISIS?','De godkänner inte ISIS och anser att de strider mot islams grundtankar',['De stöder ISIS och anser att ISIS försvarar islam mot väst','De har aldrig hört talas om ISIS och vet inte vad de vill','De tycker att ISIS är för milt och borde vara strängare'],'Många muslimer drabbas själva av extrema gruppers terrorism.'],
+['r4m16','Vad beror terrorism ofta på enligt boken?','Ekonomisk orättvisa, fattigdom och utnyttjande',['Datorspel och krigsfilmer som unga ser','För mycket religion i skolorna i Europa','Dåligt väder och svåra naturkatastrofer'],'Terrororganisationer värvar unga som inte ser något hopp och inte har något att förlora.'],
+['r4m17','När ansåg man att ISIS hade förlorat kriget i Syrien och Irak?','2019',['2014','2001','2010'],'2014 förenade sig USA, Ryssland och andra länder mot ISIS. 2019 ansågs kriget förlorat.'],
+['r4m18','Vilka var fullständiga pacifister enligt boken?','Jesus, Mohandas Gandhi och Martin Luther King',['Augustinus, Martin Luther och Konfucius','Martti Ahtisaari, Kofi Annan och Banksy','George Orwell, Edward Snowden och Salama'],'De lärde att våld bara föder mer våld och att fred nås genom kärlek och förlåtelse.'],
+['r4m19','Var i Bibeln säger Jesus att man ska vända andra kinden till?','I Bergspredikan (Matt. 5:39)',['I berättelsen om syndafallet','I de tio budorden','I Uppenbarelseboken'],'Om någon slår dig på ena kinden, vänd andra kinden till.'],
+['r4m20','Vilken religion tillhörde Mohandas Gandhi?','Hinduismen',['Kristendomen','Islam','Buddhismen'],'Han var hindu men uppskattade Jesus bergspredikan och tanken att älska sin fiende.'],
+['r4m21','Vem är värnpliktig i Finland?','Alla män mellan 18 och 60 år',['Alla mellan 16 och 30 år','Bara de som vill','Alla män och kvinnor över 18'],'Det står i grundlagen § 127 om allmän försvarsplikt.'],
+['r4m22','Vilka är befriade från värnplikt i Finland?','Män med hembygdsrätt på Åland',['Alla som bor i Helsingfors','Män som spelar musik','Alla som studerar'],'Det grundar sig på Ålands självstyrelselag.'],
+['r4m23','Vad kan en totalvägrare straffas med?','Övervakningsstraff eller fängelse',['Böter på några hundra euro','Utvisning från Finland','Indragen rösträtt i val'],'En totalvägrare vägrar både beväringstjänst och civiltjänst.'],
+['r4m24','Vem lade fram läran om det rättfärdiga kriget?','Augustinus',['Martin Luther','Aristoteles','Gandhi'],'Augustinus (354–430) var biskop i Nordafrika och hade stor betydelse för den kristna läran.'],
+['r4m25','Enligt läran om det rättfärdiga kriget ska avsikten med kriget vara …','att återställa fred',['att förstöra så mycket som möjligt','att vinna land','att sprida sin religion'],'Orsaken ska också vara legitim, alltså rättmätig.'],
+['r4m26','Vad fördömer islam entydigt enligt boken?','Anfallskrig och terrorism',['Försvarskrig','All diplomati','Fredsbevarare'],'Islam godkänner försvarskrig men fördömer anfallskrig och terrorism.'],
+['r4m27','Vilka regler i buddhismen uppmanar att skydda allt liv?','De fem moralreglerna',['De tio budorden','Genèvekonventionerna','Journalistreglerna'],'Buddhismen anses mycket fredlig, men många krig har ändå utkämpats i buddhistiska områden.'],
+['r4m28','Vilka har en hög ställning i det hinduiska kastsystemet enligt boken?','Soldater',['Bönder','Köpmän','Präster i försvarsmakten'],'Hinduerna motsätter sig våld men godkänner försvarskrig.'],
+['r4m29','När förnyades Genèvekonventionerna senast?','1949, efter andra världskriget',['1918, efter första världskriget','1991, efter Sovjetunionens fall','2008, när Ahtisaari fick fredspriset'],'Konventionerna kom till redan på 1800-talet och har förnyats flera gånger.'],
+['r4m30','Vad säger Genèvekonventionerna bland annat?','Civila ska skyddas och krigsfångar ska behandlas bra',['Alla länder måste ha allmän värnplikt för män','Krig är förbjudna i alla situationer, även försvarskrig','Bara FN får ha vapen och skicka soldater'],'Inhumana vapen samt kemiska och biologiska vapen är också förbjudna.'],
+['r4m31','Vad förpliktigar FN:s grundfördrag länder till?','Att lösa sina konflikter fredligt',['Att skaffa kärnvapen','Att ta emot alla flyktingar','Att ha värnplikt'],'FN har också mandat att ingripa, till och med med vapen, och skickar fredsbevarare.'],
+['r4m32','Vad visar Banksys kända graffiti?','En aktivist som kastar en blombukett i stället för en sten',['En soldat som skjuter mot en grupp demonstranter','En duva med en olivkvist som flyger över en mur','Två händer från olika länder som skakar hand'],'Banksy är en känd konstnär som förblivit anonym.'],
+['r4m33','Vilket år fick Martti Ahtisaari Nobels fredspris?','2008',['1990','2000','2017'],'Han är den enda finländare som fått Nobels fredspris.'],
+['r4m34','Vilket lands självständighet arbetade Ahtisaari för?','Namibias',['Kosovos','Finlands','Pakistans'],'Namibia blev självständigt 1990. Han var också med i fredsprocesser i Kosovo, Indonesien och Mellanöstern.'],
+['r4m35','Vilken förening grundade Ahtisaari år 2000?','Crisis Management Initiative',['Amnesty International','UNHCR','Röda korset'],'Han lämnade ordförandeposten 2017 men fortsatte som rådgivare.'],
+['r4m36','Vad är Ahtisaaris styrka som förmedlare?','Förmågan att lyssna på alla och välja rätt tidpunkt',['Att han alltid fattar beslut snabbt och ensam','Att han har stor militär erfarenhet från krig','Att han är rik och kan betala parterna'],'Han lyssnar och väntar. Han är mjuk och vänlig, men bestämd när det behövs.']
+],
+tf:[
+['r4t1','Krig mellan länder har blivit vanligare än interna konflikter.',false,'Nej, tvärtom. Interna konflikter inom länder har blivit vanligare.'],
+['r4t2','Antalet döda i väpnade konflikter har minskat sedan 1900-talet.',true,'Ja. Världen är fredligare i dag än på länge.'],
+['r4t3','En del pacifister godkänner våld i självförsvar.',true,'Ja. I sin extrema form godkänner pacifismen inget våld alls, men en del godkänner självförsvar.'],
+['r4t4','Inom kristendomen är försvarskrig allmänt accepterat.',true,'Ja. Krig anses i regel inte önskvärt, men försvarskrig accepteras.'],
+['r4t5','Hinduerna godkänner försvarskrig.',true,'Ja. De motsätter sig våld men godkänner försvarskrig.'],
+['r4t6','Martti Ahtisaari är den enda finländare som fått Nobels fredspris.',true,'Ja, han fick priset 2008.'],
+['r4t7','FN får aldrig ingripa med vapen.',false,'Nej. FN har mandat att till och med ingripa med vapen för att lösa eller hindra konflikter.'],
+['r4t8','Förbudet mot kemiska och biologiska vapen ingår i Genèvekonventionerna.',true,'Ja.'],
+['r4t9','En militarist anser att militären ska leda landet eller ha en mycket stark ställning.',true,'Ja. Det är mer än att bara vara positiv till militären.'],
+['r4t10','Rätten att söka skydd i ett annat land är en grundläggande mänsklig rättighet.',true,'Ja, om landet inte kan erbjuda sina invånare tillräcklig säkerhet.'],
+['r4t11','ISIS slutade med terrorism när de förlorat kriget i Syrien och Irak.',false,'Nej. ISIS blev i stället en global terrorrörelse.'],
+['r4t12','Det finns präster i den finländska försvarsmakten.',true,'Ja. Boken frågar vilken roll militärprästerna har i krigstid.'],
+['r4t13','Ahtisaari anser att fredsarbete främst görs av en ensam ledare.',false,'Nej. Enligt honom är fredsarbete först och främst ett grupparbete.'],
+['r4t14','Barnsoldater som överlever får ofta svåra mentala problem senare i livet.',true,'Ja, på grund av allt de tvingats vara med om.'],
+['r4t15','Många krig har utkämpats i buddhistiska områden, trots att buddhismen anses fredlig.',true,'Ja.'],
+['r4t16','Krigsspel intresserar oftare flickor än pojkar.',false,'Nej. Enligt boken intresserar de oftare pojkar.'],
+['r4t17','Terrorism kan bara utövas av små grupper, aldrig av stater.',false,'Nej. Också större grupper och stater använder terrorism.'],
+['r4t18','Islam godkänner försvarskrig.',true,'Ja. Enligt Koranen har muslimer rätt att försvara sig själva, islam och det muslimska samfundet.']
+],
+open:[
+['r4o1','Vad är skillnaden mellan pacifism och militarism? Ge exempel.','Pacifism motsätter sig krig och vill nå fred med fredliga medel. Extrema pacifister godkänner inget våld, andra godkänner självförsvar. Exempel: Jesus, Gandhi och Martin Luther King. Militarism tror på militär styrka och att krig är rätt för att skydda och utöka landets intressen. Militarister anser att militären ska leda landet eller ha en mycket stark ställning.'],
+['r4o2','Hur förhåller sig kristendomen, islam, buddhismen och hinduismen till krig?','Kristendomen: krig är inte önskvärt, men försvarskrig accepteras. Augustinus lära om det rättfärdiga kriget. Islam: godkänner försvarskrig för att försvara sig själv, islam och samfundet, men fördömer entydigt anfallskrig och terrorism. Buddhismen: de fem moralreglerna uppmanar att skydda allt liv, men krig har ändå förekommit. Hinduismen: motsätter sig våld men godkänner försvarskrig, och soldater har hög ställning i kastsystemet.'],
+['r4o3','Vad är läran om det rättfärdiga kriget?','Augustinus (354–430) lära om att det är rätt att gå i krig på vissa villkor: orsaken ska vara legitim och avsikten ska vara att återställa fred, inte att förstöra så mycket som möjligt. Man får inte orsaka onödigt lidande.'],
+['r4o4','Varför radikaliseras unga människor enligt boken, och hur kan man förhindra det?','Terrororganisationer värvar unga som är utslagna, ångestfyllda och inte ser något hopp, och därför inte har något att förlora. Fattigdom, orättvisa och diskriminering spelar in, och ISIS värvade via internet. Man kan förhindra det genom att motverka diskriminering, ge unga utbildning, jobb och framtidstro, och få dem att känna att de hör till.'],
+['r4o5','Hur arbetar diplomatin och FN för fred?','Opartisk diplomati ska avbryta våldet och få parterna att tala med varandra. Att bli hörd kan i sig hjälpa. Genèvekonventionerna skyddar civila och krigsfångar och förbjuder inhumana, kemiska och biologiska vapen. FN:s grundfördrag förpliktigar länder att lösa konflikter fredligt, och FN skickar fredsbevarare och kan ingripa med vapen.'],
+['r4o6','Vad fick krigsbarnen Reino och Pirkko vara med om?','De skickades som fem- och treåringar till Sverige för att komma undan kriget. De åkte i trånga tåg med namnlappar runt halsen. De fick ett bra hem, men kände sig övergivna. Efter nästan sju år kom de hem, men hade glömt finskan och kunde inte prata med sina föräldrar.']
+],
+tasks:[
+['r4u1','Uppgift 1a: Förklara med egna ord: terrorism.','Att man med våld och skräck försöker förändra samhället efter sina politiska eller religiösa åsikter. Både grupper och stater kan använda terrorism.'],
+['r4u2','Uppgift 1b: Förklara med egna ord: pacifism.','Att man är emot krig och vill nå fred med fredliga medel. De mest extrema godkänner inget våld alls, andra godkänner självförsvar.'],
+['r4u3','Uppgift 1c: Förklara med egna ord: militarism.','Att man tror på militär styrka och tycker att det är rätt att använda krig för att skydda och utöka sitt lands intressen. Militären ska leda landet eller ha en mycket stark ställning.'],
+['r4u4','Uppgift 1d: Förklara med egna ord: diplomati.','Samtal och förhandlingar mellan länder och parter för att hindra eller avsluta krig. Opartiska diplomater får parterna att tala med varandra.'],
+['r4u5','Uppgift 2: Varför orsakar krig flyktingar?','När ett land inte kan erbjuda sina invånare säkerhet tvingas människor lämna sina hem för att överleva. Krig förstör hem och samhällen, och det blir brist på mat och allt annat. Människor har rätt att söka skydd i andra länder. Ibland flyttas folk också när gränser ändras, som karelarna.'],
+['r4u6','Uppgift 3: Förklara begreppet cyberkrig.','Cyberkrig går ut på att störa internet och använda nätet för spionage. Man kan använda datavirus och sabotageprogram för att störa eller stänga ett lands nätverk, eller spionprogram för att stjäla viktig information.'],
+['r4u7','Uppgift 4: Hur förhåller sig olika religioner till krig?','Kristendomen godkänner försvarskrig (Augustinus: det rättfärdiga kriget). Islam godkänner försvarskrig men fördömer anfallskrig och terrorism. Buddhismen vill skydda allt liv, men krig har förekommit i buddhistiska områden. Hinduismen motsätter sig våld men godkänner försvarskrig.'],
+['r4u8','Uppgift 5: Hur kan du föra fram din åsikt utan att använda våld?','Genom att skriva insändare eller inlägg, demonstrera fredligt, skriva under namninsamlingar, rösta, påverka genom elevkåren, göra konst och musik (som Banksy) eller prata med beslutsfattare.'],
+['r4u9','Uppgift 6: Kan krig och våld vara berättigade i någon situation? Motivera.','Exempel på resonemang: Många tycker att försvarskrig är berättigat, när ett land anfalls och alla fredliga lösningar har misslyckats. Så tänker kristendomen, islam och hinduismen. Pacifister menar att våld bara föder mer våld. Ta ställning och motivera med ett ”eftersom”.'],
+['r4u10','Uppgift 7: Varför finns det militärpräster, när budorden förbjuder dödande och Jesus inte godkände våld?','Soldater behöver själavård och stöd, särskilt i kristid, när de möter död och svåra val. Prästerna hjälper med samtal, tro och etiska frågor och vid begravningar. Kristendomen godkänner försvarskrig, och prästerna stöder människorna, inte själva våldet.'],
+['r4u11','Uppgift 8: Handlar mobbning om samma saker som strider mellan länder och folkgrupper?','Ja, på många sätt: båda handlar om makt, rädsla, att dela in människor i ”vi” och ”de”, och om att våldet kan eskalera. Boken säger att våld kan sprida sig från individer till större grupper. Skillnaden är skalan och att krig handlar om liv och död för många.'],
+['r4u12','Uppgift 9: ”Terrorism handlar också om rasism.” Stämmer det?','Exempel: Delvis. ISIS accepterar inte människor med annan religion och boken nämner att diskriminering kan leda till radikalisering. Efter Charlie Hebdo kom hatprat mot muslimer. Men terrorism handlar också om politik, makt, fattigdom och orättvisa. Ta ställning och motivera.'],
+['r4u13','Ahtisaari, fråga 1: På vilka sätt har Martti Ahtisaari arbetat för fred?','Utvecklingssamarbete i Pakistan, Namibias självständighetsprocess (1990), fredsprocesser i Kosovo, Indonesien och Mellanöstern, och föreningen Crisis Management Initiative som han grundade 2000. Han fick Nobels fredspris 2008.'],
+['r4u14','Ahtisaari, fråga 2: Vilka egenskaper behöver en person som gör fredsarbete?','Förmåga att lyssna på alla parter, tålamod och känsla för rätt tidpunkt, att vara vänlig men bestämd, att kunna samarbeta, att vara opartisk och att våga ifrågasätta det som är fel.']
+]
+},
+
+// ---------- KAPITEL 5 ----------
+{id:'r5', no:5, title:'Arbete och pengar', pages:'s. 59–69',
+remember:['Inom kristendomen är allt arbete som hjälper ens nästa värdefullt.','Människovärdet beror inte på arbete eller framgång.','Företagsverksamhet ska göras på ett ansvarsfullt sätt.'],
+read:[
+{h:'Romerna och snöröjningen',p:['Åtta romer från Rumänien skottar blötsnö i Helsingfors från klockan sex på morgonen. Snöröjningsentreprenören ringde deras kontaktperson Petrus mitt i natten. Förr var det svårt att få tillfällig arbetskraft, men nu är det lätt.','Petrus försörjer sin fru och två barn i Finland och skickar pengar till sin mamma i Rumänien. Romerna kommer från landsbygden och är sedan barnsben vana vid kroppsarbete. I Finland har de svårt att hitta jobb, och många lever på att tigga, spela eller sälja tidningen Iso Numero.']},
+{h:'Varför arbetar vi?',p:['De flesta säger att den viktigaste orsaken till att de jobbar är att de får betalt.','I början av Toran och Bibeln finns berättelsen om syndafallet. Adam och Eva åt förbjuden frukt, blev utvisade ur paradiset och måste sedan arbeta för sin föda: ”du skall slita för ditt bröd i ditt anletes svett” (1 Mos 3:19).','Arbete kan vara tungt, men ger också mycket: arbetsgemenskap, möjlighet att utveckla sina krafter och kunnande, och tillfredsställelse. Konfucius sägs ha uppmanat människor att välja ett arbete de älskar, så att de aldrig behöver arbeta en dag i sitt liv.','Den lutherska kyrkan anser att helt vanligt arbete är en helig kallelse. Martin Luther sa att människan är skapad att arbeta, som en fågel är skapad att flyga. Allt arbete som är till nytta för våra närmaste och samhället är gott: lönearbete, frivilligarbete eller att ta hand om sina barn hemma.']},
+{h:'Arbetslöshet',p:['Robert, 45, var snickare på en fabrik som skulle säga upp dubbelt så många som planerat. Hans namn fanns inte på listan över dem som fick stanna.','Det är konkurrens om jobben. En del hittar lätt nytt jobb eller börjar studera, och kan senare tycka att uppsägningen var en lyckträff. För många är arbetslösheten ändå lång och svår.','Lång arbetslöshet gör det svårare att få pengarna att räcka, de sociala kontakterna minskar och man känner sig obehövlig och kan börja tvivla på sitt människovärde. Det visar att arbetet har ett egenvärde och inte bara behövs för pengarnas skull.','Enligt kristendomen beror en människas värde inte på om hon arbetar eller hur bra hon gör något. En del lämnar till och med jobbet för att göra frivilligarbete eller ta hand om sina närmaste.']},
+{h:'Kyrkans kriterier för ett gott arbete',p:['Den evangelisk-lutherska kyrkan i Finland har gjort en lista. Ett gott arbete: 1) skapar något med verkligt värde, 2) respekterar varje människa som Guds avbild, 3) tjänar din nästa, 4) låter dig uppfylla din kallelse och respekterar andras, 5) belastar inte skapelsen i onödan, 6) ger tillräcklig utkomst och säkra arbetsförhållanden, 7) ger möjlighet att påverka hur arbetet utförs och dess rytm, 8) ger tillräcklig vila, 9) förutsätter att gemenskapen uppskattar sina medlemmar, 10) gör det möjligt att balansera arbete och familjeliv.']},
+{h:'Utmattning och framgångsteologi',p:['Förr var de flesta jobb fysiskt tunga, i lantbruket och senare i industrin. I dag är belastningen i många yrken mer psykisk. Kraven på effektivitet och kvalitet orsakar stress.','En arbetsnarkoman har blivit beroende av sitt jobb och kan inte koppla av, utan skickar jobbmejl till och med från semesterstugan.','Långvarig stress kan leda till utmattning (burn out): man blir mycket trött och tappar tron på sin förmåga. Den drabbade behöver fundera över sin inställning till arbetet, och arbetsgivaren bör se om arbetet är rätt fördelat.','Kristendomen betonar att alla är lika värda inför Gud. Vissa kristna inriktningar har ändå framgångsteologi: tanken att framgång och rikedom beror på att Gud bryr sig särskilt mycket om just den personen. Det kan få människor att arbeta och spara så mycket att de inte orkar. De flesta kyrkor anser att man inte kan bedöma någons ställning i Guds ögon efter framgångar.']},
+{h:'Ansvarsfull affärsverksamhet',p:['FN:s konvention om barnens rättigheter säger att barn inte får utnyttjas ekonomiskt eller göra skadligt arbete. Ändå tvingas många barn arbeta i stället för att gå i skolan, som flickan i tegelfabriken i Peru.','I Finland är de flesta anställda av företag. I en marknadsekonomi bestämmer konsumenterna själva vad de köper. Konkurrensen håller priserna nere och uppmuntrar bättre produkter.','Vinst är skillnaden mellan inkomster och utgifter (löner, råvaror, maskiner, lokaler). Ett företag kan öka vinsten genom lägre löner eller billigare råvaror. Ansvarsfulla företag försöker inte alltid maximera vinsten. De betalar tillräckliga löner, har säkra arbetsförhållanden, använder inte barnarbete och dumpar inte avfall i naturen.','Religionerna förutsätter företagsansvar, alltså att företag tar samhälleligt ansvar. Konsumentansvar betyder att vi köper från ansvarsfulla företag och inte köper onödiga saker. Biskoparna i den lutherska kyrkan anser att staten ska reglera marknadskrafterna.']},
+{h:'Det går att göra andra val',p:['Arbetsplatser och skolor förändras snabbt, vilket kräver flexibilitet. Människor trivs bättre när de kan påverka sitt jobb, och förändring är lättare om man varit med och planerat den. Av samma skäl finns elevkårer i skolorna.','En del söker alternativ. De minskar sin arbetstid (downshifting) eller lämnar arbetslivet, och använder begagnat, odlar mat eller bor tillsammans med andra. I de flesta religioner har det funnits människor som lämnat det vanliga livet för religionen, som munkarna på bilden.']},
+{h:'Blir vi lyckliga av pengar?',p:['Joakim von Anka tycker att pengar har ett egenvärde. De flesta tycker inte så, men undersökningar visar ett tydligt samband mellan lycka och inkomst: bland välbärgade finländare säger nästan 90 procent att de är lyckliga hela eller nästan hela tiden. Pengar leder inte automatiskt till lycka, men brist på pengar orsakar problem.','Martin Luther ansåg att världslig egendom, mammon, är Guds mäktigaste motståndare. Bibeln varnar för att lita på egendom och uppmuntrar oss att dela med oss. Forskning visar att man blir lyckligare av att använda sin egendom för andra än för sig själv.','Delningsekonomi har blivit vanligare: man behöver inte äga allt själv utan lånar ut och lånar av andra, i familjen, bland grannar och vänner, på jobbet och i skolan.','Joakim von Anka är världens rikaste anka, men snål. Han utnyttjar sina släktingar och betalar Kalle Anka mycket låg lön. På julen söker han ändå upp släkten och ger ibland i smyg pengar till någon som behöver.']},
+{h:'Lasse Nordlund och Maria Dorff',p:['De bor med sina två barn i ett anspråkslöst hus i Valtimo i Norra Karelen. De plockar svamp och bär, odlar, håller får, använder ullen och garvar skinn.','Lasse föddes i Helsingfors, mamman var tysk och pappan finlandssvensk. Han studerade fysik i Hamburg och blev intresserad av självförsörjning på 1980-talet. Han flyttade hem, och i början kunde han inte skilja gran från tall. Han bosatte sig i Valtimo i början av 1990-talet och producerade nästan allt själv.','När han levde ensam använde han 30–50 euro per år. Familjen tjänar i dag cirka 5 000 euro per år, mest på Marias tovade produkter av fårull. De köper bara en del saker, som mjölk, ägg och smör, för barnens skull, och lever främst på egen kålrot, potatis och bönor samt svamp och bär.','Lasse vill inte äga något, så Maria äger huset. De menar att ett moraliskt och ekologiskt ansvarsfullt liv inte är möjligt i en marknadsekonomi som styrs av pengar. De skrev boken Elämämme perusteista (2008) och grundade 2018 Självförsörjningsinstitutet (Omavaraopisto).']}
+],
+deep:[
+{h:'Därför är ränta förbjudet i islam (uppgift 9)',p:['Koranen förbjuder ränta (på arabiska riba). Tanken är att det är orättvist att tjäna pengar bara på att låna ut pengar, utan eget arbete eller egen risk, och att ränta lätt utnyttjar dem som är fattiga och behöver låna. Islamiska banker delar i stället vinst och risk med kunden, till exempel genom att köpa varan och sälja den vidare med ett avtalat påslag.']},
+{h:'Protestantisk arbetsmoral',p:['Luthers tanke att vanligt arbete är en kallelse brukar kallas ”den protestantiska arbetsmoralen”. Den har påverkat hur man ser på flit och arbete i de nordiska länderna. Det är ett bra begrepp att nämna om du ska resonera om varför kristna värderar arbete.']},
+{h:'Den gyllene regeln som rektor (uppgift 10)',p:['Den gyllene regeln: behandla andra så som du själv vill bli behandlad. En rektor kan lyssna på elever och lärare innan beslut fattas (som elevkåren), fördela arbetet rättvist så att ingen blir utmattad, behandla alla lika och med respekt, och vara ärlig och öppen om förändringar.']}
+],
+terms:[
+['Syndafallet','Berättelsen i Toran och Bibeln där Adam och Eva äter förbjuden frukt, utvisas ur paradiset och måste arbeta för sin försörjning.'],
+['Kallelse','Inom den lutherska kyrkan: helt vanligt arbete är en helig kallelse.'],
+['Frivilligarbete','Arbete man gör utan lön, till exempel i församlingar och föreningar.'],
+['Arbetsgemenskap','Gemenskapen mellan människor som arbetar tillsammans.'],
+['Arbetsnarkoman','En person som blivit beroende av sitt jobb och inte kan koppla av.'],
+['Utmattning (burn out)','Långvarig stress gör att man blir mycket trött och tappar tron på sin egen förmåga.'],
+['Framgångsteologi','Tanken att en människas framgång och rikedom beror på att Gud bryr sig särskilt mycket om just henne.'],
+['Marknadsekonomi','Företag erbjuder produkter och konsumenterna bestämmer själva vad de köper. Konkurrensen håller priserna nere.'],
+['Vinst','Skillnaden mellan ett företags inkomster och utgifter.'],
+['Företagsansvar','Att företag tar samhälleligt ansvar: rimliga löner, säkra arbetsförhållanden, inget barnarbete och ingen nedsmutsning.'],
+['Konsumentansvar','Att vi som konsumenter köper från ansvarsfulla företag och inte köper onödiga saker.'],
+['Downshifting','Att minska sin arbetstid eller lämna arbetslivet för ett enklare liv.'],
+['Mammon','Världslig egendom. Luther ansåg att den är Guds mäktigaste motståndare.'],
+['Delningsekonomi','Man behöver inte äga allt själv, utan lånar ut till och lånar av andra.'],
+['Självförsörjning','Att själv producera det man behöver, som Lasse Nordlund och Maria Dorff.'],
+['Snuttjobb','Korta tillfälliga jobb, till exempel bärförsäljning på sommaren.']
+],
+mc:[
+['r5m1','Varifrån kom romerna som skottade snö i Helsingfors?','Rumänien',['Ryssland','Estland','Bulgarien'],'De kommer från den rumänska landsbygden och är vana vid kroppsarbete sedan barnsben.'],
+['r5m2','Vad heter romernas kontaktperson?','Petrus',['Robert','Lasse','Reino'],'Petrus försörjer sin familj i Finland och skickar pengar till sin mamma i Rumänien.'],
+['r5m3','Vad säger de flesta människor är den viktigaste orsaken till att de jobbar?','Att de får betalt',['Att de får vänner','Att det är kul','Att föräldrarna vill det'],'Men arbetet ger också gemenskap, kunnande och tillfredsställelse.'],
+['r5m4','Varför måste människan arbeta för sin försörjning enligt berättelsen om syndafallet?','Adam och Eva åt förbjuden frukt och utvisades ur paradiset',['Kain dödade sin bror Abel och blev förvisad från familjen','Gud ville att människan skulle bli rik och mäktig på jorden','Noa byggde arken och människorna fick börja om från början'],'”Du skall slita för ditt bröd i ditt anletes svett” (1 Mos 3:19).'],
+['r5m5','Vem sägs ha uppmanat människor att välja ett arbete de älskar?','Konfucius',['Martin Luther','Aristoteles','Augustinus'],'Då behöver man ”aldrig arbeta en dag i sitt liv”.'],
+['r5m6','Vad sade Martin Luther om arbete?','Människan är skapad att arbeta, som en fågel är skapad att flyga',['Arbete är ett straff från Gud för att människan syndade','Bara präster och munkar gör ett arbete som är heligt','Den som är rik behöver inte arbeta, eftersom Gud välsignat hen'],'Den lutherska kyrkan ser vanligt arbete som en helig kallelse.'],
+['r5m7','Vilket arbete är gott enligt den lutherska kyrkan?','Allt arbete som är till nytta för våra närmaste och samhället',['Bara arbete som ger en hög lön och god pension','Bara arbete inom kyrkan och i församlingarna','Bara arbete som ger företaget så stor vinst som möjligt'],'Det gäller lönearbete, frivilligarbete och att ta hand om sina barn hemma.'],
+['r5m8','Vad visar den osäkerhet som arbetslösa kan känna?','Att arbetet har ett egenvärde och inte bara behövs för pengarnas skull',['Att arbetslösa inte vill arbeta och hellre stannar hemma','Att pengar är det enda som räknas när man har ett arbete','Att arbetet inte betyder något för de flesta människor i dag'],'Arbetslösa kan känna sig onyttiga och börja tvivla på sitt människovärde.'],
+['r5m9','Vad beror en människas värde på enligt kristendomen?','Det beror inte på om man arbetar eller hur bra man gör något',['På hur mycket pengar man tjänar och hur mycket man äger','På hur hårt och hur länge man arbetar varje vecka','På vilken utbildning och vilket yrke man har valt'],'Alla är lika värda inför Gud.'],
+['r5m10','Vad är framgångsteologi?','Tanken att framgång och rikedom beror på att Gud bryr sig särskilt mycket om just den personen',['Tanken att alla människor ska dela lika på pengar och egendom i samhället','Läran om att det är rätt att gå i krig på vissa villkor för att få fred','Tanken att arbete är ett straff som människan fick efter syndafallet'],'Den kan få människor att arbeta och spara så mycket att de inte orkar.'],
+['r5m11','Vad anser de flesta kyrkor om framgångsteologi?','Man kan inte bedöma någons ställning i Guds ögon efter hens framgångar',['Att den stämmer, eftersom Gud belönar dem som arbetar hårt','Att rika människor är bättre kristna än fattiga människor','Att fattiga människor har syndat och därför inte lyckats'],'Alla människor är lika värda inför Gud.'],
+['r5m12','Vad kan långvarig stress leda till?','Utmattning (burn out)',['Framgångsteologi','Downshifting','Delningsekonomi'],'Man blir mycket trött och tappar tron på sin egen förmåga.'],
+['r5m13','Hur har belastningen i arbetslivet förändrats?','I många yrken är den mer psykisk än fysisk i dag',['Alla jobb är tyngre fysiskt i dag','Ingen känner stress i dag','Jobben har blivit kortare och lättare'],'Kraven på effektivitet och hög kvalitet orsakar stress.'],
+['r5m14','Vad säger FN:s konvention om barnens rättigheter om arbete?','Barn får inte utnyttjas ekonomiskt eller göra skadligt arbete',['Barn får arbeta hur mycket som helst om föräldrarna vill','Barn måste börja arbeta senast när de fyllt tolv år','Konventionen säger ingenting om barn och arbete'],'Trots det tvingas många barn arbeta i stället för att gå i skola.'],
+['r5m15','Hur räknar man ut ett företags vinst?','Inkomster minus utgifter',['Utgifter minus löner','Antal anställda gånger lönen','Inkomster plus utgifter'],'Utgifter är till exempel löner, råvaror, maskiner och lokaler.'],
+['r5m16','Varför är marknadsekonomi i allmänhet bra för konsumenterna enligt boken?','Konkurrensen håller priserna nere och uppmuntrar bättre produkter',['Staten bestämmer alla priser så att de blir rättvisa','Alla som arbetar får samma lön oavsett vad de gör','Det finns bara ett företag i varje bransch, som har ansvar'],'Konsumenterna bestämmer själva vad de köper och från vilket företag.'],
+['r5m17','Vad gör ett ansvarsfullt företag?','Betalar tillräckliga löner och ser till att arbetsförhållandena är säkra',['Maximerar alltid sin vinst så att ägarna får mer pengar','Använder billig arbetskraft, även barn, för att hålla priserna nere','Dumpar avfall där det är billigast, så att varorna blir billigare'],'Ansvarsfulla företag använder inte heller barnarbete och dumpar inte avfall i naturen.'],
+['r5m18','Vad betyder konsumentansvar?','Att köpa från ansvarsfulla företag och inte köpa onödiga produkter',['Att företaget tar ansvar för att kunden blir nöjd med varan','Att alltid köpa det billigaste, så att man sparar pengar','Att aldrig handla på nätet, utan bara i vanliga butiker'],'Företagsansvar är företagens del, konsumentansvar är vår del.'],
+['r5m19','Vad har biskoparna i den evangelisk-lutherska kyrkan framhållit?','Att staten har ansvar för att reglera marknadskrafterna',['Att staten inte ska lägga sig i hur företag sköts','Att alla finländare borde bli företagare själva','Att kyrkan själv ska äga och driva stora företag'],'De anser att staten ska kunna bestämma hur företag verkar i Finland.'],
+['r5m20','När är förändringar på jobbet lättare att hantera?','När man själv varit med och planerat dem',['När de kommer uppifrån utan förvarning','När de sker så snabbt som möjligt','När ingen pratar om dem'],'Därför finns också elevkårer i skolorna, där eleverna kan föra fram sina åsikter.'],
+['r5m21','Vad betyder downshifting?','Att minska sin arbetstid eller lämna arbetslivet',['Att byta till ett jobb med högre lön','Att arbeta mer på helgerna','Att flytta utomlands'],'Man kan kompensera genom att använda begagnat, odla mat eller bo tillsammans med andra.'],
+['r5m22','Hur stor del av välbärgade finländare säger att de är lyckliga hela eller nästan hela tiden?','Nästan 90 procent',['Ungefär 50 procent','Ungefär 25 procent','Alla, 100 procent'],'Det finns ett tydligt samband mellan lycka och inkomst, men pengar leder inte automatiskt till lycka.'],
+['r5m23','Vad ansåg Martin Luther om mammon?','Att världslig egendom är Guds mäktigaste motståndare',['Att rikedom är en gåva som visar Guds gillande','Att man ska samla så mycket som möjligt','Att pengar är neutrala'],'Bibeln varnar för att lita på egendom och uppmuntrar oss att dela med oss.'],
+['r5m24','Vad gör en människa lyckligare enligt forskning som boken nämner?','Att använda sin egendom för andras bästa',['Att spara allt','Att vinna på lotto','Att äga så mycket som möjligt'],'Man blir lyckligare av att använda sin egendom för andra än för sin egen vinning.'],
+['r5m25','Var bor Lasse Nordlund och Maria Dorff?','I Valtimo i Norra Karelen',['I Helsingfors','I Hamburg','I Rumänien'],'De bor i ett anspråkslöst hus med sina två barn.'],
+['r5m26','Vad lever familjen Nordlund–Dorff främst på?','Egenodlad kålrot, potatis och bönor samt svamp och bär',['Mat som de köper i affären i närmaste stad','Fisk som de fångar i sjöarna runt Valtimo','Bidrag från staten och från Självförsörjningsinstitutet'],'För barnens skull köper de ändå bland annat mjölk, ägg och smör.'],
+['r5m27','Hur mycket pengar använde Lasse Nordlund per år när han levde ensam?','30–50 euro',['5 000 euro','500 euro','Ingenting alls'],'I dag tjänar familjen cirka 5 000 euro per år, mest på Marias tovade ullprodukter.'],
+['r5m28','Varför är det Maria som äger huset?','Lasse vill inte äga någonting alls',['Lasse har inte råd','Huset är ett arv från Marias föräldrar','Lagen kräver det'],'De anser att ett ansvarsfullt liv inte går i en marknadsekonomi som styrs av pengar.'],
+['r5m29','Vad grundade Lasse och Maria år 2018?','Självförsörjningsinstitutet (Omavaraopisto)',['Crisis Management Initiative (CMI)','En ekologisk matbutik i Helsingfors','Ett eget politiskt parti för miljön'],'Institutet lär ut självhushållning på ett ekologiskt hållbart sätt.'],
+['r5m30','Vad tycker Joakim von Anka om pengar?','Att pengar har ett egenvärde',['Att pengar ska delas lika','Att pengar inte betyder något','Att pengar är ont'],'De flesta människor tycker inte som Joakim.'],
+['r5m31','Vad gör lång arbetslöshet enligt boken?','Pengarna räcker sämre, de sociala kontakterna minskar och man känner sig obehövlig',['Man blir alltid lyckligare eftersom man får mer tid för familjen','Man får mer pengar från staten än när man arbetade','Man får fler vänner eftersom man träffar andra arbetslösa'],'En arbetslös kan börja tvivla på sitt människovärde.'],
+['r5m32','Vilket av följande är ett av kyrkans kriterier för ett gott arbete?','Respekterar varje människa som Guds avbild',['Ger så hög lön som möjligt','Kräver att man alltid gör sitt allra bästa','Låter chefen ensam bestämma arbetets rytm'],'Andra kriterier: tjänar din nästa, belastar inte skapelsen i onödan och ger tillräcklig vila.']
+],
+tf:[
+['r5t1','Enligt entreprenören är det i dag svårt att få tag i tillfällig arbetskraft.',false,'Nej. Det var svårt tidigare, men nu är det lätt.'],
+['r5t2','Romerna i boken är vana vid kroppsarbete sedan barnsben.',true,'Ja. De går upp tidigt, kanske redan klockan fyra, för att mata gårdens djur.'],
+['r5t3','Lasse Nordlund föddes i Helsingfors.',true,'Ja. Mamman var tysk och pappan finlandssvensk.'],
+['r5t4','Familjen Nordlund–Dorff köper aldrig något i affären.',false,'Nej. För barnens skull köper de bland annat mjölk, ägg och smör.'],
+['r5t5','Pengar leder automatiskt till lycka.',false,'Nej. Men brist på pengar orsakar problem och kan göra människor olyckliga.'],
+['r5t6','Ansvarsfulla företag försöker alltid maximera sin vinst.',false,'Nej. De tar också hänsyn till hur besluten påverkar människor och miljö.'],
+['r5t7','Enligt kristendomen är alla människor lika värda inför Gud.',true,'Ja.'],
+['r5t8','En arbetsnarkoman har lätt att koppla av på semestern.',false,'Nej. Hen skickar jobbmejl till och med från semesterstugan.'],
+['r5t9','Bibeln uppmuntrar oss att dela med oss av vår egendom.',true,'Ja. Den varnar för att lita på egendom.'],
+['r5t10','Människor trivs bättre på jobbet när de själv kan påverka det.',true,'Ja. Det är allmänt känt enligt boken.'],
+['r5t11','Den som blivit uppsagd kan senare tycka att det var en lyckträff.',true,'Ja, det kan ge möjlighet att göra något helt nytt. För många är arbetslösheten ändå lång och svår.'],
+['r5t12','Inom islam är det förbjudet att ta och betala ränta.',true,'Ja, det står i uppgift 9.'],
+['r5t13','Enligt den lutherska kyrkan är bara lönearbete gott arbete.',false,'Nej. Också frivilligarbete och att ta hand om sina barn hemma är gott arbete.'],
+['r5t14','Joakim von Anka ger aldrig bort pengar.',false,'Nej. Ibland ger han i smyg pengar till någon som behöver.'],
+['r5t15','Berättelsen om syndafallet finns både i Toran och i Bibeln.',true,'Ja, i början av båda.']
+],
+open:[
+['r5o1','Hur ser kristendomen på arbete? Nämn syndafallet och Luther.','Enligt berättelsen om syndafallet åt Adam och Eva förbjuden frukt, utvisades ur paradiset och måste arbeta för sin föda. Martin Luther menade att vanligt arbete är en helig kallelse och att människan är skapad att arbeta som en fågel att flyga. Allt arbete som är till nytta för närmaste och samhället är gott, också frivilligarbete och att ta hand om barn. Människans värde beror ändå inte på arbete eller framgång.'],
+['r5o2','Vad är skillnaden mellan företagsansvar och konsumentansvar?','Företagsansvar: företag ska ta samhälleligt ansvar, alltså betala tillräckliga löner, ha säkra arbetsförhållanden, inte använda barnarbete och inte dumpa avfall, även om det minskar vinsten. Konsumentansvar: vi som köper ska välja produkter från ansvarsfulla företag och inte köpa onödiga saker.'],
+['r5o3','Vad är utmattning, och vad kan man göra åt den?','Utmattning (burn out) beror på långvarig stress: man blir mycket trött och tappar tron på sin förmåga. Den drabbade behöver fundera över varför hen jobbar så mycket, till exempel om hen tror att hen inte duger annars. Arbetsgivaren ska se om arbetet är rätt fördelat. Enligt kristendomen beror människans värde inte på prestationer.'],
+['r5o4','Leder pengar till lycka? Använd boken i ditt svar.','Det finns ett tydligt samband mellan inkomst och lycka: nästan 90 procent av välbärgade finländare säger att de är lyckliga nästan hela tiden. Men pengar leder inte automatiskt till lycka, däremot gör brist på pengar människor olyckliga. Luther kallade egendomen mammon, Guds mäktigaste motståndare, och Bibeln uppmanar oss att dela. Forskning visar att man blir lyckligare av att använda pengar för andra.'],
+['r5o5','Varför valde Lasse Nordlund och Maria Dorff att leva som de gör?','De anser att ett moraliskt och ekologiskt ansvarsfullt liv inte är möjligt i en marknadsekonomi som styrs av pengar. Därför är de nästan självförsörjande: de odlar, plockar svamp och bär, håller får och tjänar lite pengar på ullprodukter. Lasse vill inte äga något. De vill lära ut självhushållning genom Självförsörjningsinstitutet.']
+],
+tasks:[
+['r5u1','Uppgift 1: Varför arbetar människor?','För att få betalt och försörja sig och sin familj, vilket de flesta säger är viktigast. Men också för gemenskapen, för att utvecklas och lära sig, för att känna sig behövd och för att det ger glädje och mening. Enligt Luther är arbetet en kallelse där man tjänar sin nästa.'],
+['r5u2','Uppgift 3: Vilket av kyrkans kriterier för ett gott arbete tycker du är viktigast? Motivera.','Exempel: ”Ger möjlighet till tillräcklig vila och avkoppling”, eftersom långvarig stress kan leda till utmattning och då kan man inte göra ett bra jobb alls. Välj ett kriterium och motivera med ”eftersom”.'],
+['r5u3','Uppgift 4: Förklara kort vad framgångsteologi betyder.','Tanken att en människas framgång och rikedom beror på att Gud bryr sig särskilt mycket om just henne. De flesta kyrkor håller inte med, eftersom man inte kan bedöma någons ställning hos Gud efter framgångar.'],
+['r5u4','Uppgift 5a: Vad är delningsekonomi?','Att man inte behöver äga allt själv utan lånar ut sådant man har och lånar av andra när man behöver, inom familjen, bland grannar och vänner, på jobbet och i skolan.'],
+['r5u5','Uppgift 6a: Hur tycker brevskrivaren att den som blivit arbetslös borde agera?','Tro på sig själv och inte låta någon ifrågasätta en, studera något nytt eller uppdatera sina kunskaper, se jobbsökandet som ett heltidsjobb och inte ge upp.'],
+['r5u6','Uppgift 6b: Vad är brevets huvudsakliga idé?','Livet tar inte slut vid en uppsägning. När en dörr stängs kan många andra öppnas, och ens egen inställning är avgörande.'],
+['r5u7','Uppgift 7: Gör pengar dig lycklig? Motivera.','Exempel: Delvis. Pengar ger trygghet, och brist på pengar skapar problem. Men lycka kommer också från vänner, familj och meningsfulla saker, och forskning visar att man blir lyckligare av att använda pengar för andra. Ta ställning och motivera.'],
+['r5u8','Uppgift 8: Borde tiggeri förbjudas? Motivera.','Exempel för förbud: tiggeri kan vara organiserat och utnyttja människor. Exempel mot förbud: det straffar dem som redan är fattigast, och kristendomen och andra religioner uppmanar att hjälpa sin nästa. Bättre att hjälpa människor till jobb, som romerna i snöröjningen. Ta ställning och motivera.'],
+['r5u9','Uppgift 9: Varför är det förbjudet att ta och betala ränta inom islam?','Koranen förbjuder ränta. Det anses orättvist att tjäna pengar bara på att låna ut pengar, utan arbete eller risk, och ränta kan utnyttja fattiga. Islamiska banker delar i stället vinst och risk med kunden.'],
+['r5u10','Uppgift 10: Hur kan du som rektor tillämpa den gyllene regeln i ditt jobb?','Behandla elever och lärare som jag själv vill bli behandlad: lyssna på dem innan jag beslutar (till exempel via elevkåren), vara rättvis, fördela arbetet så att ingen blir utmattad, vara ärlig om förändringar och respektera alla lika.'],
+['r5u11','Lasse och Maria, fråga 2: Är det möjligt att leva ansvarsfullt i en marknadsekonomi?','Exempel: Ja, till stor del, genom konsumentansvar (köpa från ansvarsfulla företag, inte köpa onödigt), delningsekonomi, begagnat och frivilligarbete. Lasse och Maria menar att det inte går fullt ut, eftersom systemet styrs av pengar. Ta ställning och motivera.']
+]
+}
+]});
+
+</script>
+<script>
+// ===== Lagring (bara i den här telefonen) =====
+const KEY='noaskola.v1';
+let ST={q:{}};
+try{const r=localStorage.getItem(KEY);if(r)ST=JSON.parse(r);if(!ST.q)ST.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function rec(id,score){ // score 1 = kunde, .5 = delvis, 0 = fel
+  const s=ST.q[id]||{n:0,ok:0,b:0};
+  s.n++; s.t=Date.now();
+  if(score>=1){s.ok++;s.b=Math.min(5,s.b+1);}
+  else if(score<=0){s.b=0;}
+  ST.q[id]=s; save();
+}
+
+// ===== Hjälpare =====
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+function findCh(id){for(const s of SUBJECTS)for(const c of s.chapters)if(c.id===id)return {s,c};}
+
+// Bygg alla frågor för ett kapitel som enhetliga objekt
+function items(c){
+  const out=[];
+  c.mc.forEach(m=>out.push({id:m[0],t:'mc',q:m[1],a:m[2],w:m[3],e:m[4],ch:c.id}));
+  c.tf.forEach(m=>out.push({id:m[0],t:'tf',q:m[1],v:m[2],e:m[3],ch:c.id}));
+  c.terms.forEach((tm,i)=>{
+    out.push({id:c.id+':t'+i+'a',t:'td',term:tm[0],def:tm[1],i,ch:c.id});
+    out.push({id:c.id+':t'+i+'b',t:'tt',term:tm[0],def:tm[1],i,ch:c.id});
+  });
+  c.open.forEach(m=>out.push({id:m[0],t:'o',q:m[1],a:m[2],ch:c.id}));
+  c.tasks.forEach(m=>out.push({id:m[0],t:'o',q:m[1],a:m[2],ch:c.id,task:1}));
+  return out;
+}
+function weight(id){const s=ST.q[id];if(!s)return 2;if(s.b===0)return 5;if(s.b===1)return 3;if(s.b===2)return 1.2;return .35;}
+function wsample(arr,n){
+  const pool=arr.map(x=>({x,k:Math.pow(Math.random(),1/weight(x.id))}));
+  pool.sort((a,b)=>b.k-a.k);return pool.slice(0,n).map(p=>p.x);
+}
+function mastery(list){if(!list.length)return 0;let m=0;list.forEach(x=>{const s=ST.q[x.id];if(s&&s.b>=2)m++;});return m/list.length;}
+function hard(list){return list.filter(x=>{const s=ST.q[x.id];return s&&s.b<=1;});}
+
+// ===== Navigering =====
+let VIEW=null;
+function go(fn,push=true){VIEW=fn;if(push)try{history.pushState({},'');}catch(e){}render();window.scrollTo(0,0);}
+let backFns=[];
+window.addEventListener('popstate',()=>{const f=backFns.pop();if(f){VIEW=f;render();window.scrollTo(0,0);}});
+function nav(fn){backFns.push(VIEW);go(fn);}
+function goBack(){if(backFns.length){history.back();}else{VIEW=home;render();}}
+function render(){$('#app').innerHTML='';VIEW();}
+
+function mosaic(){
+  const cols=['#2f4fd8','#4a6cf0','#6a3fc9','#3d2fa8','#7a8cff','#8e5cf0','#22388f'];
+  let s='<svg class="mosaic" viewBox="0 0 190 150" aria-hidden="true">';
+  let seed=7;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let y=0;y<9;y++)for(let x=0;x<11;x++){
+    const cx=x*18+r()*6,cy=y*17+r()*6;
+    if(cx+cy*1.25<110+r()*30)continue;
+    const p=[[cx,cy],[cx+12+r()*5,cy+r()*4],[cx+10+r()*6,cy+11+r()*5],[cx+r()*3,cy+9+r()*5]].map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+    s+=`<polygon points="${p}" fill="${cols[Math.floor(r()*cols.length)]}" opacity="${(.55+r()*.45).toFixed(2)}"/>`;
+  }
+  return s+'</svg>';
+}
+
+// ===== Hem =====
+function home(){
+  const subj=SUBJECTS;let h=`<div class="top">${mosaic()}<h1>Noa-skolan</h1><p>Plugga smart inför provet.</p></div><div class="wrap fade" style="padding-top:0">`;
+  h+=`<div class="tip"><b>Så tränar du bäst:</b> svara ur minnet innan du tittar, blanda kapitlen och kör igen. Frågor du missar kommer tillbaka oftare tills du kan dem.</div>`;
+  subj.forEach(s=>{
+    const all=s.chapters.flatMap(items);const hd=hard(all).length;
+    h+=`<h2 style="font-size:24px;margin:22px 4px 2px">${esc(s.name)}</h2><div class="muted small" style="margin:0 4px">${esc(s.sub)} · ${Math.round(mastery(all)*100)} % sitter</div>`;
+    s.chapters.forEach(c=>{
+      const m=mastery(items(c));
+      h+=`<button class="card chap" data-ch="${c.id}"><div class="row"><div class="no">${c.no}</div><div class="grow"><b style="font-size:18px">${esc(c.title)}</b><div class="muted small">${esc(c.pages)} · ${Math.round(m*100)} % sitter</div><div class="bar"><i style="width:${m*100}%"></i></div></div></div></button>`;
+    });
+    h+=`<div class="grid2" style="margin-top:12px"><button class="mode" data-mix="${s.id}"><span class="ic">🔀</span><b>Blandat prov</b><span>Alla kapitel, alla frågetyper</span></button><button class="mode" data-hard="${s.id}"><span class="ic">🎯</span><b>Svåra frågor</b><span>${hd?hd+' frågor du har missat':'Inga än – bra!'}</span></button></div>`;
+  });
+  h+=`<div class="foot"><button id="reset">Nollställ allt jag har tränat</button></div></div>`;
+  $('#app').innerHTML=h;
+  document.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const id=b.dataset.ch;nav(()=>chapter(id));});
+  document.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{const s=SUBJECTS.find(x=>x.id===b.dataset.mix);startQuiz(s.chapters.flatMap(items),'mix',s.name+': blandat');});
+  document.querySelectorAll('[data-hard]').forEach(b=>b.onclick=()=>{const s=SUBJECTS.find(x=>x.id===b.dataset.hard);const hd=hard(s.chapters.flatMap(items));if(!hd.length)return;startQuiz(hd,'hard','Svåra frågor');});
+  let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Säker? Tryck igen för att nollställa';return;}ST={q:{}};save();render();};
+}
+
+// ===== Kapitel =====
+function chapter(id){
+  const {c}=findCh(id);const it=items(c);const m=mastery(it);
+  let h=`<div class="wrap fade"><button class="back" id="bk">← Tillbaka</button>
+  <div class="row"><div class="big" style="color:var(--accent)">${c.no}</div><div class="grow"><h1 style="font-size:28px">${esc(c.title)}</h1><div class="muted small">${esc(c.pages)} · ${it.length} frågor</div></div></div>
+  <div class="bar" style="margin:14px 0 4px"><i style="width:${m*100}%"></i></div><div class="muted small">${Math.round(m*100)} % sitter</div>
+  <div class="grid2" style="margin-top:16px">
+   <button class="mode" data-m="train"><span class="ic">🧠</span><b>Träna</b><span>12 blandade frågor, anpassas efter dig</span></button>
+   <button class="mode" data-m="exam"><span class="ic">✍️</span><b>Provfrågor</b><span>Svara med egna ord, jämför med modellsvar</span></button>
+   <button class="mode" data-m="quick"><span class="ic">⚡</span><b>Snabbquiz</b><span>15 flerval och rätt/fel</span></button>
+   <button class="mode" data-m="cards"><span class="ic">🃏</span><b>Begreppskort</b><span>${c.terms.length} begrepp att kunna</span></button>
+  </div>
+  <button class="btn line" style="margin-top:12px" id="rd">📖 Läs sammanfattningen</button>
+  <div class="card remember" style="margin-top:14px"><b>Kom ihåg</b><ul style="margin:6px 0 0;padding-left:20px">${c.remember.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div>`;
+  $('#app').innerHTML=h;
+  $('#bk').onclick=goBack;
+  $('#rd').onclick=()=>nav(()=>reader(id,'read'));
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    const md=b.dataset.m;
+    if(md==='cards')return nav(()=>cards(id));
+    startQuiz(it,md,c.title);
+  });
+}
+
+// ===== Läsläge =====
+function reader(id,tab){
+  const {c}=findCh(id);
+  let h=`<div class="wrap fade read"><button class="back" id="bk">← ${esc(c.title)}</button>
+  <div class="tabs"><button data-t="read" class="${tab==='read'?'on':''}">Sammanfattning</button><button data-t="terms" class="${tab==='terms'?'on':''}">Begrepp</button><button data-t="deep" class="${tab==='deep'?'on':''}">Fördjupning</button></div>`;
+  if(tab==='read'){c.read.forEach(s=>{h+=`<h2>${esc(s.h)}</h2>`+s.p.map(p=>`<p>${esc(p)}</p>`).join('');});
+    h+=`<div class="remember card" style="margin-top:22px"><b>Kom ihåg</b><ul style="margin:6px 0 0;padding-left:20px">${c.remember.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;}
+  if(tab==='terms'){h+='<div class="card">'+c.terms.map(t=>`<div class="term"><b>${esc(t[0])}</b><div>${esc(t[1])}</div></div>`).join('')+'</div>';}
+  if(tab==='deep'){h+=`<p class="muted small">Extra fakta och tips som ger djup i svaren. Det som inte står i boken är markerat.</p>`;c.deep.forEach(s=>{h+=`<h3>${esc(s.h)}</h3>`+s.p.map(p=>`<p>${esc(p)}</p>`).join('');});}
+  h+=`<button class="btn" style="margin-top:22px" id="tr">Träna på kapitlet</button></div>`;
+  $('#app').innerHTML=h;
+  $('#bk').onclick=goBack;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{VIEW=()=>reader(id,b.dataset.t);render();window.scrollTo(0,0);});
+  $('#tr').onclick=()=>startQuiz(items(c),'train',c.title);
+}
+
+// ===== Quiz =====
+let Q=null;
+function build(list,mode){
+  const by=t=>list.filter(x=>t.includes(x.t));
+  let sel=[];
+  if(mode==='exam')sel=wsample(by(['o']),8);
+  else if(mode==='quick')sel=wsample(by(['mc','tf','td','tt']),15);
+  else if(mode==='hard')sel=wsample(list,15);
+  else if(mode==='mix')sel=wsample(by(['o']),4).concat(wsample(by(['mc','tf','td','tt']),12));
+  else sel=wsample(by(['o']),3).concat(wsample(by(['mc','tf','td','tt']),9));
+  return shuffle(sel).map(x=>Object.assign({},x));
+}
+function startQuiz(list,mode,title){
+  const qs=build(list,mode);if(!qs.length)return;
+  Q={qs,i:0,score:0,max:0,miss:[],title,list,mode,requeued:{}};
+  nav(quiz);
+}
+function termPool(x){const {c}=findCh(x.ch);return c.terms;}
+function quiz(){
+  const q=Q.qs[Q.i];const n=Q.qs.length;
+  let h=`<div class="wrap fade"><div class="qhead"><button class="x" id="qx" aria-label="Avsluta">✕</button><div class="bar"><i style="width:${(Q.i/n)*100}%"></i></div><div class="muted small">${Q.i+1}/${n}</div></div>`;
+  const lab={mc:'Flerval',tf:'Rätt eller fel',td:'Vilket begrepp?',tt:'Vad betyder ordet?',o:q.task?'Bokens uppgift':'Provfråga'}[q.t];
+  h+=`<div class="qtype">${lab}${q.again?' · igen':''}</div>`;
+  if(q.t==='o'){
+    h+=`<div class="qtext">${esc(q.q)}</div><textarea id="ans" placeholder="Skriv ditt svar här, eller svara i huvudet (valfritt)"></textarea>
+    <button class="btn" style="margin-top:12px" id="show">Visa modellsvar</button><div id="after"></div>`;
+  }else{
+    let opts,correct,qt;
+    if(q.t==='mc'){qt=q.q;correct=q.a;opts=shuffle([q.a,...q.w]);}
+    else if(q.t==='tf'){qt=q.q;correct=q.v?'Rätt':'Fel';opts=['Rätt','Fel'];}
+    else if(q.t==='td'){qt=q.def;correct=q.term;const others=termPool(q).filter((t,i)=>i!==q.i).map(t=>t[0]);opts=shuffle([q.term,...pick(others,3)]);}
+    else {qt=q.term;correct=q.def;const others=termPool(q).filter((t,i)=>i!==q.i).map(t=>t[1]);opts=shuffle([q.def,...pick(others,3)]);}
+    q._c=correct;
+    h+=`<div class="qtext">${esc(qt)}</div>`+opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')+`<div id="after"></div>`;
+    q._o=opts;
+  }
+  h+='</div>';
+  $('#app').innerHTML=h;
+  $('#qx').onclick=()=>{goBack();};
+  if(q.t==='o'){
+    $('#show').onclick=()=>{
+      $('#show').remove();
+      $('#after').innerHTML=`<div class="model fade"><b>Modellsvar</b><div>${esc(q.a)}</div></div><div class="muted small" style="margin:6px 0 8px">Hur bra kunde du det?</div>
+      <div class="grade"><button class="g0" data-g="0">Kunde inte</button><button class="g1" data-g=".5">Delvis</button><button class="g2" data-g="1">Kunde</button></div>`;
+      document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(q,parseFloat(b.dataset.g)));
+      $('#after').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  }else{
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(q._done)return;q._done=1;
+      const pickd=q._o[+b.dataset.k];const ok=pickd===q._c;
+      document.querySelectorAll('.opt').forEach(x=>{const v=q._o[+x.dataset.k];if(v===q._c)x.classList.add('ok');else if(x===b)x.classList.add('bad');else x.classList.add('dim');});
+      let expl=q.e||'';
+      if(q.t==='td')expl=`${q.term}: ${q.def}`;
+      if(q.t==='tt')expl=`${q.term} betyder: ${q.def}`;
+      $('#after').innerHTML=`<div class="fb ${ok?'ok':'bad'} fade"><b>${ok?'Rätt!':'Inte riktigt. Rätt svar: '+esc(q._c)}</b>${esc(expl)}</div><button class="btn" id="nx">Nästa</button>`;
+      $('#nx').onclick=()=>answer(q,ok?1:0,true);
+      $('#nx').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  }
+}
+function answer(q,score){
+  if(!q.again){Q.score+=score;Q.max+=1;}
+  rec(q.id,score);
+  if(score<1&&!Q.requeued[q.id]){Q.requeued[q.id]=1;Q.qs.push(Object.assign({},q,{again:1,_done:0}));if(!q.again)Q.miss.push(q);}
+  Q.i++;
+  if(Q.i>=Q.qs.length){VIEW=result;render();window.scrollTo(0,0);}else{VIEW=quiz;render();window.scrollTo(0,0);}
+}
+function result(){
+  const pct=Q.max?Math.round(Q.score/Q.max*100):0;
+  const msg=pct>=90?'Riktigt starkt!':pct>=70?'Bra jobbat!':pct>=50?'På god väg.':'Kör en gång till – det fastnar.';
+  let h=`<div class="wrap fade"><div class="card" style="text-align:center;padding:26px 16px"><div class="muted small">${esc(Q.title)}</div><div class="big" style="margin:8px 0">${pct}%</div><b>${msg}</b><div class="muted small" style="margin-top:4px">${Q.score%1?Q.score.toFixed(1):Q.score} av ${Q.max} poäng</div></div>`;
+  if(Q.miss.length){h+=`<h2 style="font-size:20px;margin:18px 4px 4px">Att repetera</h2><div class="card">`+Q.miss.map(m=>{
+    const qq=m.t==='td'?m.def:m.t==='tt'?'Vad betyder '+m.term+'?':m.q;
+    const aa=m.t==='o'?m.a:m.t==='tf'?(m.v?'Rätt':'Fel')+'. '+m.e:m.t==='mc'?m.a:m.t==='td'?m.term:m.def;
+    return `<div class="miss"><b>${esc(qq)}</b><div class="muted">${esc(aa)}</div></div>`;}).join('')+`</div>`;}
+  h+=`<div class="stack" style="margin-top:14px"><button class="btn" id="again">Ny omgång</button><button class="btn ghost" id="done">Klar</button></div></div>`;
+  $('#app').innerHTML=h;
+  $('#again').onclick=()=>{const qs=build(Q.mode==='hard'?hard(Q.list).concat([]):Q.list,Q.mode);if(!qs.length){goBack();return;}Object.assign(Q,{qs,i:0,score:0,max:0,miss:[],requeued:{}});VIEW=quiz;render();window.scrollTo(0,0);};
+  $('#done').onclick=goBack;
+}
+
+// ===== Begreppskort =====
+function cards(id){
+  const {c}=findCh(id);
+  const deck=wsample(c.terms.map((t,i)=>({id:c.id+':f'+i,t,i})),c.terms.length);
+  let k=0,known=0;
+  function draw(){
+    if(k>=deck.length){
+      $('#app').innerHTML=`<div class="wrap fade"><div class="card" style="text-align:center;padding:26px"><div class="big">${known}/${c.terms.length}</div><b>begrepp kunde du</b></div><div class="stack"><button class="btn" id="ag">Kör igen</button><button class="btn ghost" id="dn">Klar</button></div></div>`;
+      $('#ag').onclick=()=>cards(id);$('#dn').onclick=goBack;return;
+    }
+    const d=deck[k];
+    $('#app').innerHTML=`<div class="wrap fade"><div class="qhead"><button class="x" id="qx">✕</button><div class="bar"><i style="width:${k/deck.length*100}%"></i></div><div class="muted small">${k+1}/${deck.length}</div></div>
+    <div class="muted small" style="text-align:center">Tänk ut betydelsen, tryck sedan på kortet</div>
+    <div class="flip"><div class="fc" id="fc"><div class="face"><h2>${esc(d.t[0])}</h2></div><div class="face b">${esc(d.t[1])}</div></div></div>
+    <div class="grid2" id="gb" style="visibility:hidden"><button class="btn ghost" id="no">Inte än</button><button class="btn" id="yes">Kunde</button></div></div>`;
+    $('#qx').onclick=goBack;
+    $('#fc').onclick=()=>{$('#fc').classList.toggle('on');$('#gb').style.visibility='visible';};
+    $('#no').onclick=()=>{rec(d.id,0);rec(c.id+':t'+d.i+'b',0);if(!d.re){d.re=1;deck.push(Object.assign({},d));}k++;draw();};
+    $('#yes').onclick=()=>{rec(d.id,1);if(!d.re)known++;k++;draw();};
+  }
+  draw();
+}
+
+VIEW=home;render();
+</script>
+</body>
+</html>
