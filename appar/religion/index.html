@@ -158,6 +158,44 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .result .score{font-family:var(--serif);font-size:4rem;font-weight:800;line-height:1;color:var(--red)}
 @media (prefers-color-scheme:dark){.result .score{color:var(--ochre)}}
 
+/* ---------- Uppgifter i lektion 5 ---------- */
+.bubble{position:relative;margin:0;padding:16px 20px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 2px var(--line);
+  font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.25;font-weight:700}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-12px;width:22px;height:22px;background:var(--panel);
+  box-shadow:inset -2px -2px 0 0 var(--line);transform:rotate(45deg)}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.facebtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:8px;background:var(--panel);
+  box-shadow:inset 0 0 0 2px var(--line);font-weight:700}
+.facebtn img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.facebtn.right{box-shadow:inset 0 0 0 4px #4d8a35}.facebtn.wrong{box-shadow:inset 0 0 0 4px var(--red)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{text-align:center;font-weight:700;font-size:1.2rem}
+.task{width:100%;max-width:1200px;margin:0 auto;padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.qwrap .task{grid-column:1/-1;padding:6px 0}
+.task h3{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);margin:0;line-height:1.15}
+.task p{margin:0}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pic{position:relative;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 3px var(--line)}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pic .no{position:absolute;left:8px;top:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ochre);color:var(--night2);font-weight:800;font-size:1.3rem}
+.pic.picked{box-shadow:0 0 0 4px var(--ochre)}
+.pic.ok{box-shadow:0 0 0 4px #4d8a35}
+@media (max-width:700px){.pics{grid-template-columns:1fr 1fr}}
+.diary{background:#f3e3bf;color:var(--ink);border-radius:6px;padding:18px 22px;box-shadow:0 4px 20px #0003;display:flex;flex-direction:column;gap:10px}
+.diary textarea{font:inherit;font-family:var(--serif);font-size:1.25rem;line-height:1.5;min-height:9em;border:0;background:transparent;color:inherit;resize:vertical;
+  background-image:linear-gradient(#0000 calc(1.5em - 1px),#b88a3b66 0);background-size:100% 1.5em;outline:none}
+.diary .old{font-family:var(--serif);font-size:1rem;border-top:1px dashed #b88a3b;padding-top:8px;white-space:pre-wrap}
+.daychips{display:flex;flex-wrap:wrap;gap:8px}
+.daychips button{padding:6px 14px;border-radius:18px;box-shadow:inset 0 0 0 2px #b88a3b;font-size:.95rem}
+.daychips button.on{background:var(--night);color:#f3e6c9;box-shadow:none}
+.glass{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.glass i{display:block;height:100%;width:100%;background:var(--ochre);transform-origin:left;transition:transform 1s linear}
+.drawcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.drawcard img{width:100%;border-radius:8px;display:block}
+@media (max-width:700px){.drawcard{grid-template-columns:1fr}}
+.evs{display:flex;flex-wrap:wrap;gap:8px}
+
 /* ---------- Om ---------- */
 dialog{border:0;border-radius:8px;max-width:560px;width:92%;background:var(--panel);color:var(--fg);padding:22px 24px}
 dialog::backdrop{background:#0009}
@@ -229,7 +267,7 @@ dialog p,dialog li{font-size:.95rem}
 
 <dialog id="about">
   <h3>Om ljud och bilder</h3>
-  <p>Selmas röst är gjord med ElevenLabs, musiken med Suno och bilderna med bildgeneratorer, efter Sagas religionsbok, kapitel 7–11.</p>
+  <p>Selmas röst är gjord med ElevenLabs, musiken med Suno och bilderna med bildgeneratorer, efter Sagas religionsbok, kapitel 7–12.</p>
   <p>Ljudeffekter:</p>
   <ul>
     <li>Mixkit (mixkit.co), fri licens.</li>
@@ -337,9 +375,71 @@ const Q=[
 {id:"k11-18",c:"k11",q:"Hur kände sig bröderna när de kramades?",a:["Lyckliga och rörda","Arga","Besvikna"],img:"11-reunion"},
 {id:"k11-19",c:"k11",x:1,q:"Vilket nytt namn fick Jakob?",a:["Israel","Isak","Esau"],img:"11-reunion"},
 {id:"k11-20",c:"k11",x:1,q:"Hur många söner fick Jakob?",a:["Tolv","Två","Sju"],img:"09-joseph-sold"},
+// ---------- Kapitel 12: Josef ger förlåtelse ----------
+// f = faktanummer, v = variant. Samma fakta finns i tre former och byts mellan omgångarna.
+{id:"k12-78-1",c:"k12",f:78,v:1,q:"Vems son var Josef?",a:["Jakobs","Abrahams","Isaks"],img:"12-twelve-sons"},
+{id:"k12-78-2",c:"k12",f:78,v:2,t:"write",q:"Vad hette Josefs pappa? Skriv namnet.",ans:["jakob","jacob"],img:"12-twelve-sons"},
+{id:"k12-78-3",c:"k12",f:78,v:3,t:"tf",q:"Sant eller falskt: Josef var Abrahams son.",ok:false,fix:"Falskt. Han var Jakobs son.",img:"12-twelve-sons"},
+{id:"k12-79-1",c:"k12",f:79,v:1,q:"Hur många söner hade Jakob?",a:["12","2","7"],img:"12-twelve-sons"},
+{id:"k12-79-2",c:"k12",f:79,v:2,t:"write",q:"Hur många söner hade Jakob? Skriv siffran.",ans:["12","tolv"],img:"12-twelve-sons"},
+{id:"k12-79-3",c:"k12",f:79,v:3,q:"Vilken plats hade Josef bland bröderna?",a:["Näst yngst","Äldst","Yngst"],img:"12-twelve-sons"},
+{id:"k12-80-1",c:"k12",f:80,v:1,q:"Vem var Jakobs älsklingsbarn?",a:["Josef","Esau","Ruben"],img:"12-josef-coat"},
+{id:"k12-80-2",c:"k12",f:80,v:2,t:"tf",q:"Sant eller falskt: Josef skvallrade för sin far om vad bröderna hittade på.",ok:true,fix:"Sant.",img:"12-josef-tattles"},
+{id:"k12-80-3",c:"k12",f:80,v:3,q:"Vad fick Josef av sin far?",a:["En färggrann dräkt","En kamel","Ett svärd"],img:"12-josef-coat"},
+{id:"k12-81-1",c:"k12",f:81,v:1,q:"Varför var bröderna avundsjuka på Josef?",a:["Han var faderns favorit, skvallrade och fick en färggrann dräkt","Han var starkast","Han var äldst"],img:"12-josef-coat"},
+{id:"k12-81-2",c:"k12",f:81,v:2,t:"write",q:"Vilken känsla fick bröderna när Josef fick dräkten? Skriv ordet.",ans:["avundsjuka","avundsjuk","avund","avundsjukan"],img:"12-josef-coat"},
+{id:"k12-81-3",c:"k12",f:81,v:3,q:"Vad betyder det att vara avundsjuk?",a:["Att vilja ha det som någon annan har","Att vara mycket trött","Att vara rädd för mörker"],img:"12-face-brothers"},
+{id:"k12-82-1",c:"k12",f:82,v:1,q:"Vad drömde Josef?",a:["Att brödernas kärvar bugade sig för hans kärve","Att han flög över öknen","Att fåren försvann"],img:"12-sheaves-dream"},
+{id:"k12-82-2",c:"k12",f:82,v:2,q:"Vem sa: ”Påstår du att du är någon sorts kung, som vi borde buga oss för?”",a:["Bröderna","Jakob","Farao"],img:"12-brothers-angry"},
+{id:"k12-82-3",c:"k12",f:82,v:3,t:"write",q:"Vad kallas ett knippe säd? Skriv ordet.",ans:["kärve","en kärve","kärvar","kärven"],img:"12-sheaves-dream"},
+{id:"k12-83-1",c:"k12",f:83,v:1,q:"Var slängde bröderna Josef?",a:["I en uttorkad brunn","I floden","I en grotta"],img:"12-well"},
+{id:"k12-83-2",c:"k12",f:83,v:2,t:"tf",q:"Sant eller falskt: Brunnen var full av vatten.",ok:false,fix:"Falskt. Den var uttorkad.",img:"12-well"},
+{id:"k12-83-3",c:"k12",f:83,v:3,q:"Vad tog bröderna av Josef innan de slängde ner honom?",a:["Hans dräkt","Hans sandaler","Hans stav"],img:"12-well"},
+{id:"k12-84-1",c:"k12",f:84,v:1,q:"Vem sålde bröderna Josef till?",a:["Köpmän i en karavan","Farao","En herde"],img:"12-sold"},
+{id:"k12-84-2",c:"k12",f:84,v:2,t:"write",q:"Vad kallas en lång rad med köpmän och djur som reser tillsammans? Skriv ordet.",ans:["karavan","en karavan","karavanen"],img:"12-caravan-arrives"},
+{id:"k12-84-3",c:"k12",f:84,v:3,t:"order",q:"Ordna det som hände.",a:["Josef hamnar i brunnen","Karavanen kommer","Josef säljs","Karavanen försvinner i horisonten"],img:"12-caravan-arrives"},
+{id:"k12-85-1",c:"k12",f:85,v:1,q:"Vad sa bröderna till sin far?",a:["Att Josef hade dödats av ett rovdjur","Att Josef hade rest bort","Att Josef hade blivit kung"],img:"12-jacob-mourns"},
+{id:"k12-85-2",c:"k12",f:85,v:2,q:"Vad doppade bröderna dräkten i?",a:["Getblod","Vatten","Färg"],img:"12-jacob-mourns"},
+{id:"k12-85-3",c:"k12",f:85,v:3,t:"tf",q:"Sant eller falskt: Jakob sörjde djupt när han trodde att Josef var död.",ok:true,fix:"Sant.",img:"12-jacob-mourns"},
+{id:"k12-86-1",c:"k12",f:86,v:1,q:"Varför hamnade Josef i fängelse?",a:["På grund av en grym intrig","Han hade stulit","Han hade rymt"],img:"12-prison"},
+{id:"k12-86-2",c:"k12",f:86,v:2,t:"write",q:"Vilket land skickades Josef till som slav? Skriv namnet.",ans:["egypten","egypt"],img:"12-egypt"},
+{id:"k12-86-3",c:"k12",f:86,v:3,q:"Vad lärde sig Josef i fängelset?",a:["Att tyda drömmar","Att skriva","Att bygga pyramider"],img:"12-prison"},
+{id:"k12-87-1",c:"k12",f:87,v:1,q:"Vad är en farao?",a:["En kung i Egypten","En präst","En slav"],img:"12-josef-pharaoh"},
+{id:"k12-87-2",c:"k12",f:87,v:2,q:"Vem hade gett Josef förmågan att tyda drömmar, enligt Josef själv?",a:["Gud","Farao","Jakob"],img:"12-prison"},
+{id:"k12-87-3",c:"k12",f:87,v:3,t:"tf",q:"Sant eller falskt: Faraos kloka män kunde förklara drömmen.",ok:false,fix:"Falskt. Ingen kunde förklara den.",img:"12-josef-pharaoh"},
+{id:"k12-88-1",c:"k12",f:88,v:1,q:"Vad drömde farao?",a:["Sju tjocka kor och sju magra kor som slukade dem","Sju kameler i öknen","Sju stjärnor"],img:"12-cows-dream"},
+{id:"k12-88-2",c:"k12",f:88,v:2,q:"Vad betydde faraos dröm?",a:["Först sju goda år, sedan sju nödår","Farao skulle få sju söner","Nilen skulle torka ut"],img:"12-cows-dream"},
+{id:"k12-88-3",c:"k12",f:88,v:3,q:"Vad var klokt att göra under de goda åren?",a:["Spara spannmål","Äta allt","Sälja korna"],img:"12-granaries"},
+{id:"k12-89-1",c:"k12",f:89,v:1,q:"Varför blev Josef faraos favorit?",a:["Han var vis och kunde förklara faraos drömmar","Han var faraos bror","Han var bäst på att jaga"],img:"12-josef-pharaoh"},
+{id:"k12-89-2",c:"k12",f:89,v:2,t:"write",q:"Vad samlade Josef in under de goda åren? Skriv ordet.",ans:["säd","spannmål","säden","korn","sädeskorn"],img:"12-granaries"},
+{id:"k12-89-3",c:"k12",f:89,v:3,q:"Vad hade Josef för uppgift hos farao?",a:["Att hjälpa farao att härska över Egypten","Att vakta fängelset","Att bygga pyramider"],img:"12-josef-pharaoh"},
+{id:"k12-90-1",c:"k12",f:90,v:1,q:"Vad hände efter de sju goda åren?",a:["Det blev hungersnöd","Det blev krig","Det regnade i sju år"],img:"12-granaries"},
+{id:"k12-90-2",c:"k12",f:90,v:2,t:"write",q:"Vad kallas det när det inte finns tillräckligt med mat? Skriv ordet.",ans:["hungersnöd","hungersnöden","svält"],img:"12-granaries"},
+{id:"k12-90-3",c:"k12",f:90,v:3,q:"Varför kom Josefs bröder till Egypten?",a:["För att köpa säd","För att hälsa på Josef","För att bli slavar"],img:"12-brothers-bow"},
+{id:"k12-91-1",c:"k12",f:91,v:1,q:"Vad hände när bröderna kom till Egypten?",a:["De bugade sig för Josef utan att känna igen honom","De blev slavar","De byggde en pyramid"],img:"12-brothers-bow"},
+{id:"k12-91-2",c:"k12",f:91,v:2,t:"tf",q:"Sant eller falskt: Bröderna kände igen Josef direkt.",ok:false,fix:"Falskt. Han var vuxen och klädd som en egyptier.",img:"12-brothers-bow"},
+{id:"k12-91-3",c:"k12",f:91,v:3,q:"Vem sa: ”Känner ni inte igen mig? Jag är er bror Josef.”",a:["Josef","Farao","Jakob"],img:"12-brothers-bow"},
+{id:"k12-92-1",c:"k12",f:92,v:1,q:"Vad gjorde Josef när bröderna ångrade sig?",a:["Han förlät dem","Han slängde dem i fängelse","Han skickade hem dem utan mat"],img:"12-reunion"},
+{id:"k12-92-2",c:"k12",f:92,v:2,q:"Varför hade Josef hamnat i Egypten, enligt honom själv?",a:["Gud skickade honom för att rädda människorna från hungersnöd","Han ville bli rik","Farao hämtade honom"],img:"12-brothers-bow"},
+{id:"k12-92-3",c:"k12",f:92,v:3,q:"Vem fick till sist träffa Josef igen?",a:["Hans gamle far Jakob","Esau","Farao"],img:"12-reunion"},
+{id:"k12-93-1",c:"k12",f:93,v:1,x:1,q:"Vilken dröm slog in när bröderna bugade sig?",a:["Drömmen om kärvarna","Drömmen om korna","Drömmen om stjärnorna"],img:"12-sheaves-dream"},
+{id:"k12-93-2",c:"k12",f:93,v:2,x:1,t:"tf",q:"Sant eller falskt: Bröderna bugade sig för Josef, precis som kärvarna i drömmen.",ok:true,fix:"Sant.",img:"12-brothers-bow"},
+{id:"k12-93-3",c:"k12",f:93,v:3,x:1,q:"Vems dröm handlade om kärvar?",a:["Josefs","Faraos","Jakobs"],img:"12-sheaves-dream"},
+{id:"k12-94-1",c:"k12",f:94,v:1,x:1,q:"Vart flyttade Jakobs familj till sist?",a:["Till Egypten","Till Babylon","Till Kanaan"],img:"12-family-to-egypt"},
+{id:"k12-94-2",c:"k12",f:94,v:2,x:1,q:"Vad blev Jakobs familj efter många år i Egypten?",a:["Israels folk","Egyptens kungar","Herdar i öknen"],img:"12-family-to-egypt"},
+{id:"k12-94-3",c:"k12",f:94,v:3,x:1,q:"Vilka djur bar packningen i karavanen?",a:["Kameler","Hästar","Elefanter"],img:"12-caravan-arrives"},
+// Uppgifter i lektionen (inte med i frågerundorna)
+{id:"k12-who-1",c:"k12t",t:"who",q:"Jag drömde att era kärvar bugade sig för min kärve.",a:["josef"],img:"12-sheaves-dream"},
+{id:"k12-who-2",c:"k12t",t:"who",q:"Påstår du att du är någon sorts kung, som vi borde buga oss för?",a:["brothers"],img:"12-brothers-angry"},
+{id:"k12-who-3",c:"k12t",t:"who",q:"Känner ni inte igen mig? Jag är er bror Josef.",a:["josef"],img:"12-brothers-bow"},
+{id:"k12-dream-1",c:"k12t",f:88,q:"Farao drömde om sju tjocka kor och sju magra kor. Vad tror du att drömmen betyder?",a:["Först sju goda år, sedan sju nödår","Farao ska köpa fler kor","Nilen ska svämma över i sju dagar"],img:"12-cows-dream"},
+{id:"k12-dream-2",c:"k12t",f:88,q:"Vad är klokt att göra under de goda åren?",a:["Spara spannmål","Äta upp allt","Sälja alla kor"],img:"12-granaries"},
 ];
 
+
 const ALIGN={"l1-a-1":{"dur":47.15,"paras":[{"text":"Mmm. Välkommen. Jag heter Selma, och jag är en kamel. En gammal kamel.","start":0.0,"end":6.94},{"text":"I min packväska bär jag något värdefullt. Inte mat, inte vatten. Berättelser.","start":8.3,"end":15.46},{"text":"I många religioner finns det böcker som människor respekterar och tycker är särskilt viktiga. Sådana böcker kallas heliga skrifter.","start":16.08,"end":25.6},{"text":"Judarnas heliga skrift kallas Toran. Muslimernas heliga skrift heter Koranen. Och de kristnas heliga skrift, det är Bibeln.","start":26.4,"end":36.76},{"text":"Bibeln ser ut som en enda tjock bok. Men egentligen är den en hel boksamling. Den består av sextiosex böcker.","start":37.2,"end":46.84}]},"l1-a-2":{"dur":40.99,"paras":[{"text":"I Bibeln finns spännande och lärorika berättelser, visdomsord, glada och sorgliga öden, dikter, brev och råd om hur man ska leva. Den berättar om möten mellan Gud och människor.","start":0.0,"end":15.06},{"text":"Bibeln består av två delar: Gamla testamentet och Nya testamentet. Ordet testamente betyder ungefär förbund, ett löfte mellan två parter.","start":15.88,"end":27.82},{"text":"Gamla testamentet, som förkortas GT, berättar om Israels folk. En del av berättelserna är över tretusen år gamla. Det har trettionio böcker.","start":28.35,"end":40.58}]},"l1-a-3":{"dur":38.61,"paras":[{"text":"Nya testamentet, som förkortas NT, börjar med berättelsen om när Jesus föds. Det berättar om Jesus liv och om de första kristna. De berättelserna är ungefär tvåtusen år gamla. Nya testamentet har tjugosju böcker.","start":0.0,"end":18.32},{"text":"Trettionio plus tjugosju. Räkna själv. Jo, det blir sextiosex.","start":19.44,"end":23.18},{"text":"Bibeln skrevs inte av en enda person. Den skrevs av många människor, under mer än tusen år. Gamla testamentet skrevs mest på hebreiska, och Nya testamentet på grekiska.","start":25.32,"end":38.32}]},"l1-a-4":{"dur":45.17,"paras":[{"text":"Långt innan det fanns tryckerier skrevs allt av för hand. Skrivare satt vid sina oljelampor och skrev av bokrullarna, bokstav för bokstav. Ett enda fel, och man fick börja om.","start":0.0,"end":14.2},{"text":"För ungefär femhundrasjuttio år sedan började man trycka böcker med tryckpress. Bibeln var en av de första stora böckerna som trycktes. Och år femtonhundrafyrtioett kom den första hela Bibeln på svenska.","start":14.8,"end":29.9},{"text":"I dag är Bibeln översatt till mer än tvåtusenfemhundra språk. Det tar ungefär tolv år att översätta hela Bibeln till ett nytt språk. Den är en av världens äldsta och mest kända böcker.","start":30.96,"end":44.8}]},"l1-b-1":{"dur":44.72,"paras":[{"text":"Men hur hittar man rätt i en bok med sextiosex böcker? Mmm. Det finns knep.","start":0.0,"end":6.42},{"text":"Först: innehållsförteckningen. Där ser du om en bok hör till Gamla eller Nya testamentet, och på vilken sida den börjar. Och högst upp på varje sida står det vilken bok sidan hör till.","start":7.04,"end":21.1},{"text":"Böckernas namn förkortas. Ps. betyder Psaltaren. Två Mos. betyder Andra Moseboken.","start":21.66,"end":30.2},{"text":"Alla böcker i Bibeln är indelade i kapitel. Kapitlen är utmärkta med stora siffror.","start":30.8,"end":37.28},{"text":"Och kapitlen är indelade i verser. Verserna är utmärkta med små siffror i texten.","start":37.92,"end":44.44}]},"l1-b-2":{"dur":49.56,"paras":[{"text":"Så när det står Ps. tjugotre, kolon, ett till fyra, betyder det: Psaltaren, kapitel tjugotre, vers ett till fyra.","start":0.0,"end":8.72},{"text":"Den texten handlar förresten om en herde. Den börjar: Herren är min herde. Den har länge sagts vara skriven av kung David, som själv var herdepojke när han var liten. Honom ska du snart få träffa.","start":10.7,"end":25.78},{"text":"Titta på bokhyllan. Många böcker har ett pojknamn: Josua, Daniel, Jona, Mika, Johannes och många fler. Men bara två böcker har namn efter kvinnor. De heter Rut och Ester.","start":26.26,"end":41.96},{"text":"Nu ska du få prova själv. Mmm. Jag väntar. Jag är bra på att vänta.","start":43.18,"end":49.3}]},"l2-a-1":{"dur":46.99,"paras":[{"text":"Nu öppnar jag packväskan. Här är mina finaste bokrullar: berättelser ur Gamla testamentet.","start":0.0,"end":7.54},{"text":"Bibeln börjar med berättelsen om hur världen kom till. Enligt berättelsen var allting först tyst och tomt.","start":8.16,"end":16.38},{"text":"Sedan skapade Gud himlen och jorden, solen och månen, vattnet, växterna och djuren. Gud skapade också människan, och hennes uppgift är att ta hand om världen.","start":16.92,"end":30.74},{"text":"Nästa rulle. Noa och syndafloden. Människorna var onda mot varandra. Gud sa åt Noa att bygga en ark, en jättestor båt, som skulle rymma Noas familj och två djur av varje sort.","start":31.3,"end":46.5}]},"l2-a-2":{"dur":50.83,"paras":[{"text":"Noa lydde. Två elefanter, två giraffer, två får. Och två kameler, naturligtvis.","start":0.6,"end":8.16},{"text":"Gud lät en syndaflod komma, som skulle utrota all ondska ur världen. Det regnade och regnade. Men till sist sjönk vattnet undan, och de som varit ombord på arken klarade sig.","start":8.84,"end":23.64},{"text":"Abraham och det förlovade landet. I den här berättelsen gör Gud en överenskommelse med Abraham. Gud säger åt Abraham att flytta till ett land som Gud ska visa honom.","start":24.24,"end":37.98},{"text":"När Abraham gör som Gud säger, lovar Gud att han ska få lika många efterkommande som det finns stjärnor på himlen. Mmm. Det är många barnbarnsbarn.","start":38.5,"end":49.32}]},"l2-a-3":{"dur":29.57,"paras":[{"text":"Tvillingarna Jakob och Esau. Herdarna hade som vana att pappan skulle välsigna den äldsta sonen. Då blev sonen familjens nya ledare.","start":0.0,"end":10.66},{"text":"Men Jakob lurade sin blinda pappa, så att pappan välsignade Jakob i stället för storebror Esau. Bröderna kom i gräl och Jakob flydde. Flera år senare slöt bröderna fred med varandra. Den berättelsen ska vi höra hela, sen.","start":11.26,"end":29.16}]},"l2-b-1":{"dur":50.99,"paras":[{"text":"Jakob fick tolv söner. Josef sägs ha varit den han älskade allra mest.","start":0.0,"end":6.12},{"text":"Och det gjorde bröderna avundsjuka. Så avundsjuka att de sålde Josef som slav till Egypten.","start":6.8,"end":14.56},{"text":"Men Gud hjälpte Josef, och han blev ståthållare åt farao. Det betyder att han styrde landet åt kungen.","start":15.12,"end":23.12},{"text":"Några år senare drabbades brödernas land av hungersnöd. Bröderna reste till Egypten för att be om hjälp. Där mötte de Josef. Bröderna ångrade vad de hade gjort, och Josef förlät dem.","start":23.78,"end":38.4},{"text":"Moses. Farao i Egypten hotade med att döda alla nyfödda hebreiska pojkar. En mamma gömde sin baby i en korg i floden Nilen.","start":39.16,"end":50.54}]},"l2-b-2":{"dur":41.33,"paras":[{"text":"Faraos dotter hittade korgen, tog hand om babyn och gav den namnet Mose. När Mose växte upp blev han israeliternas ledare och ledde sitt folk ut ur slaveriet i Egypten.","start":1.18,"end":14.64},{"text":"Tio budorden. Gud gav Israels folk tio budord, som människorna skulle försöka leva efter.","start":15.48,"end":23.22},{"text":"David och Goljat! Herdepojken David vann över den jättelika soldaten Goljat, med bara en stenslunga som vapen.","start":23.98,"end":33.4},{"text":"David blev senare kung över Israels folk. Samma David som sägs ha skrivit psalmen om herden.","start":33.88,"end":40.98}]},"l2-b-3":{"dur":39.47,"paras":[{"text":"Och till sist, min favorit. Jona i fiskens buk. Gud gav Jona en uppgift som han vägrade utföra. Jona flydde till havet, där en stor fisk svalde honom.","start":0.0,"end":14.16},{"text":"Jona var kvar i fiskens buk, alltså magen, i tre dagar och tre nätter. Mmm. Inte en trevlig plats att bo på.","start":15.12,"end":23.86},{"text":"Till sist gick han med på att ta sig an uppgiften. Jona gick till staden Nineve och berättade att Gud hade sagt att invånarna måste börja leva på ett bättre sätt och uppföra sig väl. Och invånarna lydde.","start":24.5,"end":39.12}]},"l3-a-1":{"dur":35.4,"paras":[{"text":"Innan vi går ut på Abrahams resa ska du få veta hur folk levde på den tiden.","start":0.0,"end":4.98},{"text":"Många var herdar. De hade får och getter, och de flyttade hela tiden till nya platser där det fanns gräs för djuren och vatten att dricka. De bodde i tält gjorda av getragg, som var lätta att packa ihop.","start":5.76,"end":21.06},{"text":"Och de reste med kameler, förstås. Utan oss hade det inte blivit många resor.","start":21.5,"end":26.86},{"text":"Vatten var det allra viktigaste. Herdarna kunde bråka om en brunn, för utan vatten dör djuren.","start":27.46,"end":34.98}]},"l3-a-2":{"dur":45.56,"paras":[{"text":"Abraham är en patriark. Det betyder en uppskattad förfader. Han är viktig i tre religioner: judendom, kristendom och islam. I islam kallas han Ibrahim.","start":0.0,"end":14.3},{"text":"Abraham föddes i Babylon, i det som i dag är Irak. Abraham och hans fru Sara var ledsna, för de hade inga barn.","start":15.1,"end":24.86},{"text":"Abraham var redan en gammal man, när han en dag berättade en stor nyhet för Sara.","start":25.5,"end":31.42},{"text":"Gud har kallat på mig. Han sade att vi ska lämna min pappas marker, och gå till det land han visar oss. Han har lovat att ge oss barn och göra vår familj till ett stort folk!","start":32.22,"end":45.16}]},"l3-a-3":{"dur":52.04,"paras":[{"text":"Abraham och Sara packade allt de ägde. De gav sig av på en lång resa genom främmande länder.","start":0.0,"end":7.14},{"text":"Mmm. Och jag var med. Jag var ung då. Snabbare. Snyggare. Nåja.","start":8.5,"end":13.86},{"text":"Till sist kom de fram till Kanaan. Landet var grönt och vackert. Det kallas det förlovade landet, alltså landet som Gud hade lovat dem.","start":14.54,"end":25.42},{"text":"Abraham letade efter en plats där det fanns tillräckligt med bete för fåren och getterna. Då uppmanade Gud Abraham att se åt norr, söder, öster och väster.","start":26.38,"end":38.42},{"text":"Allt land du ser ger jag dig och din släkt. Kan du räkna alla sandkorn på marken, eller alla stjärnor på himlen? En dag ska dina släktingar vara lika många.","start":39.08,"end":51.56}]},"l3-b-1":{"dur":47.65,"paras":[{"text":"Åren gick. Men Abraham och Sara fick inget barn.","start":0.0,"end":4.54},{"text":"En varm dag fick de besök av tre män. Abraham bugade sig djupt. Han kände på sig att männen var änglar som Gud hade skickat.","start":5.3,"end":16.44},{"text":"Om ett år kommer din fru Sara att föda en son, sade en av änglarna.","start":17.12,"end":22.58},{"text":"Sara stod bakom tältets dörr och lyssnade. Hon började skratta. Hur skulle en rynkig gammal kvinna som hon kunna få barn?","start":23.1,"end":32.58},{"text":"Varför skrattar Sara? frågade gästen.","start":33.2,"end":36.0},{"text":"Sara steg generat fram. Jag skrattade inte, sade hon.","start":36.54,"end":41.06},{"text":"Visst skrattade du, sade gästen. Finns det något som är omöjligt för Gud?","start":41.7,"end":47.14}]},"l3-b-2":{"dur":36.28,"paras":[{"text":"Ett år senare fick Abraham och Sara en son. De gav honom namnet Isak. Det betyder: han skrattar.","start":0.0,"end":9.06},{"text":"Abraham var uthållig och trogen mot Gud. Han levde som kringresande herde och bodde i tält hela livet. Och namnet Abraham betyder: pappa till många.","start":9.74,"end":22.9},{"text":"Mmm. Fundera på hur Abraham och Sara kände sig i berättelsen. Var de hoppfulla? Trötta? Förvånade? Generade? Nu får du välja.","start":24.76,"end":36.0}]},"l4-a-1":{"dur":32.84,"paras":[{"text":"Kommer du ihåg Isak, han som fick sitt namn för att Sara skrattade? Nu har han blivit gammal. Han har två söner, och de är tvillingar.","start":0.0,"end":10.22},{"text":"Esau var den äldre av tvillingarna, den förstfödda. Han var en skicklig jägare och trivdes ute i markerna.","start":10.82,"end":18.26},{"text":"Jakob var den yngre. Han trivdes hemma vid tälten, med sin mamma Rebecka.","start":18.9,"end":23.58},{"text":"Isak var redan en gammal man och nästan blind. En dag kallade han till sig sin äldsta son, Esau.","start":25.2,"end":32.52}]},"l4-a-2":{"dur":49.48,"paras":[{"text":"Jag lever inte länge till. Du är min äldsta son, och jag vill ge dig min välsignelse. På det sättet säkrar jag att du blir familjens ledare efter min död. Gå ut och skjut ett vilt, och laga min älsklingsmat. Kom sedan tillbaka till mig.","start":0.0,"end":20.42},{"text":"Den äldsta sonens välsignelse kallas den förstföddas välsignelse. Den som fick den blev familjens överhuvud.","start":21.18,"end":29.7},{"text":"Men av en händelse hörde mor Rebecka vad hennes man sa. Hon skyndade sig till Jakob.","start":30.0,"end":36.16},{"text":"Jakob! Gå fort efter två getter från ängen. Jag ska laga din fars favoriträtt av dem. Klä dig sedan i Esaus kläder. Nu har du chansen att få din fars välsignelse!","start":36.48,"end":49.08}]},"l4-a-3":{"dur":33.65,"paras":[{"text":"Men Esau är hårig, och jag är alldeles slät, sa Jakob. Tänk om far känner igen mig?","start":0.0,"end":7.46},{"text":"Jakob tvekade. Men Rebecka täckte Jakobs händer och hals med getskinn. Sedan tog Jakob maten och gick in till sin far.","start":8.58,"end":18.32},{"text":"Den blinda Isak kände på sin son.","start":19.0,"end":21.42},{"text":"Din röst låter som Jakobs, men dina händer är Esaus, sa Isak.","start":22.24,"end":28.78},{"text":"Planen lyckades. Isak välsignade Jakob.","start":28.78,"end":32.84}]},"l4-b-1":{"dur":43.81,"paras":[{"text":"När Esau fick reda på vad som hade hänt, rusade han till sin far.","start":0.0,"end":4.4},{"text":"Far, välsigna mig med! bad den gråtande Esau.","start":5.16,"end":9.46},{"text":"Men faderns välsignelse kunde bara ges till en son, och den gick inte att ta tillbaka.","start":10.08,"end":15.76},{"text":"Esau var rasande, och han bestämde sig för att döda sin bror. Jakob var tvungen att fly till släktingar långt borta.","start":16.44,"end":25.3},{"text":"Tjugo år senare längtade Jakob hem till sin bror. Han undrade om Esau fortfarande var arg.","start":26.32,"end":33.3},{"text":"En natt drömde Jakob att en ängel sa åt honom att återvända hem. Då tog Jakob med sig sin familj och gav sig av hemåt.","start":33.88,"end":43.44}]},"l4-b-2":{"dur":43.08,"paras":[{"text":"Han skickade sina tjänare i förväg för att ge Esau ett meddelande. Men de kom tillbaka med en skrämmande nyhet: Esau och fyrahundra män var på väg mot Jakob!","start":0.0,"end":11.98},{"text":"Herre, hjälp mig, bad Jakob. Jag är rädd att min bror fortfarande hatar mig. Du har alltid skyddat mig. Fortsätt att ta hand om mig och min familj.","start":14.22,"end":25.16},{"text":"När morgonen grydde såg Jakob Esau och hans trupper. Då bugade sig Jakob djupt, sju gånger.","start":25.44,"end":33.78},{"text":"Men Esau sprang mot honom och kramade honom hårt. De grät båda två. Jakob hade kommit hem.","start":34.36,"end":42.74}]},"l4-b-3":{"dur":50.29,"paras":[{"text":"Senare fick Jakob ett nytt namn: Israel. Hans tolv söner blev förfäder till Israels tolv stammar. Och en av sönerna var Josef, han som såldes till Egypten. Så hänger berättelserna ihop.","start":0.0,"end":16.32},{"text":"Jakob är, precis som sin farfar Abraham och sin pappa Isak, en patriark, en förfader, inom judendom och kristendom.","start":17.5,"end":27.12},{"text":"Mmm. Vad kan vi lära oss av berättelsen? Kanske att det är fel att lura någon, och att det går att förlåta, även efter lång tid.","start":28.68,"end":38.62},{"text":"Hur kände sig bröderna? Besvikna, arga, rädda, saknande, lyckliga, rörda? Fundera på det, så tittar vi tillsammans.","start":39.28,"end":49.92}]},"general-1":{"dur":35.47,"paras":[{"text":"Mmm. Rätt.","start":0.0,"end":1.38},{"text":"Precis så. Bra.","start":2.04,"end":3.98},{"text":"Det där visste inte ens jag när jag var ung.","start":4.64,"end":6.78},{"text":"Du är en riktig berättelsekännare.","start":7.26,"end":9.58},{"text":"Nästan. Tänk en gång till.","start":10.22,"end":12.34},{"text":"Ingen brådska. Kameler har aldrig bråttom.","start":13.0,"end":15.74},{"text":"Titta på bilden, där finns ett tips.","start":16.78,"end":18.98},{"text":"Tre rätt i rad! Nu tuggar jag av glädje.","start":19.64,"end":23.06},{"text":"Nästa fråga.","start":23.6,"end":24.36},{"text":"Välkommen tillbaka. Jag har packat väskan med nya frågor.","start":24.9,"end":28.28},{"text":"Klart! Du kan det här nu.","start":28.96,"end":30.86},{"text":"Lycka till på provet. Jag väntar här i öknen. Mmm.","start":31.26,"end":34.24}]},"general-2":{"dur":60.84,"paras":[{"text":"Välkommen till mitt klassrum. Välj en lektion, eller öva inför provet.","start":0.0,"end":5.18},{"text":"Lektion ett. Bibeln, en hel boksamling.","start":6.0,"end":10.0},{"text":"Lektion två. Berättelser i Gamla testamentet.","start":10.76,"end":14.6},{"text":"Lektion tre. Abrahams resa.","start":15.24,"end":18.18},{"text":"Lektion fyra. Jakobs och Esaus gräl.","start":18.74,"end":22.42},{"text":"Nu är det provrepetition. Femton frågor från alla kapitel. Ta god tid på dig.","start":23.04,"end":29.22},{"text":"Den här gången skriver du svaret själv.","start":29.72,"end":32.0},{"text":"Ordna berättelserna i rätt ordning. Börja med den som kommer först.","start":32.7,"end":37.0},{"text":"Hur kände sig personerna i berättelsen? Välj de känslor som passar.","start":37.72,"end":42.48},{"text":"Den frågan tar vi igen lite senare. Då sitter den.","start":43.18,"end":46.64},{"text":"Psst. Det här står inte i boken. Det är något extra ur min packväska.","start":47.08,"end":50.96},{"text":"Mmm. Den visste du redan. Du är snabbare än en kamel.","start":51.3,"end":56.3},{"text":"Bra jobbat i dag. Kom tillbaka i morgon, så repeterar vi.","start":56.3,"end":60.6}]},"general-3":{"dur":10.19,"paras":[{"text":"Rätt! Min puckel skakar av glädje.","start":0.0,"end":3.44},{"text":"Fel, men modigt. Det gillar jag.","start":3.98,"end":7.02},{"text":"Ha! Nu glömde jag nästan att tugga.","start":7.54,"end":9.94}]}};
+
+Object.assign(ALIGN,{"l5-a-1":{"dur":49.32,"paras":[{"text":"Mmm. Kommer du ihåg Jakob, han som lurade till sig sin pappas välsignelse? Han och Esau blev vänner igen. Och Jakob fick en stor familj. Tolv söner.","start":0.16,"end":13.44},{"text":"Tolv. Tänk dig tolv pojkar i samma tält. Jag hörde dem på långt håll.","start":13.89,"end":20.2},{"text":"Av alla tolv var Josef hans favorit. Josef var näst yngst, och han var faderns älsklingsbarn.","start":20.75,"end":29.2},{"text":"Josef hade som vana att skvallra till sin far om vad hans bröder hittade på. Det tyckte inte bröderna om.","start":29.6,"end":37.12},{"text":"Dessutom gav fadern Josef en fantastisk, färggrann dräkt. Röd och gul och blå och grön. Ingen av de andra bröderna hade en sådan.","start":37.74,"end":49.28}]},"l5-a-2":{"dur":53.89,"paras":[{"text":"Och bröderna var avundsjuka. Avundsjuk, det är när man vill ha det som någon annan har, och det gör ont inuti.","start":0.07,"end":9.2},{"text":"En natt drömde Josef något. Han drömde att han och bröderna band ihop säd på åkern, i stora knippen. Ett sådant knippe kallas en kärve.","start":9.95,"end":21.2},{"text":"Och i drömmen reste sig Josefs kärve upp. Och alla brödernas kärvar ställde sig runt omkring och bugade sig för den.","start":21.82,"end":30.52},{"text":"Nästa morgon berättade Josef det för bröderna. Jag drömde att era kärvar bugade sig för min kärve.","start":30.88,"end":38.08},{"text":"Påstår du att du är någon sorts kung, som vi borde buga oss för? sa bröderna.","start":38.39,"end":43.4},{"text":"Mmm. Det var nog inte så klokt av Josef att berätta den drömmen. Men kom ihåg den, kärvarna som bugade. Vi kommer tillbaka till dem.","start":43.68,"end":53.92}]},"l5-b-1":{"dur":44.36,"paras":[{"text":"Snart fick bröderna nog av Josef.","start":0.16,"end":2.92},{"text":"En dag när de var ute med fåren, långt hemifrån, kom Josef gående över kullarna. Bröderna såg honom på långt håll.","start":3.28,"end":11.88},{"text":"De rev av honom hans dräkt och slängde ner honom i en uttorkad brunn. En gammal brunn utan vatten, djup och mörk.","start":12.29,"end":21.24},{"text":"Där satt Josef och ropade. Men ingen hjälpte honom.","start":21.58,"end":26.0},{"text":"Då kom en karavan förbi brunnen. En karavan är en lång rad med köpmän och djur som reser tillsammans genom öknen.","start":26.3,"end":34.8},{"text":"Och vilka djur tror du bar packningen? Kameler, förstås. Mina kusiner. Själv stod jag på en sanddyn en bit bort och såg alltihop.","start":35.1,"end":44.4}]},"l5-b-2":{"dur":52.35,"paras":[{"text":"Bröderna bestämde sig för att sälja Josef till köpmännen. De fick en påse silvermynt för sin egen bror.","start":0.16,"end":7.88},{"text":"Köpmännen tog med honom, och sanden yrde när karavanen försvann i horisonten.","start":8.24,"end":14.28},{"text":"Men vad skulle bröderna nu säga till sin pappa?","start":14.76,"end":17.84},{"text":"Bröderna doppade Josefs dräkt i getblod och förde den till sin far. De ljög och sa att Josef hade blivit dödad av ett rovdjur.","start":18.4,"end":28.16},{"text":"Jakob kände igen den färggranna dräkten. Han trodde att hans älskade son var död. Fadern sörjde djupt. Han ville inte bli tröstad.","start":28.48,"end":39.6},{"text":"Mmm. Det är en sorglig del av berättelsen. Men berättelsen är inte slut. Josef levde. Han var på väg långt bort. Till Egypten.","start":39.9,"end":52.4}]},"l5-c-1":{"dur":46.6,"paras":[{"text":"Egypten. Ett rikt land vid den stora floden Nilen. Där fanns pyramider, palats och åkrar som var gröna hela året.","start":0.08,"end":11.24},{"text":"Egypten styrdes av en farao. En farao är en kung.","start":11.92,"end":16.52},{"text":"Josef skickades dit som slav. En slav är någon som måste arbeta för en annan, utan lön, och som inte får gå därifrån.","start":17.12,"end":26.72},{"text":"Och på grund av en grym intrig hamnade Josef i fängelse. En intrig är när någon i hemlighet ställer till det för en annan. Josef hade inte gjort något fel.","start":27.04,"end":39.2},{"text":"I fängelset lärde sig Josef att tyda drömmar. Att tyda en dröm är att förklara vad den betyder.","start":39.57,"end":46.64}]},"l5-c-2":{"dur":54.52,"paras":[{"text":"Bibeln berättar att två andra fångar drömde konstiga drömmar en natt. Den ene var faraos bagare. Den andre var munskänken, han som hällde upp faraos vin. Josef förklarade drömmarna för dem. Han berättade att han hade fått förmågan av Gud.","start":0.14,"end":21.04},{"text":"Samtidigt drömde farao drömmar som ingen kunde förklara. Inte de klokaste männen i hela Egypten.","start":21.68,"end":30.16},{"text":"Farao fick höra om fången Josef, och kallade honom till sig.","start":30.75,"end":34.96},{"text":"Jag drömde att sju tjocka kor steg upp ur Nilen, sa farao. Efter dem kom sju magra kor, som slukade de tjocka korna. Vad betyder det?","start":35.36,"end":46.88},{"text":"Mmm. Vänta. Innan Josef svarar får du gissa. Vad tror du att drömmen betyder?","start":47.49,"end":54.56}]},"l5-d-1":{"dur":47.23,"paras":[{"text":"Först kommer sju goda år och sedan sju nödår, sa Josef. Det skulle vara klokt att spara spannmål under de goda åren.","start":0.16,"end":10.36},{"text":"Eftersom Josef var vis, bad farao honom om hjälp med att härska över Egypten. Slaven från brunnen blev faraos favorit. Hjälpreda åt kungen själv!","start":10.72,"end":23.24},{"text":"Josef reste runt i landet och samlade in säd. Förråd efter förråd fylldes med spannmål.","start":23.6,"end":30.76},{"text":"Efter de sju goda åren uppstod hungersnöd. Det betyder att det inte fanns tillräckligt med mat. Och folket kom till Josef för att köpa säd.","start":31.17,"end":41.96},{"text":"Också Josefs bröder kom till Egypten. De hade ingen mat hemma.","start":42.3,"end":47.28}]},"l5-d-2":{"dur":45.79,"paras":[{"text":"De bugade sig för Josef, men kände inte igen honom. Han var ju vuxen nu, och klädd som en egyptier.","start":0.08,"end":7.6},{"text":"Kommer du ihåg drömmen? Kärvarna som bugade sig för Josefs kärve? Mmm. Nu bugade bröderna på riktigt.","start":8.24,"end":17.44},{"text":"Josef kunde inte hålla sig längre. Känner ni inte igen mig? Jag är er bror Josef. Ni var elaka mot mig, men anklaga inte er själva för det. Det var Guds vilja. Han skickade mig hit, för att rädda människorna från hungersnöd.","start":17.76,"end":34.92},{"text":"Bröderna hade redan länge ångrat sitt beteende mot Josef. De bad om förlåtelse av hela sitt hjärta. Och Josef förlät dem.","start":35.28,"end":45.84}]},"l5-d-3":{"dur":39.71,"paras":[{"text":"Också gamle far Jakob fick till sist träffa sin älskade son Josef igen. Han som han trodde var död.","start":0.08,"end":8.16},{"text":"Hela familjen flyttade sedan till Egypten. Och där fick de barn, och barnbarn, och barnbarnsbarn, tills de var ett helt folk. Israels folk. Kom ihåg det. För nästa berättelse börjar just där.","start":8.54,"end":25.4},{"text":"Mmm. Vad kan vi lära oss av Josef? Kanske att avundsjuka kan få människor att göra dumma saker. Och att det går att förlåta, även det som gjorde väldigt ont.","start":25.81,"end":39.76}]},"right-2":{"dur":40.12,"paras":[{"text":"Mmm. Där satt den.","start":0.08,"end":2.2},{"text":"Rätt. Och det utan att titta i väskan.","start":2.56,"end":5.88},{"text":"Precis. Du har koll på dina bokrullar.","start":6.46,"end":9.36},{"text":"Rätt igen. Snart behöver du ingen kamel alls.","start":9.76,"end":13.28},{"text":"Ja! Det där kommer du ihåg på provet.","start":13.6,"end":16.48},{"text":"Mmm! Nu fick jag lust att tugga av ren glädje.","start":17.01,"end":20.32},{"text":"Där ser du. Det fastnade.","start":20.79,"end":22.6},{"text":"Helt rätt. Du är en riktig berättelseväktare.","start":22.88,"end":26.32},{"text":"Oj. Det där visste inte ens min kusin.","start":26.8,"end":29.44},{"text":"Rätt. Jag viftar på öronen åt dig.","start":29.98,"end":32.6},{"text":"Stämmer. Du lyssnar bättre än en hel karavan.","start":32.88,"end":36.24},{"text":"Ja, ja, ja! Rakt in i packväskan med den.","start":36.56,"end":40.16}]},"wrong-2":{"dur":41.33,"paras":[{"text":"Inte riktigt. Men nu vet du.","start":0.08,"end":3.12},{"text":"Hm. Den där var lurig. Vi tar den igen sen.","start":3.49,"end":7.48},{"text":"Nära. Lyssna här.","start":7.84,"end":9.72},{"text":"Ojdå. Där gick du vilse i öknen. Jag hittar vägen.","start":10.08,"end":14.4},{"text":"Det gör inget. Det är så man lär sig.","start":14.77,"end":17.32},{"text":"Inte den här gången. Titta på bilden.","start":17.6,"end":20.36},{"text":"Mmm. Även kameler snubblar ibland.","start":20.64,"end":23.76},{"text":"Fel, men bra gissat. Så här var det.","start":24.44,"end":27.16},{"text":"Ingen fara. Den kommer tillbaka, och då kan du den.","start":27.44,"end":30.92},{"text":"Nej, nej. Men jag gillar att du vågar.","start":31.28,"end":34.04},{"text":"Hoppsan. Det där svaret blåste bort med sanden.","start":34.32,"end":37.72},{"text":"Inte än. Vi går ett varv till runt oasen.","start":38.0,"end":41.36}]},"streak-2":{"dur":14.29,"paras":[{"text":"Tre i rad! Nu går det undan.","start":0.08,"end":3.36},{"text":"Tre rätt i rad. Jag hinner knappt idissla.","start":3.93,"end":7.2},{"text":"Mmm! Du travar på som en ung kamel.","start":7.52,"end":10.4},{"text":"Tre i rad. Ska du inte lämna något åt mig?","start":10.88,"end":14.32}]},"hello-2":{"dur":35.63,"paras":[{"text":"Mmm. Där är du ju. Kom in i tältet.","start":0.08,"end":3.88},{"text":"Välkommen tillbaka. Jag har sparat din plats på mattan.","start":4.24,"end":8.32},{"text":"Äntligen! Jag har stått här och tuggat i en evighet.","start":8.64,"end":13.0},{"text":"Hej igen. Slå dig ner, så packar jag upp en berättelse.","start":13.41,"end":17.32},{"text":"Mmm. Jag hörde dina steg ända bort till oasen.","start":17.6,"end":21.52},{"text":"Är du redo? I dag har jag något spännande i väskan.","start":21.82,"end":25.64},{"text":"Välkommen. Sanden är varm och berättelsen väntar.","start":26.06,"end":30.48},{"text":"Jaså, det är du. Bra. Jag pratar ogärna med mig själv.","start":30.88,"end":35.68}]},"hello-part2":{"dur":15.8,"paras":[{"text":"Välkommen tillbaka. Vi slutade mitt i berättelsen. Först tre snabba frågor, så ser vi vad du minns.","start":0.14,"end":8.24},{"text":"Mmm. Du kom tillbaka. Då vill du veta hur det gick. Men först: kvällens tre.","start":8.72,"end":15.84}]},"bye-2":{"dur":35.24,"paras":[{"text":"Det var allt för i dag. Sov gott, och dröm något fint.","start":0.24,"end":5.0},{"text":"Bra jobbat. Jag vaktar berättelserna tills du kommer tillbaka.","start":5.36,"end":9.76},{"text":"Nu ska jag lägga mig i sanden. Det borde du också göra. Fast i en säng.","start":10.24,"end":15.36},{"text":"Hej då. Tältet står kvar i morgon också.","start":15.66,"end":18.52},{"text":"Mmm. Fortsättning följer. Vi ses nästa kväll.","start":18.8,"end":22.92},{"text":"Du har lärt dig mycket i dag. Gå nu och berätta för någon.","start":23.25,"end":27.08},{"text":"Hej så länge. Jag ska bara tugga färdigt.","start":27.36,"end":29.96},{"text":"Tack för i kväll. En kamel glömmer aldrig en bra lyssnare.","start":30.22,"end":35.2}]},"explain-l5-1":{"dur":60.6,"paras":[{"text":"Josef var Jakobs son. Jakob hade tolv söner, och Josef var hans favorit.","start":0.19,"end":7.2},{"text":"Jakob hade tolv söner. Tänk dig tolv pojkar i samma tält.","start":7.84,"end":13.44},{"text":"Det var Josef som var älsklingsbarnet. Han fick den färggranna dräkten.","start":14.05,"end":19.12},{"text":"Bröderna var avundsjuka för att Josef var favorit, skvallrade och fick den fina dräkten.","start":19.44,"end":25.84},{"text":"Josef drömde att brödernas kärvar bugade sig för hans kärve. En kärve är ett knippe säd.","start":26.4,"end":34.24},{"text":"Bröderna slängde ner Josef i en brunn utan vatten. En uttorkad brunn.","start":34.72,"end":40.6},{"text":"Josef såldes till köpmän i en karavan, som tog honom till Egypten.","start":40.88,"end":45.88},{"text":"Bröderna ljög. De doppade dräkten i getblod och sa att ett rovdjur hade dödat Josef.","start":46.16,"end":53.44},{"text":"Josef hamnade i fängelse på grund av en grym intrig. Där lärde han sig att tyda drömmar.","start":53.76,"end":60.64}]},"explain-l5-2":{"dur":56.53,"paras":[{"text":"En farao är en kung. Och ingen av faraos kloka män kunde förklara drömmen.","start":0.06,"end":6.8},{"text":"Sju tjocka kor betydde sju goda år. Sju magra kor betydde sju nödår.","start":7.36,"end":15.16},{"text":"Josef blev faraos favorit för att han var vis. Han samlade in säd under de goda åren.","start":15.76,"end":22.72},{"text":"Efter de goda åren blev det hungersnöd. Bröderna kom till Egypten för att köpa säd.","start":22.79,"end":29.52},{"text":"Bröderna kände inte igen Josef. Han var vuxen nu, och klädd som en egyptier.","start":29.6,"end":35.56},{"text":"Josef förlät sina bröder. Och gamle Jakob fick träffa sin son igen.","start":36.08,"end":41.32},{"text":"Kom ihåg kärvarna i drömmen. När bröderna bugade sig för Josef, slog drömmen in.","start":41.65,"end":48.0},{"text":"Hela Jakobs familj flyttade till Egypten. Där blev de till slut ett helt folk, Israels folk.","start":48.46,"end":56.48}]}});
 
 // ---------- Lektionerna: bild, kort, ljud och musik per stycke ----------
 // [bild, {card, sfx, music, img2, at}]
@@ -374,13 +474,66 @@ const LESSONS=[
   ["l4-b-1","flood",[["11-esau-furious"],["11-esau-furious"],["11-esau-furious"],["11-jakob-flees",{sfx:"desert-wind"}],["11-jakob-flees",{music:"creation"}],["11-angel-dream",{sfx:"magical-light"}]]],
   ["l4-b-2","flood",[["11-esau-approaches",{sfx:"horse-gallop-dirt"}],["11-esau-approaches"],["11-esau-approaches"],["11-reunion",{music:"reunion"}]]],
   ["l4-b-3",null,[["11-reunion",{img2:"09-joseph-sold",at:.6}],["11-reunion"],["selma-sunset",{music:"selma-theme"}],["selma-sunset"]]]
+ ]},
+ // Lektion 5 är delad i två kvällar. Varje kväll är en rad steg: lyssna, uppgift, lyssna, uppgift.
+ {id:5,title:"Josef ger förlåtelse",sub:"Kapitel 12: dräkten, brunnen, faraos dröm och bröderna som bugar",cover:"12-josef-coat",c:"#8a4f9e",quiz:"k12",ev:[
+  {name:"Kväll 1",sub:"Favoriten och brunnen",cover:"12-twelve-sons",steps:[
+   {play:[
+    ["l5-a-1","journey",[["12-twelve-sons",{sfx:"sheep"}],["12-twelve-sons"],["12-josef-tattles"],["12-josef-tattles"],["12-josef-coat",{card:"Josef\nJakobs älsklingsbarn"}]]],
+    ["l5-a-2",null,[["12-josef-coat",{card:"Avundsjuk"}],["12-sheaves-dream",{music:"creation",sfx:"night-insects"}],["12-sheaves-dream",{card:"Kärve = ett knippe säd"}],["12-brothers-angry",{music:"journey"}],["12-brothers-angry"],["12-sheaves-dream"]]]
+   ]},
+   {quiz:["k12-who-1","k12-who-2","k12-81-1"],title:"Vem sa vad?"},
+   {play:[
+    ["l5-b-1","flood",[["12-josef-arrives"],["12-josef-arrives",{sfx:"sheep"}],["12-well",{sfx:"body-falls-in-sand"}],["12-well"],["12-caravan-arrives",{card:"Karavan",sfx:"camel-cry"}],["12-caravan-arrives"]]],
+    ["l5-b-2",null,[["12-sold"],["12-caravan-leaves",{sfx:"desert-wind"}],["12-caravan-leaves"],["12-jacob-mourns"],["12-jacob-mourns"],["12-caravan-leaves",{music:"egypt"}]]]
+   ]},
+   {imgorder:[["12-task-coat","Dräkten"],["12-task-well","Brunnen"],["12-task-caravan","Karavanen"],["12-task-mourn","Jakob sörjer"]],title:"Lägg bilderna i ordning"},
+   {draw:"Rita Josefs färggranna dräkt. Vilka färger fick den? Rita också brödernas ansikten när de ser den.",img:"12-task-coat"}
+  ]},
+  {name:"Kväll 2",sub:"Drömtydaren och förlåtelsen",cover:"12-cows-dream",steps:[
+   {quiz:"three",title:"Kvällens tre"},
+   {play:[
+    ["l5-c-1","egypt",[["12-egypt",{card:"Egypten\nvid floden Nilen",sfx:"river-flowing"}],["12-egypt",{card:"Farao = kung"}],["12-egypt",{card:"Slav"}],["12-prison",{card:"Intrig"}],["12-prison",{card:"Tyda en dröm =\nförklara vad den betyder"}]]],
+    ["l5-c-2",null,[["12-prison"],["12-cows-dream",{sfx:"night-insects"}],["12-josef-pharaoh"],["12-cows-dream",{card:"7 tjocka kor\n7 magra kor"}],["12-cows-dream"]]]
+   ]},
+   {quiz:["k12-dream-1","k12-dream-2"],title:"Drömtydaren"},
+   {play:[
+    ["l5-d-1","egypt",[["12-josef-pharaoh",{card:"7 goda år\n7 nödår"}],["12-josef-pharaoh"],["12-granaries"],["12-granaries",{card:"Hungersnöd"}],["12-brothers-bow"]]],
+    ["l5-d-2",null,[["12-brothers-bow"],["12-sheaves-dream"],["12-brothers-bow"],["12-reunion",{music:"reunion"}]]],
+    ["l5-d-3",null,[["12-reunion"],["12-family-to-egypt",{card:"Israels folk",sfx:"goat-herd-moving"}],["12-family-to-egypt"]]]
+   ]},
+   {quiz:["k12-78-2","k12-81-1","k12-89-1"],title:"Bokens frågor"},
+   {diary:1,title:"Josefs dagbok"},
+   {draw:"Rita faraos dröm: sju tjocka kor, sju magra kor och floden Nilen.",img:"12-cows-dream"}
+  ]}
  ]}
 ];
-const CH={k7:"Bibeln",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl"};
+const CH={k7:"Bibeln",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl",k12:"Josef ger förlåtelse"};
+const WHO={josef:["12-face-josef","Josef"],brothers:["12-face-brothers","Bröderna"],jacob:["12-face-jacob","Jakob"]};
+// Selmas förklaring när ett svar blir fel, en per fakta
+const EXPL=f=>f>=78&&f<=86?["explain-l5-1",f-78]:f>=87&&f<=94?["explain-l5-2",f-87]:null;
+// Replikbanken. Appen slumpar och undviker de senast använda.
+const seq=(f,n)=>Array.from({length:n},(_,i)=>[f,i]);
+const RB={
+ right:[["general-1",0],["general-1",1],["general-3",0],["general-3",2],["general-1",3]].concat(seq("right-2",12)),
+ wrong:[["general-3",1],["general-1",4]].concat([0,1,4,6,8,9,10,11].map(i=>["wrong-2",i])),
+ lead:seq("wrong-2",12),
+ streak:[["general-1",7]].concat(seq("streak-2",4)),
+ hello:seq("hello-2",8), hello2:seq("hello-part2",2), bye:seq("bye-2",8)
+};
+const recent={};
+function say(kind){
+  const r=recent[kind]||(recent[kind]=[]);
+  let pool=RB[kind].filter(x=>!r.includes(x.join()));
+  if(!pool.length){r.length=0;pool=RB[kind]}
+  const x=pool[Math.random()*pool.length|0];
+  r.push(x.join()); if(r.length>Math.min(5,RB[kind].length-1))r.shift();
+  return x;
+}
 
 // ---------- Sparat ----------
 const KEY="religion.v1";
-function loadS(){try{return Object.assign({lessons:{},best:{},stats:{}},JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return {lessons:{},best:{},stats:{}}}}
+function loadS(){const d=()=>({lessons:{},best:{},stats:{},ev:{},plays:{},diary:[]});try{return Object.assign(d(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return d()}}
 let S=loadS();
 function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -481,6 +634,14 @@ function renderHome(){
   for(const L of LESSONS){
     const li=document.createElement("li");li.className="lesson";li.style.setProperty("--c",L.c);
     const heard=S.lessons[L.id];
+    if(L.ev){
+      li.innerHTML=`<img src="img/${L.cover}.webp" alt="">
+      <div class="body"><h3>${L.id}. ${L.title}</h3><p class="sub">${L.sub}</p>
+      <div class="acts">${L.ev.map((e,k)=>`<button class="btn${S.ev[L.id+"-"+k]?" alt":""}" type="button" data-ev="${L.id}-${k}">${e.name}: ${e.sub}</button>`).join("")}
+      <button class="btn alt" type="button" data-quiz="${L.quiz}">Frågor</button></div>
+      <div class="mark">${L.ev.map((e,k)=>e.name+(S.ev[L.id+"-"+k]?" klar":" kvar")).join(" · ")}${stars(L.quiz)}</div></div>`;
+      ul.appendChild(li);continue;
+    }
     li.innerHTML=`<img src="img/${L.cover}.webp" alt="">
       <div class="body"><h3>${L.id}. ${L.title}</h3><p class="sub">${L.sub}</p>
       <div class="acts"><button class="btn" type="button" data-play="${L.id}">${heard?"Lyssna igen":"Lyssna"}</button>
@@ -489,6 +650,7 @@ function renderHome(){
     ul.appendChild(li);
   }
   ul.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.play));
+  ul.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.ev.split("-");openEvening(+id,+k)});
   ul.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=()=>{ctx();startQuiz(b.dataset.quiz)});
   const eb=S.best.exam; $("#examBtn").textContent=eb==null?"Öva inför provet":`Öva igen (bästa: ${eb}%)`;
 }
@@ -513,7 +675,45 @@ function buildBeats(lesson){
   let cur=lesson.parts[0][1]; for(const b of out){if(b.music)cur=b.music;b.mus=cur}
   return out;
 }
+let EV=null;
+function openEvening(id,k){
+  L=LESSONS.find(x=>x.id===id); const e=L.ev[k]; EV={k,steps:e.steps,i:-1};
+  beats=[];bi=0;curChunk=null;
+  $("#plTitle").textContent=`${L.id}. ${L.title} – ${e.name.toLowerCase()}`;
+  $("#dots").innerHTML=""; setImg(e.cover,true); $("#card").classList.remove("show"); $("#say").textContent="";
+  resetBig(); $("#bigstart").style.display=""; playing=false; playIcon();
+  show("player");
+}
+function nextStep(){
+  if(!EV)return; EV.i++; const s=EV.steps[EV.i];
+  if(!s){finishEvening();return}
+  if(s.play){
+    beats=buildBeats({parts:s.play}); bi=0; curChunk=null;
+    $("#dots").innerHTML=beats.map(()=>"<i></i>").join("");
+    $("#bigstart").style.display="none"; show("player"); route(vEl,voiceBus); goBeat(0);
+  } else if(s.quiz){
+    let list;
+    if(s.quiz==="three"){ // tre frågor ur kväll 1, en per fakta
+      list=shuffle([78,79,80,81,82,83,84,85]).slice(0,3).map(f=>pickVar(f,1+(S.plays.k12||0)%3));
+    } else list=s.quiz.map(id=>Q.find(q=>q.id===id));
+    startQuiz("mini",{list,title:s.title,onEnd:nextStep});
+  } else showTask(s);
+}
+function finishEvening(){
+  const key=L.id+"-"+EV.k; S.ev[key]=Date.now();
+  if(L.ev.every((e,k)=>S.ev[L.id+"-"+k]))S.lessons[L.id]=Date.now();
+  saveS();
+  const last=EV.k===L.ev.length-1; EV=null;
+  show("player"); setCard(null); pause();
+  $("#say").textContent=last?"Nu kan du hela berättelsen om Josef. Bra jobbat!":"Fortsättning följer nästa kväll. Bra jobbat!";$("#say").classList.remove("hide");
+  $("#bigstart").innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${last?'<button class="btn" id="toQuiz" type="button">Frågor om lektionen</button>':""}<button class="btn" style="background:#f3e6c9;color:#2b1d12" id="toHome" type="button">Tillbaka till tältet</button></div>`;
+  $("#bigstart").style.display="";
+  if(last)$("#toQuiz").onclick=()=>{resetBig();startQuiz(L.quiz)};
+  $("#toHome").onclick=()=>{resetBig();stopMusic();renderHome();show("home")};
+  clip(...say("bye"));
+}
 function openLesson(id){
+  EV=null;
   L=LESSONS.find(x=>x.id===id); beats=buildBeats(L); bi=0;
   $("#plTitle").textContent=`${L.id}. ${L.title}`;
   $("#dots").innerHTML=beats.map(()=>"<i></i>").join("");
@@ -521,8 +721,10 @@ function openLesson(id){
   $("#bigstart").style.display=""; playing=false; playIcon();
   show("player");
 }
-$("#startBtn").onclick=()=>{ctx();$("#bigstart").style.display="none";route(vEl,voiceBus);
-  clip("general-2",L.intro).then(()=>{goBeat(0)})};
+function startNow(){ctx();$("#bigstart").style.display="none";route(vEl,voiceBus);
+  if(EV)clip(...say(EV.k?"hello2":"hello")).then(nextStep);
+  else clip("general-2",L.intro).then(()=>{goBeat(0)})}
+$("#startBtn").onclick=startNow;
 let front=$("#imA"),back=$("#imB"),curImg=null;
 function setImg(name,instant){
   if(name===curImg)return; curImg=name;
@@ -568,12 +770,13 @@ vEl.addEventListener("ended",()=>{
   if(j>=beats.length){pause();finishLesson();return}
   duck(false);setTimeout(()=>goBeat(j),600);
 });
-$("#playBtn").onclick=()=>{ctx();if($("#bigstart").style.display!=="none"){$("#startBtn").click();return}playing?pause():play()};
-$("#prevBtn").onclick=()=>{const b=beats[bi];goBeat(vEl.currentTime-b.start>2.5?bi:bi-1)};
-$("#nextBtn").onclick=()=>goBeat(bi+1);
+$("#playBtn").onclick=()=>{ctx();if($("#bigstart").style.display!=="none"){const s=$("#startBtn");if(s)s.click();return}playing?pause():play()};
+$("#prevBtn").onclick=()=>{const b=beats[bi];if(!b)return;goBeat(vEl.currentTime-b.start>2.5?bi:bi-1)};
+$("#nextBtn").onclick=()=>{if(beats.length)goBeat(bi+1)};
 $("#txtBtn").onclick=()=>{showTxt=!showTxt;try{localStorage.setItem(KEY+".txt",showTxt?"1":"0")}catch(e){}$("#say").classList.toggle("hide",!showTxt)};
-$("#plBack").onclick=()=>{pause();stopMusic();setCard(null);renderHome();show("home")};
+$("#plBack").onclick=()=>{EV=null;pause();stopMusic();setCard(null);renderHome();show("home")};
 function finishLesson(){
+  if(EV){pause();setCard(null);setTimeout(nextStep,700);return}
   pause();S.lessons[L.id]=Date.now();saveS();
   setCard(null);
   $("#say").textContent="Bra lyssnat! Nu får du visa vad du kommer ihåg.";$("#say").classList.remove("hide");
@@ -583,7 +786,7 @@ function finishLesson(){
   $("#toHome").onclick=()=>{resetBig();stopMusic();renderHome();show("home")};
 }
 function resetBig(){$("#bigstart").innerHTML='<button class="btn" id="startBtn" type="button">Börja lyssna</button>';
-  $("#startBtn").onclick=()=>{ctx();$("#bigstart").style.display="none";route(vEl,voiceBus);clip("general-2",L.intro).then(()=>goBeat(0))}}
+  $("#startBtn").onclick=startNow}
 
 // Helskärm
 const fsOn='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
@@ -602,24 +805,46 @@ document.addEventListener("keydown",e=>{if(!$("#player").classList.contains("on"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().trim().replace(/[^a-zåäö0-9]/g,"");
 let QZ=null;
+// En variant per fakta. n = önskad variant (1–3), annars slumpad och viktad mot det som blivit fel.
+function pickVar(f,n){
+  const vs=Q.filter(q=>q.f===f&&q.v);
+  return vs.find(q=>q.v===n)||vs[Math.random()*vs.length|0];
+}
+function factWrong(f){let w=0;for(const q of Q)if(q.f===f&&q.v){const s=S.stats[q.id];if(s)w+=s.w*2-s.r*.5}return w}
+function examPool(){ // gamla kapitel som de är, kapitel 12 med en slumpad variant per fakta
+  const out=Q.filter(q=>!q.v&&!q.c.endsWith("t"));
+  for(let f=78;f<=94;f++)out.push(pickVar(f,0));
+  return out;
+}
+function pickChapter(kind){
+  const n=S.plays[kind]||0, facts=[...new Set(Q.filter(q=>q.c===kind&&q.v).map(q=>q.f))];
+  const isX=f=>Q.find(q=>q.f===f).x;
+  let book=shuffle(facts.filter(f=>!isX(f))), ex=shuffle(facts.filter(isX));
+  if(n>=3)book.sort((a,b)=>factWrong(b)-factWrong(a));
+  return shuffle(book.slice(0,8).concat(ex.slice(0,2))).map(f=>pickVar(f,n<3?n+1:0));
+}
 function pickExam(){
-  const writes=shuffle(Q.filter(q=>q.t==="write"));
-  const rest=Q.filter(q=>q.t!=="write");
+  const QQ=examPool();
+  const writes=shuffle(QQ.filter(q=>q.t==="write"));
+  const rest=QQ.filter(q=>q.t!=="write");
   const w=q=>{const s=S.stats[q.id];return 1+(s?s.w*2-s.r*.5:1)+(q.x?-.5:0)};
   const pool=shuffle(rest).sort((a,b)=>w(b)-w(a));
   const chosen=writes.slice(0,5);
-  for(const ch of ["k7","k9","k10","k11"]) for(const q of pool.filter(q=>q.c===ch).slice(0,2)) chosen.push(q);
+  for(const ch of ["k7","k9","k10","k11","k12"]) for(const q of pool.filter(q=>q.c===ch).slice(0,2)) chosen.push(q);
   for(const q of pool){if(chosen.length>=15)break;if(!chosen.includes(q))chosen.push(q)}
   return shuffle(chosen.slice(0,15));
 }
-function startQuiz(kind){
+function startQuiz(kind,mini){
+  if(!mini)EV=null;
   stopMusic();
   let list,title;
-  if(kind==="exam"){list=pickExam();title="Provrepetition"}
+  if(mini){list=mini.list;title=mini.title}
+  else if(kind==="exam"){list=pickExam();title="Provrepetition"}
+  else if(Q.some(q=>q.c===kind&&q.v)){list=pickChapter(kind);title=CH[kind];S.plays[kind]=(S.plays[kind]||0)+1;saveS()}
   else{const all=Q.filter(q=>q.c===kind);
     const book=shuffle(all.filter(q=>!q.x)).slice(0,8), ex=shuffle(all.filter(q=>q.x)).slice(0,2);
     list=shuffle(book.concat(ex));title=CH[kind]}
-  QZ={kind,list,i:0,right:0,total:list.length,streak:0,requeued:new Set(),said:{}};
+  QZ={kind,list,i:0,right:0,total:list.length,streak:0,requeued:new Set(),said:{},onEnd:mini&&mini.onEnd};
   $("#qTitle").textContent=title;
   show("quiz");music("quiz");
   if(kind==="exam")clip("general-2",5);
@@ -630,14 +855,29 @@ function renderQ(){
   const pct=Math.round(z.i/z.list.length*100);
   W.innerHTML=`<div class="qmeta"><span>Fråga ${z.i+1} av ${z.list.length}</span><div class="bar"><i style="width:${pct}%"></i></div>${q.x?'<span class="extra">Mer än boken</span>':""}</div>
     <div class="qimg"><img src="img/${q.img||"style-anchor"}.webp" alt="">${q.card?`<div class="card show">${q.card}</div>`:""}</div>
-    <div class="qside"><h3 class="q">${q.q}</h3><div id="ans"></div>
+    <div class="qside">${q.t==="who"?`<blockquote class="bubble">”${q.q}”</blockquote><p class="mark" style="margin-top:8px">Vem sa det?</p>`:`<h3 class="q">${q.q}</h3>`}<div id="ans"></div>
     <div class="fb" id="fb" aria-live="polite"></div><div class="qbtns" id="qb"></div></div>`;
   const A=$("#ans");
   if(q.x&&!z.said.x){z.said.x=1;clip("general-2",10)}
   if(!q.t||q.t==="mc"){
     A.className="opts";
     shuffle(q.a).forEach((t,k)=>{const b=document.createElement("button");b.type="button";b.className="opt";
-      b.innerHTML=`<span class="n">${"ABCD"[k]}</span>${t}`;b.onclick=()=>answerMC(b,t===q.a[0]);A.appendChild(b)});
+      b.dataset.v=t;b.innerHTML=`<span class="n">${"ABCD"[k]}</span>${t}`;b.onclick=()=>answerMC(b,t===q.a[0]);A.appendChild(b)});
+  } else if(q.t==="who"){
+    A.className="faces";
+    Object.keys(WHO).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="facebtn";b.dataset.v=k;
+      b.innerHTML=`<img src="img/${WHO[k][0]}.webp" alt=""><span>${WHO[k][1]}</span>`;
+      b.onclick=()=>{if(A.dataset.done)return;A.dataset.done=1;
+        A.querySelectorAll(".facebtn").forEach(x=>{if(x.dataset.v===q.a[0])x.classList.add("right")});
+        const ok=k===q.a[0]; if(!ok)b.classList.add("wrong"); answerDone(ok,WHO[q.a[0]][1],true)};
+      A.appendChild(b)});
+  } else if(q.t==="tf"){
+    A.className="tf";
+    [["Sant",true],["Falskt",false]].forEach(([t,v])=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+      b.onclick=()=>{if(A.dataset.done)return;A.dataset.done=1;
+        A.querySelectorAll(".opt").forEach(x=>{if((x.textContent==="Sant")===q.ok)x.classList.add("right")});
+        const ok=v===q.ok; if(!ok)b.classList.add("wrong"); answerDone(ok,q.fix,true)};
+      A.appendChild(b)});
   } else if(q.t==="write"){
     if(!z.said.w){z.said.w=1;clip("general-2",6)}
     A.className="write";A.innerHTML=`<input id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ditt svar"><button class="btn" id="wok" type="button">Svara</button>`;
@@ -669,33 +909,39 @@ function renderQ(){
 function answerMC(btn,ok){
   const A=$("#ans");if(A.dataset.done)return;A.dataset.done=1;
   const q=QZ.list[QZ.i];
-  A.querySelectorAll(".opt").forEach(b=>{if(b.textContent.slice(1)===q.a[0])b.classList.add("right")});
+  A.querySelectorAll(".opt").forEach(b=>{if(b.dataset.v===q.a[0])b.classList.add("right")});
   if(!ok)btn.classList.add("wrong");
   answerDone(ok,q.a[0],true);
 }
 function answerDone(ok,correct,marked){
   const z=QZ,q=z.list[z.i];
   const st=S.stats[q.id]||(S.stats[q.id]={r:0,w:0}); ok?st.r++:st.w++; saveS();
-  let line;
+  let line, after=null;
   if(ok){
     z.right++; z.streak++;
-    if(z.streak===3){line=[ "general-1",7]}
-    else if(q.x) line=["general-1",2];
-    else line=shuffle([["general-1",0],["general-1",1],["general-3",0],["general-3",2],["general-1",3]])[0];
+    if(z.streak===3){line=say("streak")}
+    else if(q.x&&Math.random()<.4) line=["general-1",2];
+    else line=say("right");
     $("#fb").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><span>Rätt!</span>`;
   } else {
     z.streak=0;
-    const again=!z.requeued.has(q.id)&&z.list.length-z.i>1;
-    if(again){z.requeued.add(q.id);const pos=Math.min(z.list.length,z.i+3);z.list.splice(pos,0,q);line=["general-2",9]}
-    else line=shuffle([["general-3",1],["general-1",4]])[0];
+    const key=q.f||q.id, ex=q.f?EXPL(q.f):null;
+    const again=!z.requeued.has(key)&&(z.list.length-z.i>1||ex);
+    if(again){z.requeued.add(key);
+      // samma fakta kommer tillbaka lite senare, i en annan form om det finns en
+      let back=q; if(q.f){const alt=Q.filter(x=>x.f===q.f&&x.v&&x.id!==q.id);if(alt.length)back=alt[Math.random()*alt.length|0]}
+      const pos=Math.min(z.list.length,z.i+3);z.list.splice(pos,0,back);
+      line=ex?say("lead"):["general-2",9]}
+    else line=say(ex?"lead":"wrong");
+    after=ex;
     $("#fb").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><span>Rätt svar: <b>${correct}</b></span>`;
     if(!marked&&q.t==="write")$("#win").disabled=true;
   }
-  clip(line[0],line[1]);
-  $("#qb").innerHTML=`<button class="btn big" type="button" id="qNext">${z.i+1<z.list.length?"Nästa fråga":"Se resultatet"}</button>`;
+  clip(line[0],line[1]).then(()=>{if(after&&QZ===z&&z.list[z.i]===q)clip(after[0],after[1])});
+  $("#qb").innerHTML=`<button class="btn big" type="button" id="qNext">${z.i+1<z.list.length?"Nästa fråga":z.onEnd?"Vidare":"Se resultatet"}</button>`;
   $("#qNext").onclick=nextQ;$("#qNext").focus();
 }
-function nextQ(){QZ.i++;if(QZ.i>=QZ.list.length)return endQuiz();renderQ()}
+function nextQ(){QZ.i++;if(QZ.i>=QZ.list.length){if(QZ.onEnd){const f=QZ.onEnd;QZ=null;stopMusic();f();return}return endQuiz()}renderQ()}
 function endQuiz(){
   const z=QZ;const pct=Math.round(z.right/z.list.length*100);
   const k=z.kind; if(S.best[k]==null||pct>S.best[k])S.best[k]=pct; saveS();
@@ -706,13 +952,64 @@ function endQuiz(){
   $("#again").onclick=()=>startQuiz(k);$("#home2").onclick=()=>{stopMusic();renderHome();show("home")};
   (k==="exam"&&pct>=80?clip("general-1",11):clip("general-2",12)).then(()=>{if(pct===100)clip("general-1",10)});
 }
-$("#qBack").onclick=()=>{stopMusic();renderHome();show("home")};
+$("#qBack").onclick=()=>{EV=null;QZ=null;clearInterval(glassT);stopMusic();renderHome();show("home")};
+
+// ---------- Uppgifter: ordna bilder, dagbok, rita ----------
+let glassT;
+function taskDone(html){
+  $("#tdone").innerHTML=`<div class="fb"><img class="face" src="img/selma-head-closeup.webp" alt=""><span>${html}</span></div><button class="btn big" type="button" id="tnext">Vidare</button>`;
+  $("#tnext").onclick=()=>{$("#tnext").disabled=true;clearInterval(glassT);nextStep()};$("#tnext").focus();
+}
+function showTask(s){
+  stopMusic();music("quiz");
+  $("#qTitle").textContent=s.title||"Rita en bild"; show("quiz");
+  const W=$("#qwrap");
+  if(s.imgorder){
+    const right=s.imgorder.map(x=>x[0]); let picked=[];
+    W.innerHTML=`<div class="task"><h3>Vad hände först? Tryck på bilderna i rätt ordning.</h3><div class="pics" id="pics"></div><div id="tdone"></div></div>`;
+    const draw=()=>{$("#pics").querySelectorAll(".pic").forEach(b=>{const k=picked.indexOf(b.dataset.v);b.classList.toggle("picked",k>=0);b.querySelector(".no").style.display=k>=0?"":"none";b.querySelector(".no").textContent=k+1})};
+    let order=shuffle(s.imgorder); if(order.every((x,i)=>x[0]===right[i]))order=order.reverse();
+    order.forEach(([img,name])=>{const b=document.createElement("button");b.type="button";b.className="pic";b.dataset.v=img;b.setAttribute("aria-label",name);
+      b.innerHTML=`<img src="img/${img}.webp" alt=""><span class="no" style="display:none"></span>`;
+      b.onclick=()=>{if(W.dataset.done)return;const k=picked.indexOf(img);if(k>=0)picked.splice(k,1);else picked.push(img);draw();
+        if(picked.length===right.length){
+          if(picked.every((p,i)=>p===right[i])){W.dataset.done=1;$("#pics").querySelectorAll(".pic").forEach(x=>x.classList.add("ok"));
+            const l=say("right");clip(l[0],l[1]);taskDone("Rätt ordning: dräkten, brunnen, karavanen och sorgen.")}
+          else{const l=say("wrong");clip(l[0],l[1]);setTimeout(()=>{picked=[];draw()},900)}}};
+      $("#pics").appendChild(b)});
+    delete W.dataset.done;
+  } else if(s.diary){
+    const days=["Dagen jag fick dräkten","Dagen i brunnen","Dagen med karavanen","Dagen i fängelset","Dagen hos farao","Dagen då bröderna kom","Dagen då jag mötte pappa igen"];
+    let day=days[(S.diary.length)%days.length];
+    W.innerHTML=`<div class="task"><h3>Skriv i Josefs dagbok</h3><p>Välj en dag i Josefs liv och skriv som om du vore han.</p>
+      <div class="daychips" id="days"></div>
+      <div class="diary"><b id="dhead"></b><textarea id="dtext" spellcheck="false" aria-label="Dagboken"></textarea>
+      ${S.diary.slice(-2).map(d=>`<div class="old"><b>${d.day}</b>\n${d.text.replace(/</g,"&lt;")}</div>`).join("")}</div>
+      <div class="qbtns"><button class="btn big" type="button" id="dsave">Spara i Selmas packväska</button><button class="btn alt" type="button" id="dskip">Hoppa över</button></div><div id="tdone"></div></div>`;
+    const head=()=>{$("#dhead").textContent=day+". Kära dagbok, i dag hände det något speciellt …";
+      $("#days").innerHTML="";days.forEach(d=>{const b=document.createElement("button");b.type="button";b.textContent=d;b.className=d===day?"on":"";b.onclick=()=>{day=d;head()};$("#days").appendChild(b)})};
+    head(); setTimeout(()=>$("#dtext").focus(),50);
+    $("#dsave").onclick=()=>{const v=$("#dtext").value.trim();if(!v){$("#dtext").focus();return}
+      S.diary.push({t:Date.now(),day,text:v});saveS();$("#dsave").disabled=true;$("#dskip").style.display="none";
+      const l=say("right");clip(l[0],l[1]);taskDone("Sparat i Selmas packväska.")};
+    $("#dskip").onclick=()=>nextStep();
+  } else if(s.draw){
+    W.innerHTML=`<div class="task"><div class="drawcard"><img src="img/${s.img}.webp" alt=""><div style="display:flex;flex-direction:column;gap:14px">
+      <h3>Rita på papper</h3><p style="font-family:var(--serif);font-size:1.35rem;line-height:1.35">${s.draw}</p>
+      <div class="glass" aria-hidden="true"><i id="sand"></i></div><p class="mark">Timglaset rinner i tre minuter. Du får rita längre om du vill.</p>
+      <div class="qbtns"><button class="btn big" type="button" id="ddone">Klar!</button><button class="btn alt" type="button" id="dskip">Hoppa över</button></div><div id="tdone"></div></div></div></div>`;
+    const t0=Date.now();clearInterval(glassT);
+    glassT=setInterval(()=>{const k=Math.max(0,1-(Date.now()-t0)/180000);const e=$("#sand");if(!e){clearInterval(glassT);return}e.style.transform=`scaleX(${k})`;if(!k)clearInterval(glassT)},1000);
+    $("#ddone").onclick=()=>{$("#ddone").disabled=true;$("#dskip").disabled=true;clearInterval(glassT);const l=say("right");clip(l[0],l[1]).then(nextStep)};
+    $("#dskip").onclick=()=>{if($("#ddone").disabled)return;clearInterval(glassT);nextStep()};
+  }
+}
 
 // ---------- Start ----------
 renderHome();
 let welcomed=false;
 document.addEventListener("pointerdown",e=>{if(welcomed)return;welcomed=true;ctx();
-  if($("#home").classList.contains("on")&&!e.target.closest("button,a")){music("selma-theme");clip("general-2",0)}});
+  if($("#home").classList.contains("on")&&!e.target.closest("button,a")){music("selma-theme");Math.random()<.5?clip("general-2",0):clip(...say("hello"))}});
 </script>
 </body>
 </html>
