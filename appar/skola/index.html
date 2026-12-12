@@ -279,7 +279,7 @@ const SCHOOL=/\/appar\/skola\/?(index\.html)?$/;
 function openRoom(href){
   if(!isFsNow()){location.href=href;return}
   let f=$("#roomFrame");
-  if(!f){f=document.createElement("iframe");f.id="roomFrame";f.title="Klassrum";f.allow="autoplay; fullscreen";f.setAttribute("allowfullscreen","");document.body.appendChild(f);
+  if(!f){f=document.createElement("iframe");f.id="roomFrame";f.title="Klassrum";f.allow="autoplay; fullscreen; microphone";f.setAttribute("allowfullscreen","");document.body.appendChild(f);
     f.addEventListener("load",()=>{if(!f.classList.contains("on"))return;try{const w=f.contentWindow;
       if(SCHOOL.test(w.location.pathname)){closeRoom();return}
       w.document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
