@@ -184,7 +184,7 @@ const ROOMS=[
   {id:"matte",name:"Matematik",c:"var(--ma)",href:"../sjuan/",img:"../sjuan/img/troll-friendly.webp",alt:"Matematiktrollet",who:"Tabellresan",inside:"Välkommen ombord!"},
   {id:"omg",name:"Omgivningslära",c:"var(--sv)",href:"../omgivningslara/",img:"../omgivningslara/icon-192.png",alt:"Korpen Krax",who:"Ut med Krax",inside:"Krax!",vignette:"../omgivningslara/video/vignette-krax.mp4"},
   {id:"religion",name:"Religion",c:"var(--re)",href:"../religion/",img:"../religion/icon-192.png",alt:"Kamelen Selma",who:"Selmas tält",inside:"Välkommen!"},
-  {id:"rum5",name:"Klassrum 5",c:"var(--li)",locked:true,who:"Snart"},
+  {id:"musik",name:"Musik",c:"var(--li)",href:"../musikskola/",img:"../musikskola/icon-192.png",alt:"Hackspetten Ture Takt",who:"Tures musikskola",inside:"Knack, knack!"},
 ];
 
 // Lappar på dörrarna, från det som redan är sparat i spelen
@@ -203,6 +203,10 @@ function religionNote(){
   const s=load("religion.v1"); if(!s||!s.lessons) return "";
   const n=Object.keys(s.lessons).length; return n?`${n} av 5 lektioner`:"";
 }
+function musikNote(){
+  const s=load("musik.v1"); if(!s||!s.done) return "";
+  const n=Object.keys(s.done).length; return n?`${n} av 4 lektioner`:"";
+}
 function omgNote(){
   const s=load("omg.v1"); if(!s||!s.scenes) return "";
   const n=Object.values(s.scenes).filter(Boolean).length; return n?`${n} av 32 scener`:"";
@@ -219,6 +223,7 @@ function build(){
     if(r.id==="finska") note=siiliNote();
     if(r.id==="religion") note=religionNote();
     if(r.id==="omg") note=omgNote();
+    if(r.id==="musik") note=musikNote();
     if(r.id==="matte"){const av=matteNote(); if(av&&av.img){who=`Tabellresan med ${av.name||"din kompis"}`;
       win=`<img src="../sjuan/img/avatars/${av.img}.webp" alt="${av.name||"Din kompis"}" onerror="this.src='${r.img}'">`}}
     el.innerHTML=`<div class="plate">${r.name}</div>
