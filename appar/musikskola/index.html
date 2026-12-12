@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tures musikskola">
+<title>Tures musikskola</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe3;--card:#fffdf7;--ink:#24211d;--soft:#6d665b;--red:#d5352b;--green:#2f6b42;--sky:#2e8fd6;--line:#d9d0bd;--gold:#e8a91c;--wkey:#fffef9;--bkey:#26221e}
+@media (prefers-color-scheme:dark){:root{--paper:#1c1a17;--card:#2a2723;--ink:#f3eee2;--soft:#b3aa99;--line:#45403a;--wkey:#f1ecdf;--bkey:#0f0e0c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:500;overflow:hidden;
+ background-image:repeating-linear-gradient(0deg,transparent 0 46px,rgba(36,33,29,.05) 46px 48px)}
+h1,h2,.btn,.num{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+.view{display:none;height:100%;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+.view.on{display:flex}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{background:var(--red);color:#fff;font-weight:800;font-size:1.15rem;padding:.5em 1.3em;border-radius:999px;box-shadow:0 4px 0 #8e1f18;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8e1f18}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-size:1rem}
+/* home */
+#home header{display:flex;align-items:center;gap:16px;margin:6px 0 14px}
+.ture{width:104px;height:104px;border-radius:50%;overflow:hidden;flex:none;border:5px solid var(--card);box-shadow:0 0 0 3px var(--ink),0 6px 0 rgba(0,0,0,.18);background:var(--sky)}
+.ture video{width:100%;height:100%;object-fit:cover;display:block}
+#home h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1;margin:0;letter-spacing:-.01em}
+#home h1 span{color:var(--red)}
+#home .ttl{flex:1;min-width:0}
+#home h1 img{display:block;width:min(100%,460px);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+#home p{margin:.3em 0 0;color:var(--soft);font-weight:700}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));overflow:auto;padding:4px 2px 12px}
+.les{background:var(--card);border-radius:18px;padding:14px 16px 16px;text-align:left;box-shadow:0 0 0 2px var(--ink),0 5px 0 var(--ink);display:flex;gap:12px;align-items:center}
+.les .num{font-size:2.2rem;font-weight:800;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;line-height:1;padding-top:4px}
+.les.done .num{background:var(--green)}
+.les b{display:block;font-family:"Baloo 2";font-size:1.25rem;line-height:1.1}
+.les small{color:var(--soft);font-weight:700}
+.les.lock{opacity:.45;pointer-events:none}
+/* play */
+.top{display:flex;align-items:center;gap:10px}
+.top h2{font-size:1.15rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);font-size:1.2rem;font-weight:800}
+#dots{display:flex;gap:4px;margin:8px 0 6px}
+#dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+#dots i.on{background:var(--red)}
+.talk{display:flex;gap:14px;align-items:flex-start;min-height:112px}
+.talk .ture{width:96px;height:96px}
+.ture.hop{animation:hop .45s}
+@keyframes hop{30%{transform:translateY(-10px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+#bubble{position:relative;background:var(--card);border-radius:18px;padding:12px 16px;font-size:clamp(1rem,2.4vw,1.25rem);font-weight:700;line-height:1.35;box-shadow:0 0 0 2px var(--ink);flex:1;min-height:64px}
+#bubble:before{content:"";position:absolute;left:-11px;top:26px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+#react{display:inline-block;margin-left:.4em;color:var(--green);font-family:"Baloo 2";font-weight:800}
+#react.no{color:var(--red)}
+#task{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:90px;text-align:center}
+#status{font-family:"Baloo 2";font-weight:800;font-size:1.3rem;min-height:1.6em}
+#lyric{font-size:1.15rem;font-weight:800;color:var(--soft);min-height:1.5em}
+#count{display:flex;gap:8px}
+#count i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink)}
+#count i.on{background:var(--gold)}
+#pad{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#e9c58f 0 12%,#c99a5b 13% 30%,#e2b97d 31% 52%,#b98445 53% 74%,#d9ad6f 75% 100%);box-shadow:0 0 0 6px #6b4a25,0 10px 0 #4a3218;font-family:"Baloo 2";font-weight:800;color:#3d2a13;font-size:1.1rem;display:none}
+#pad.hit{transform:scale(.94)}
+#bar{display:flex;gap:10px;justify-content:center;align-items:center;min-height:54px;margin:4px 0 8px}
+/* keyboard */
+#kb{position:relative;height:clamp(150px,30vh,250px);display:flex;border-radius:0 0 12px 12px;box-shadow:0 0 0 3px var(--bkey),0 -10px 0 var(--red);margin-top:10px;touch-action:none;user-select:none}
+.wk{flex:1;background:var(--wkey);border-right:2px solid #1d1a17;border-radius:0 0 9px 9px;position:relative;color:#24211d}
+.wk:last-of-type{border-right:0}
+.wk.down,.wk.lit{background:#ffd76a}
+.wk.hint{background:#bfe6c9;animation:pulse 1s infinite}
+.bk{position:absolute;top:0;height:60%;background:var(--bkey);border-radius:0 0 7px 7px;z-index:2;box-shadow:inset 0 -8px 0 rgba(255,255,255,.12)}
+.bk.down,.bk.lit{background:#c98c12}
+.bk.hint{background:#2f8a50;animation:pulse 1s infinite}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+.wk b{position:absolute;left:0;right:0;bottom:8px;font-family:"Baloo 2";font-weight:800;font-size:clamp(.95rem,2.6vw,1.5rem);text-align:center;pointer-events:none}
+.wk em{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.95rem;pointer-events:none}
+@media (max-height:520px){.talk{min-height:84px}.talk .ture{width:72px;height:72px}#task{min-height:50px}#pad{width:96px;height:96px}}
+#star{font-size:3rem;animation:hop .6s}
+#vinbox{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center}
+#vinbox.on{display:flex}
+#vin{width:100%;height:100%;object-fit:contain}
+#vinSkip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);color:#24211d;font-family:"Baloo 2";font-weight:800;padding:.45em 1.1em;border-radius:999px}
+</style>
+</head>
+<body>
+
+<section id="home" class="view on">
+  <header>
+    <div class="ture"><video src="video/ture-1.mp4" autoplay muted loop playsinline></video></div>
+    <div class="ttl"><h1><img src="img/title.webp" alt="Tures musikskola"></h1><p>Piano och trummor med hackspetten Ture Takt</p></div>
+  </header>
+  <div id="list"></div>
+</section>
+
+<div id="vinbox"><video id="vin" playsinline preload="none" src="video/ture-vignette.mp4"></video><button id="vinSkip">Hoppa över</button></div>
+
+<section id="play" class="view">
+  <div class="top">
+    <button class="ic" id="back" aria-label="Tillbaka">←</button>
+    <h2 id="ltitle"></h2>
+    <button class="ic" id="snd" aria-label="Ljud av eller på">♪</button>
+  </div>
+  <div id="dots"></div>
+  <div class="talk">
+    <div class="ture" id="tcirc"><video id="tvid" autoplay muted loop playsinline></video></div>
+    <div id="bubble"><span id="say"></span><span id="react"></span></div>
+  </div>
+  <div id="task">
+    <div id="status"></div>
+    <div id="lyric"></div>
+    <div id="count"></div>
+    <button id="pad">Slå här</button>
+  </div>
+  <div id="bar"></div>
+  <div id="kb"></div>
+</section>
+
+<script>
+/* ---------- Röstfiler: lägg till id här när mp3-filen finns i voice/ ---------- */
+const VOICE=new Set(["m1-01","m1-02","m1-03","m1-04","m1-05","m1-06","m1-07","m1-08","m1-09","m1-10","r-1","r-2","r-3","r-4","r-5","w-1","w-2","w-3","w-4"]);
+
+/* ---------- Lektionerna ---------- */
+const KNACKAR1="C4 C4 D4 D4 E4 E4 E4:2", KNACKAR2="E4 E4 D4 D4 C4 C4 C4:2";
+const NOAK_A1="C4 C4 C4 E4 D4 D4 D4 F4", NOAK_A2="E4 E4 D4 D4 C4:4", NOAK_B1="E4 E4 E4 E4 G4:2 F4:2", NOAK_B2="D4 D4 D4 D4 F4:2 E4:2";
+const LESSONS=[
+{id:1,title:"Hitta C",sub:"Svarta gäng och hemmatonen",names:[],steps:[
+ {t:"say",v:"m1-01",text:"Knack, knack! Hej Saga! Jag heter Ture Takt. Jag är hackspett, trummis och pianolärare. Och i dag ska du och jag spela piano!"},
+ {t:"say",v:"m1-02",text:"Titta på tangenterna. Det finns vita och svarta. De svarta står i små gäng: först två, sedan tre, sedan två igen."},
+ {t:"tap",v:"m1-03",text:"Tryck på ett gäng med två svarta tangenter.",want:"black2",n:2},
+ {t:"tap",v:"m1-04",text:"Hitta nu gänget med tre svarta.",want:"black3",n:3},
+ {t:"say",v:"m1-05",text:"Nu kommer hemligheten. Den vita tangenten precis till vänster om två svarta heter C. C är vår hemmaton.",names:["C"],demo:"C4:2 C5:2"},
+ {t:"tap",v:"m1-06",text:"Hitta alla C på pianot. Det finns två här.",want:"allC",names:[]},
+ {t:"echo",v:"m1-07",text:"Nu härmar du mig. Jag spelar på C, och du spelar likadant.",names:["C"],phr:["C4 C4 C4:2","C4 C4 C4 C4 C4:2"]},
+ {t:"echo",v:"m1-08",text:"Nu hoppar jag upp till det andra C:et. Häng med!",names:["C"],phr:["C4 C4 C5 C5 C4:2"]},
+ {t:"mic",v:"m1-09",text:"Nu är det dags för det riktiga pianot. Leta upp två svarta tangenter mitt på pianot, och spela C:et till vänster om dem tre gånger. Jag lyssnar!",names:["C"],want:[0],n:3},
+ {t:"say",v:"m1-10",text:"Du hittade C! Det är hemmatonen, den kommer vi alltid tillbaka till. Vi ses nästa gång. Knack, knack!",names:["C"]}
+]},
+{id:2,title:"Tre toner",sub:"C, D, E och Tures egen låt",names:["C","D","E"],steps:[
+ {t:"say",v:"m2-01",text:"Knack, knack, Saga! Minns du C? I dag får C två grannar."},
+ {t:"say",v:"m2-02",text:"Efter C kommer D, och efter D kommer E. C, D, E. Tre toner, tre trappsteg uppåt.",demo:"C4 D4 E4:2"},
+ {t:"follow",v:"m2-03",text:"Spela trappan uppåt: C, D, E.",seq:"C4 D4 E4:2"},
+ {t:"follow",v:"m2-04",text:"Och nu nedåt: E, D, C.",seq:"E4 D4 C4:2"},
+ {t:"follow",v:"m2-05",text:"Nu fingrarna. Högerhanden: tummen på C, pekfingret på D och långfingret på E. Tummen är finger ett. Spela med rätt finger!",seq:"C4 D4 E4 D4 C4:2",fingers:3},
+ {t:"echo",v:"m2-06",text:"Härma mig! Jag spelar, sedan du.",fingers:3,phr:["C4 D4 E4:2","E4 D4 C4:2","C4 C4 D4 D4 E4:2"]},
+ {t:"say",v:"m2-07",text:"Nu ska du få lära dig min egen låt. Den heter Ture knackar. Lyssna först!",demo:KNACKAR1+" "+KNACKAR2,lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!"},
+ {t:"follow",v:"m2-08",text:"Första raden. Tangenterna lyser, du spelar.",seq:KNACKAR1,lyric:"Knacka, knacka, en, två, tre",fingers:3},
+ {t:"follow",v:"m2-09",text:"Andra raden. Den går nedåt.",seq:KNACKAR2,lyric:"Ture spelar, kom och se",fingers:3},
+ {t:"echo",v:"m2-10",text:"Nu hela låten, utan lysande tangenter. Jag spelar först.",fingers:3,phr:[KNACKAR1,KNACKAR2],lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!"},
+ {t:"mic",v:"m2-11",text:"Spela Ture knackar på det riktiga pianot. Sätt tummen på C. Tryck på knappen när du har spelat.",self:true},
+ {t:"say",v:"m2-12",text:"Tre toner och en hel låt! Nästa gång trummar vi. Knack, knack!"}
+]},
+{id:3,title:"Slå takten",sub:"Ta och ti-ti på stubben",names:["C","D","E"],steps:[
+ {t:"say",v:"m3-01",text:"Knack, knack! I dag är det trumdag, min favoritdag. All musik har en puls, precis som ditt hjärta."},
+ {t:"say",v:"m3-02",text:"Ett lugnt slag kallar jag ta. Två snabba slag kallar jag ti-ti. Lyssna: ta, ta, ti-ti, ta.",knock:[1,1,.5,.5,1]},
+ {t:"rhythm",v:"m3-03",text:"Slå på stubben precis som jag. Först fyra lugna: ta, ta, ta, ta.",pat:[1,1,1,1],words:"ta  ta  ta  ta"},
+ {t:"rhythm",v:"m3-04",text:"Nu med två snabba i mitten: ta, ti-ti, ta, ta.",pat:[1,.5,.5,1,1],words:"ta  ti-ti  ta  ta"},
+ {t:"rhythm",v:"m3-05",text:"Den här är klurigare: ti-ti, ti-ti, ta, ta.",pat:[.5,.5,.5,.5,1,1],words:"ti-ti  ti-ti  ta  ta"},
+ {t:"rhythm",v:"m3-06",text:"Och den sista: ta, ta, ti-ti, ta.",pat:[1,1,.5,.5,1],words:"ta  ta  ti-ti  ta"},
+ {t:"follow",v:"m3-07",text:"Nu sätter vi ihop det. Spela Ture knackar medan jag knackar takten. Försök hålla jämna steg med mig.",seq:KNACKAR1+" "+KNACKAR2,lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!",fingers:3,clicks:true},
+ {t:"mic",v:"m3-08",text:"Gå till pianot och spela låten igen. Räkna tyst för dig själv: ett, två, tre, fyra. Tryck på knappen när du har spelat.",self:true},
+ {t:"say",v:"m3-09",text:"Vilken trummis du är! Takten sitter i kroppen nu. Vi ses nästa gång. Knack, knack!"}
+]},
+{id:4,title:"Fem toner och en hel visa",sub:"F, G och Gubben Noak",names:["C","D","E","F","G"],steps:[
+ {t:"say",v:"m4-01",text:"Knack, knack, Saga! I dag blir vi fem. C, D och E får sällskap av F och G.",demo:"C4 D4 E4 F4 G4:2"},
+ {t:"say",v:"m4-02",text:"Ringfingret, finger fyra, spelar F. Lillfingret, finger fem, spelar G. Nu har varje finger sin egen tangent.",fingers:5},
+ {t:"follow",v:"m4-03",text:"Spela hela trappan upp, ett finger i taget.",seq:"C4 D4 E4 F4 G4:2",fingers:5},
+ {t:"follow",v:"m4-04",text:"Och ner igen.",seq:"G4 F4 E4 D4 C4:2",fingers:5},
+ {t:"echo",v:"m4-05",text:"Härma mig! Nu hoppar jag över några tangenter.",fingers:5,phr:["C4 E4 G4:2","G4 E4 C4:2","C4 D4 E4 F4 G4:2"]},
+ {t:"say",v:"m4-06",text:"Nu en riktig gammal visa: Gubben Noak. Den är över tvåhundra år gammal. Lyssna!",demo:NOAK_A1+" "+NOAK_A2,lyric:"Gubben Noak, Gubben Noak var en hedersman"},
+ {t:"follow",v:"m4-07",text:"Första delen. Tangenterna lyser, du spelar.",seq:NOAK_A1,lyric:"Gubben Noak, Gubben Noak",fingers:5},
+ {t:"follow",v:"m4-08",text:"Och slutet på raden. Sista tonen är lång.",seq:NOAK_A2,lyric:"var en hedersman",fingers:5},
+ {t:"follow",v:"m4-09",text:"Nu mitten av visan. Här kommer G, lillfingret!",seq:NOAK_B1+" "+NOAK_B2,lyric:"När han gick ur arken, plantera han på marken",fingers:5},
+ {t:"follow",v:"m4-10",text:"Slutet låter precis som början. Nu spelar vi hela visan!",seq:[NOAK_A1,NOAK_A2,NOAK_B1,NOAK_B2,NOAK_A1,NOAK_A2].join(" "),lyric:"Gubben Noak",fingers:5},
+ {t:"mic",v:"m4-11",text:"Spela Gubben Noak på det riktiga pianot, för någon där hemma. Tryck på knappen när du har spelat.",self:true},
+ {t:"say",v:"m4-12",text:"Fem fingrar, fem toner och en hel visa. Jag är så stolt att fjädrarna står rakt upp! Knack, knack!"}
+]}
+];
+/* Reaktionsbank: [röst-id, text] */
+const RB={
+ right:[["r-1","Precis!"],["r-2","Där satt den!"],["r-3","Snyggt spelat!"],["r-4","Ja! Så ska det låta!"],["r-5","Mitt i prick!"]],
+ wrong:[["w-1","Nästan! Prova igen."],["w-2","Inte riktigt. En gång till."],["w-3","Hoppsan! Lyssna en gång till."],["w-4","Ingen fara. Vi tar det igen."]],
+ turn:[["t-1","Din tur!"],["t-2","Nu du!"]],
+ listen:[["l-1","Lyssna!"]]
+};
+
+/* ---------- Hjälpfunktioner ---------- */
+const $=s=>document.querySelector(s);
+const PC={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,H:11};
+const NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
+const LO=60,HI=76;
+function midi(n){const m=n.match(/^([A-H]#?)(\d)$/);return 12*(+m[2]+1)+PC[m[1]]}
+function parse(s){return s.trim().split(/\s+/).map(x=>{const[a,b]=x.split(":");return{m:midi(a),d:b?+b:1}})}
+const KEY="musik.v1";
+let S={done:{},plays:{},snd:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let tk=0;const sleep=(ms,t)=>new Promise(r=>setTimeout(()=>r(t===tk),ms));
+
+/* ---------- Ljud ---------- */
+let ac,master;
+function audio(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=S.snd?.5:0;master.connect(ac.destination)}if(ac.state==="suspended")ac.resume();return ac}
+function tone(m,len=1.4){const a=audio(),f=440*Math.pow(2,(m-69)/12),t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(master);
+ [[1,"triangle",1],[2,"sine",.28],[3,"sine",.1]].forEach(([k,ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;o.frequency.value=f*k;og.gain.value=v;o.connect(og);og.connect(g);o.start(t);o.stop(t+len+.05)})}
+function knock(hi){const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(hi?1150:820,t);o.frequency.exponentialRampToValueAtTime(hi?700:480,t+.05);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=hi?1400:900;f.Q.value=3;o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
+function buzz(){const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=150;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2)}
+let vo=null;
+function voice(id){return new Promise(r=>{if(vo){vo.pause();vo=null}if(!VOICE.has(id)||!S.snd)return r(false);vo=new Audio("voice/"+id+".mp3");vo.onended=()=>r(true);vo.onerror=()=>r(false);vo.play().catch(()=>r(false))})}
+
+/* ---------- Klaviatur ---------- */
+const kb=$("#kb"),keys={};
+(function build(){let wi=0;const whites=[];for(let m=LO;m<=HI;m++)if(!NAMES[m%12].includes("#"))whites.push(m);
+ const w=100/whites.length;
+ for(let m=LO;m<=HI;m++){const n=NAMES[m%12],el=document.createElement("button");el.dataset.m=m;keys[m]=el;
+  if(n.includes("#")){el.className="bk";el.style.width=w*.62+"%";el.style.left=(wi*w-w*.31)+"%"}
+  else{el.className="wk";el.innerHTML="<em></em><b></b>";wi++}
+  el.setAttribute("aria-label",n);kb.appendChild(el)}
+ kb.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-m]");if(!el)return;e.preventDefault();press(+el.dataset.m)});
+})();
+let onKey=null;
+function press(m){tone(m);const el=keys[m];el.classList.add("down");setTimeout(()=>el.classList.remove("down"),160);if(onKey)onKey(m)}
+function light(m,ms){const el=keys[m];if(!el)return;el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),ms)}
+function hint(m){for(const k in keys)keys[k].classList.toggle("hint",+k===m)}
+function dress(names,fingers){for(let m=LO;m<=HI;m++){const el=keys[m];if(el.className.startsWith("bk"))continue;const n=NAMES[m%12];
+  el.querySelector("b").textContent=names.includes(n)?n:"";
+  const f=fingers&&m>=60&&m<60+[0,2,4,5,7][fingers-1]+1?[1,0,2,0,3,4,0,5][m-60]:0;const em=el.querySelector("em");em.textContent=f||"";em.style.display=f?"grid":"none"}}
+
+/* ---------- Scen ---------- */
+const say=$("#say"),react=$("#react"),status=$("#status"),lyric=$("#lyric"),count=$("#count"),bar=$("#bar"),pad=$("#pad");
+let rt;function rb(kind){const a=RB[kind],x=a[Math.random()*a.length|0];react.textContent=" "+x[1];react.className=kind==="wrong"?"no":"";clearTimeout(rt);rt=setTimeout(()=>react.textContent="",1800);
+ if(kind==="right"){const c=$("#tcirc");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")}return voice(x[0])}
+async function praise(t){await Promise.all([rb("right"),sleep(1100,t)]);return t===tk}
+function dots(n){count.innerHTML="";for(let i=0;i<n;i++)count.appendChild(document.createElement("i"))}
+function dot(i){[...count.children].forEach((d,k)=>d.classList.toggle("on",k<i))}
+function button(txt,fn,cls){const b=document.createElement("button");b.className="btn "+(cls||"");b.textContent=txt;b.onclick=fn;bar.appendChild(b);return b}
+async function playSeq(seq,t,beat=560){for(const n of seq){if(t!==tk)return false;tone(n.m,Math.max(.9,n.d*beat/1000+.5));light(n.m,n.d*beat*.8);if(!await sleep(n.d*beat,t))return false}return true}
+async function knocks(pat,t,beat=620){for(const d of pat){if(t!==tk)return false;knock();pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);if(!await sleep(d*beat,t))return false}return true}
+
+let L=null,si=0;
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id))}
+function home(){tk++;if(vinDone)vinDone();onKey=null;stopMic();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
+ LESSONS.forEach((l,i)=>{const ready=VOICE.has(l.steps[0].v),b=document.createElement("button");b.className="les"+(S.done[l.id]?" done":"")+(!ready||(i>0&&!S.done[LESSONS[i-1].id])?" lock":"");
+  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":l.id}</span><span><b>${l.title}</b><small>${ready?l.sub:"Kommer snart"}</small></span>`;b.onclick=()=>openLesson(i);list.appendChild(b)});
+ show("home")}
+function openLesson(i){audio();L=LESSONS[i];si=0;$("#ltitle").textContent=L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
+let vinDone=null;
+function vignette(){const box=$("#vinbox"),v=$("#vin");const t=++tk;return new Promise(r=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();box.classList.remove("on");v.onended=v.onerror=null;vinDone=null;r(t===tk)};vinDone=end;
+  box.classList.add("on");v.muted=!S.snd;v.currentTime=0;v.onended=end;v.onerror=end;v.play().catch(()=>{v.muted=true;v.play().catch(end)})})}
+$("#vinSkip").onclick=()=>{if(vinDone)vinDone()};
+function next(){si++;if(si>=L.steps.length){S.done[L.id]=true;S.plays[L.id]=(S.plays[L.id]||0)+1;save();home()}else run()}
+function run(){const t=++tk,s=L.steps[si];onKey=null;stopMic();hint(-1);bar.innerHTML="";status.textContent="";lyric.textContent=s.lyric||"";count.innerHTML="";pad.style.display="none";react.textContent="";
+ [...$("#dots").children].forEach((d,k)=>d.classList.toggle("on",k<=si));
+ const v=$("#tvid"),src="video/ture-"+(si%4+1)+".mp4";if(!v.src.endsWith(src)){v.src=src;v.play().catch(()=>{})}
+ dress(s.names||L.names,s.fingers);say.textContent=s.text;const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
+
+const STEP={
+ async say(s,t,spoken){const go=button(si===L.steps.length-1?"Klar!":"Vidare",next);
+  if(s.demo||s.knock){go.disabled=true;const again=button("Lyssna igen",()=>demo(),"ghost");again.disabled=true;
+   if(s.knock)pad.style.display="block";
+   const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";const ok=s.demo?await playSeq(parse(s.demo),t):await knocks(s.knock,t);if(!ok)return;status.textContent="";again.disabled=false;go.disabled=false};
+   await spoken;if(t!==tk)return;await sleep(300,t);demo()}},
+ tap(s,t){const two=[61,63,73,75],three=[66,68,70],cs=[60,72];let got=new Set(),n=0;
+  dots(s.want==="allC"?cs.length:s.n);
+  onKey=m=>{let ok;if(s.want==="allC"){ok=cs.includes(m);if(ok)got.add(m);n=got.size}else{ok=(s.want==="black2"?two:three).includes(m);if(ok){got.add(m);n=s.want==="black3"?got.size:n+1}}
+   dot(n);if(!ok){buzz();return rb("wrong")}
+   if(n>=count.children.length){onKey=null;praise(t).then(ok=>{if(ok)next()})}}},
+ async echo(s,t,spoken){await spoken;dots(s.phr.length);
+  for(let p=0;p<s.phr.length;p++){const seq=parse(s.phr[p]);let done=false;
+   while(!done){if(t!==tk)return;onKey=null;hint(-1);status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(seq,t))return;
+    status.textContent="Din tur!";let i=0,err=0;
+    const res=await new Promise(r=>{onKey=m=>{if(i>=seq.length)return;if(m===seq[i].m){i++;hint(-1);if(i>=seq.length){onKey=null;r(true)}else if(err>=2)hint(seq[i].m)}else{err++;buzz();if(err>=2)hint(seq[i].m);if(err>=5)r(false)}};
+     const again=button("Lyssna igen",()=>r(null),"ghost");again.dataset.tmp=1});
+    bar.querySelectorAll("[data-tmp]").forEach(b=>b.remove());if(t!==tk)return;
+    if(res){done=true;dot(p+1);if(!await praise(t))return}else if(res===false){rb("wrong");if(!await sleep(900,t))return}}}
+  onKey=null;status.textContent="";next()},
+ async follow(s,t,spoken){const seq=parse(s.seq);let i=0,stop=false;dots(Math.min(seq.length,16));
+  if(s.clicks){(async()=>{await spoken;let b=0;while(!stop&&t===tk){knock(b%4===0);b++;await sleep(620,t)}})()}
+  hint(seq[0].m);status.textContent="Spela tangenten som lyser";
+  onKey=m=>{if(i>=seq.length)return;if(m!==seq[i].m){buzz();return}i++;dot(Math.round(i/seq.length*count.children.length));
+   if(i>=seq.length){stop=true;onKey=null;hint(-1);praise(t).then(ok=>{if(ok)next()})}else hint(seq[i].m)}},
+ async rhythm(s,t,spoken){pad.style.display="block";lyric.textContent=s.words;let fails=0;await spoken;
+  while(t===tk){pad.onpointerdown=null;status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await knocks(s.pat,t))return;status.textContent="Din tur! Slå på stubben.";
+   const taps=[];const res=await new Promise(r=>{let to;pad.onpointerdown=e=>{e.preventDefault();knock(true);pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);taps.push(performance.now());clearTimeout(to);
+     if(taps.length>=s.pat.length)r(judge(taps,s.pat));else to=setTimeout(()=>r(false),2500)}});
+   if(t!==tk)return;pad.onpointerdown=null;
+   if(res||++fails>=3){if(!res)say.textContent="Det där övar vi mer på en annan gång. Bra kämpat!";if(await praise(t))next();return}
+   rb("wrong");if(!await sleep(1000,t))return}},
+ async mic(s,t,spoken){const done=button(s.self?"Jag har spelat!":"Jag har spelat, gå vidare",()=>{stopMic();next()},s.self?"":"ghost");
+  if(s.self)return;dots(s.n);status.textContent="Väntar på mikrofonen …";
+  let n=0;const ok=await startMic(pc=>{if(t!==tk||!s.want.includes(pc))return;n++;dot(n);const c=$("#tcirc");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");
+   if(n>=s.n){stopMic();praise(t).then(ok=>{if(ok)next()})}});
+  if(t!==tk)return;status.textContent=ok?"Jag lyssnar … spela C på pianot":"Jag hör inget utan mikrofon. Spela ändå, och tryck på knappen!";if(!ok)done.className="btn"}
+};
+function judge(taps,pat){if(taps.length!==pat.length)return false;const io=[],pp=pat.slice(0,-1);for(let i=1;i<taps.length;i++)io.push(taps[i]-taps[i-1]);
+ const a=io.reduce((x,y)=>x+y,0),b=pp.reduce((x,y)=>x+y,0);return io.every((v,i)=>Math.abs(v/a-pp[i]/b)<.11)}
+
+/* ---------- Mikrofon: lyssnar efter en ton i taget ---------- */
+let micS=null,micT=null;
+function stopMic(){if(micT){clearInterval(micT);micT=null}if(micS){micS.getTracks().forEach(x=>x.stop());micS=null}}
+async function startMic(cb){try{if(!navigator.mediaDevices)return false;micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return false}
+ const a=audio(),src=a.createMediaStreamSource(micS),an=a.createAnalyser();an.fftSize=4096;src.connect(an);const buf=new Float32Array(an.fftSize);
+ let last=-1,stable=0,lastHit=0,low=1;
+ micT=setInterval(()=>{an.getFloatTimeDomainData(buf);const[f,rms]=pitch(buf,a.sampleRate);low=Math.min(low,rms);
+  if(!f){stable=0;last=-1;return}const pc=((Math.round(69+12*Math.log2(f/440))%12)+12)%12;stable=pc===last?stable+1:1;last=pc;
+  const now=performance.now();if(stable>=2&&now-lastHit>450&&rms>low*1.5){lastHit=now;low=rms;cb(pc)}},70);return true}
+function pitch(buf,sr){const n=buf.length,h=n>>1;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<.012)return[0,rms];
+ const c=new Float32Array(h);for(let l=0;l<h;l+=1){let s=0;for(let i=0;i<h;i+=2)s+=buf[i]*buf[i+l];c[l]=s}
+ let d=0;while(d<h-1&&c[d]>c[d+1])d++;let mx=-1,mp=-1;for(let i=d;i<h-1;i++)if(c[i]>mx){mx=c[i];mp=i}
+ if(mp<=0||mx/c[0]<.5)return[0,rms];const x=c[mp-1],y=c[mp],z=c[mp+1],den=x-2*y+z,sh=den?(x-z)/(2*den):0;const f=sr/(mp+sh);return f>60&&f<2200?[f,rms]:[0,rms]}
+
+/* ---------- Knappar ---------- */
+$("#back").onclick=home;
+const snd=$("#snd");function sndUI(){snd.style.opacity=S.snd?1:.35;snd.textContent=S.snd?"♪":"×"}
+snd.onclick=()=>{S.snd=!S.snd;save();audio();master.gain.value=S.snd?.5:0;if(!S.snd&&vo){vo.pause();vo=null}sndUI()};sndUI();
+home();
+</script>
+</body>
+</html>
