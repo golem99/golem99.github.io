@@ -82,6 +82,28 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .wk em{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.95rem;pointer-events:none}
 @media (max-height:520px){.talk{min-height:84px}.talk .ture{width:72px;height:72px}#task{min-height:50px}#pad{width:96px;height:96px}}
 #star{font-size:3rem;animation:hop .6s}
+/* notinmatning */
+.adult{align-self:center;margin-top:auto;color:var(--soft);font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:999px;opacity:.7;user-select:none;-webkit-user-select:none;touch-action:none}
+.adult.hold{opacity:1;box-shadow:inset 0 0 0 2px var(--red)}
+.les.song .num{background:var(--red)}
+#editor{overflow:auto}
+#editor .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#editor label{font-weight:800;font-size:.9rem;color:var(--soft)}
+#editor input[type=text],#editor input[type=number]{font:inherit;font-weight:700;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#editor input[type=text]{flex:1;min-width:160px}
+#editor input[type=number]{width:80px}
+.chip{font:inherit;font-weight:800;font-size:.9rem;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);background:var(--card)}
+.chip.on{background:var(--ink);color:var(--paper);box-shadow:none}
+#notes{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;max-height:22vh;overflow:auto;padding:8px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+#notes span{font-weight:800;font-size:.85rem;padding:3px 7px;border-radius:8px;background:var(--paper);cursor:pointer;white-space:nowrap}
+#notes span.sel{background:var(--gold);color:#24211d}
+#notes span.rest{opacity:.55}
+#notes i{width:2px;background:var(--red);border-radius:2px;margin:0 3px}
+#kb2{position:relative;height:clamp(130px,26vh,210px);display:flex;border-radius:0 0 12px 12px;box-shadow:0 0 0 3px var(--bkey),0 -8px 0 var(--red);margin-top:12px;touch-action:none;user-select:none}
+#kb2 .wk b{font-size:.8rem}
+#code{width:100%;min-height:70px;font:12px/1.3 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px;display:none}
+#emsg{font-weight:800;color:var(--green);min-height:1.3em}
+
 #vinbox{position:fixed;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center}
 #vinbox.on{display:flex}
 #vin{width:100%;height:100%;object-fit:contain}
@@ -97,9 +119,41 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <div class="ttl"><h1><img src="img/title.webp" alt="Tures musikskola"></h1><p>Piano och trummor med hackspetten Ture Takt</p></div>
   </header>
   <div id="list"></div>
+  <div class="adult" id="adult">Håll inne här i två sekunder för att lägga in noter</div>
 </section>
 
 <div id="vinbox"><video id="vin" playsinline preload="none" src="video/ture-vignette.mp4"></video><button id="vinSkip">Hoppa över</button></div>
+
+<section id="editor" class="view">
+  <div class="top">
+    <button class="ic" id="eback" aria-label="Tillbaka">←</button>
+    <h2>Lägg in en låt</h2>
+  </div>
+  <div class="row" id="esongs"></div>
+  <div class="row"><label for="ename">Namn</label><input type="text" id="ename" placeholder="Låtens namn"><label for="ebpm">Tempo</label><input type="number" id="ebpm" min="30" max="220" step="2" value="90"><label>slag per minut</label></div>
+  <div class="row" id="edur"></div>
+  <div class="row" id="efing"></div>
+  <div class="row">
+    <button class="chip" id="erest">Paus</button>
+    <button class="chip" id="ephrase">Bit slut |</button>
+    <button class="chip" id="eundo">Ångra</button>
+    <button class="chip" id="edel">Ta bort markerad</button>
+    <button class="chip" id="eplay">▶ Spela upp</button>
+    <button class="chip" id="eoctdn">◀ Oktav</button>
+    <button class="chip" id="eoctup">Oktav ▶</button>
+  </div>
+  <div id="notes"></div>
+  <div id="kb2"></div>
+  <div class="row">
+    <button class="chip" id="emidi">Läs in MIDI-fil</button><input type="file" id="emidifile" accept=".mid,.midi,audio/midi" hidden>
+    <button class="chip" id="eexport">Kopiera som kod</button>
+    <button class="chip" id="eimport">Läs in kod</button>
+    <button class="chip" id="eclear">Töm låten</button>
+    <span id="emsg"></span>
+  </div>
+  <div class="row" id="etracks"></div>
+  <textarea id="code" spellcheck="false"></textarea>
+</section>
 
 <section id="play" class="view">
   <div class="top">
@@ -194,7 +248,7 @@ const RB={
 const $=s=>document.querySelector(s);
 const PC={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,H:11};
 const NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
-const LO=60,HI=76;
+let LO=60,HI=76;
 function midi(n){const m=n.match(/^([A-H]#?)(\d)$/);return 12*(+m[2]+1)+PC[m[1]]}
 function parse(s){return s.trim().split(/\s+/).map(x=>{const[a,b]=x.split(":");return{m:midi(a),d:b?+b:1}})}
 const KEY="musik.v1";
@@ -214,19 +268,20 @@ let vo=null;
 function voice(id){return new Promise(r=>{if(vo){vo.pause();vo=null}if(!VOICE.has(id)||!S.snd)return r(false);vo=new Audio("voice/"+id+".mp3");vo.onended=()=>r(true);vo.onerror=()=>r(false);vo.play().catch(()=>r(false))})}
 
 /* ---------- Klaviatur ---------- */
-const kb=$("#kb"),keys={};
-(function build(){let wi=0;const whites=[];for(let m=LO;m<=HI;m++)if(!NAMES[m%12].includes("#"))whites.push(m);
+const kb=$("#kb");let keys={};
+function makeKb(box,lo,hi,fn){box.innerHTML="";const map={};let wi=0;const whites=[];for(let m=lo;m<=hi;m++)if(!NAMES[m%12].includes("#"))whites.push(m);
  const w=100/whites.length;
- for(let m=LO;m<=HI;m++){const n=NAMES[m%12],el=document.createElement("button");el.dataset.m=m;keys[m]=el;
+ for(let m=lo;m<=hi;m++){const n=NAMES[m%12],el=document.createElement("button");el.dataset.m=m;map[m]=el;
   if(n.includes("#")){el.className="bk";el.style.width=w*.62+"%";el.style.left=(wi*w-w*.31)+"%"}
-  else{el.className="wk";el.innerHTML="<em></em><b></b>";wi++}
-  el.setAttribute("aria-label",n);kb.appendChild(el)}
- kb.addEventListener("pointerdown",e=>{const el=e.target.closest("[data-m]");if(!el)return;e.preventDefault();press(+el.dataset.m)});
-})();
+  else{el.className="wk";el.innerHTML='<em style="display:none"></em><b></b>';wi++}
+  el.setAttribute("aria-label",n+Math.floor(m/12-1));box.appendChild(el)}
+ box.onpointerdown=e=>{const el=e.target.closest("[data-m]");if(!el)return;e.preventDefault();fn(+el.dataset.m)};return map}
+function setRange(lo,hi){if(lo===LO&&hi===HI&&Object.keys(keys).length)return;LO=lo;HI=hi;keys=makeKb(kb,lo,hi,press)}
+setRange(60,76);
 let onKey=null;
 function press(m){tone(m);const el=keys[m];el.classList.add("down");setTimeout(()=>el.classList.remove("down"),160);if(onKey)onKey(m)}
 function light(m,ms){const el=keys[m];if(!el)return;el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),ms)}
-function hint(m){for(const k in keys)keys[k].classList.toggle("hint",+k===m)}
+function hint(m,f){for(const k in keys){const on=+k===m;keys[k].classList.toggle("hint",on);if(f!==undefined&&keys[k].className.startsWith("wk")){const em=keys[k].querySelector("em");em.textContent=on&&f?f:"";em.style.display=on&&f?"grid":"none"}}}
 function dress(names,fingers){for(let m=LO;m<=HI;m++){const el=keys[m];if(el.className.startsWith("bk"))continue;const n=NAMES[m%12];
   el.querySelector("b").textContent=names.includes(n)?n:"";
   const f=fingers&&m>=60&&m<60+[0,2,4,5,7][fingers-1]+1?[1,0,2,0,3,4,0,5][m-60]:0;const em=el.querySelector("em");em.textContent=f||"";em.style.display=f?"grid":"none"}}
@@ -239,28 +294,49 @@ async function praise(t){await Promise.all([rb("right"),sleep(1100,t)]);return t
 function dots(n){count.innerHTML="";for(let i=0;i<n;i++)count.appendChild(document.createElement("i"))}
 function dot(i){[...count.children].forEach((d,k)=>d.classList.toggle("on",k<i))}
 function button(txt,fn,cls){const b=document.createElement("button");b.className="btn "+(cls||"");b.textContent=txt;b.onclick=fn;bar.appendChild(b);return b}
-async function playSeq(seq,t,beat=560){for(const n of seq){if(t!==tk)return false;tone(n.m,Math.max(.9,n.d*beat/1000+.5));light(n.m,n.d*beat*.8);if(!await sleep(n.d*beat,t))return false}return true}
+async function playSeq(seq,t,beat=560){for(const n of seq){if(t!==tk)return false;if(n.m!=null){tone(n.m,Math.max(.9,n.d*beat/1000+.5));light(n.m,n.d*beat*.8)}if(!await sleep(n.d*beat,t))return false}return true}
 async function knocks(pat,t,beat=620){for(const d of pat){if(t!==tk)return false;knock();pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);if(!await sleep(d*beat,t))return false}return true}
 
 let L=null,si=0;
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id))}
 function home(){tk++;if(vinDone)vinDone();onKey=null;stopMic();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
  LESSONS.forEach((l,i)=>{const ready=VOICE.has(l.steps[0].v),b=document.createElement("button");b.className="les"+(S.done[l.id]?" done":"")+(!ready||(i>0&&!S.done[LESSONS[i-1].id])?" lock":"");
-  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":l.id}</span><span><b>${l.title}</b><small>${ready?l.sub:"Kommer snart"}</small></span>`;b.onclick=()=>openLesson(i);list.appendChild(b)});
+  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":l.id}</span><span><b>${l.title}</b><small>${ready?l.sub:"Kommer snart"}</small></span>`;b.onclick=()=>openLesson(l);list.appendChild(b)});
+ SONGS.forEach((sg,k)=>{if(!sg.notes||!sg.notes.some(n=>n.m!=null))return;const l=songLesson(sg,k),pos=(S.songPos||{})[l.id]||0,b=document.createElement("button");
+  b.className="les song"+(S.done[l.id]?" done":"");
+  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":"♪"}</span><span><b>${esc(sg.name||"Pappas låt")}</b><small>${pos?`Fortsätt: steg ${pos+1} av ${l.steps.length}`:(l.phr>1?`Lär dig låten bit för bit, ${l.phr} bitar`:"Lär dig låten")}</small></span>`;b.onclick=()=>openLesson(l);list.appendChild(b)});
  show("home")}
-function openLesson(i){audio();L=LESSONS[i];si=0;$("#ltitle").textContent=L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
+function openLesson(l){audio();L=l;si=L.song?((S.songPos||{})[L.id]||0):0;if(si>=L.steps.length)si=0;$("#ltitle").textContent=L.song?L.title:L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
 let vinDone=null;
 function vignette(){const box=$("#vinbox"),v=$("#vin");const t=++tk;return new Promise(r=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();box.classList.remove("on");v.onended=v.onerror=null;vinDone=null;r(t===tk)};vinDone=end;
   box.classList.add("on");v.muted=!S.snd;v.currentTime=0;v.onended=end;v.onerror=end;v.play().catch(()=>{v.muted=true;v.play().catch(end)})})}
 $("#vinSkip").onclick=()=>{if(vinDone)vinDone()};
-function next(){si++;if(si>=L.steps.length){S.done[L.id]=true;S.plays[L.id]=(S.plays[L.id]||0)+1;save();home()}else run()}
+function next(){si++;if(si>=L.steps.length){S.done[L.id]=true;S.plays[L.id]=(S.plays[L.id]||0)+1;if(L.song&&S.songPos)delete S.songPos[L.id];save();home()}else run()}
 function run(){const t=++tk,s=L.steps[si];onKey=null;stopMic();hint(-1);bar.innerHTML="";status.textContent="";lyric.textContent=s.lyric||"";count.innerHTML="";pad.style.display="none";react.textContent="";
  [...$("#dots").children].forEach((d,k)=>d.classList.toggle("on",k<=si));
  const v=$("#tvid"),src="video/ture-"+(si%4+1)+".mp4";if(!v.src.endsWith(src)){v.src=src;v.play().catch(()=>{})}
- dress(s.names||L.names,s.fingers);say.textContent=s.text;const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
+ const rg=s.range||L.range||[60,76];setRange(rg[0],rg[1]);
+ if(L.song){S.songPos=S.songPos||{};S.songPos[L.id]=si;save()}
+ dress(s.names||L.names||[],s.fingers);say.textContent=s.text;const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
 
 const STEP={
+ async sfollow(s,t,spoken){const seq=s.notes.filter(n=>n.m!=null);let i=0;dots(Math.min(seq.length,16));
+  const show=()=>s.blind?hint(-1,""):hint(seq[i].m,seq[i].f||"");show();
+  status.textContent=s.blind?"Spela låten. Fastnar du visar jag nästa tangent.":"Spela tangenten som lyser";
+  onKey=m=>{if(i>=seq.length)return;if(m!==seq[i].m){buzz();hint(seq[i].m,seq[i].f||"");return}i++;dot(Math.round(i/seq.length*count.children.length));
+   if(i>=seq.length){onKey=null;hint(-1,"");praise(t).then(ok=>{if(ok)next()})}else show()}},
+ async secho(s,t,spoken){await spoken;const seq=s.notes.filter(n=>n.m!=null);dots(1);let done=false;
+  while(!done){if(t!==tk)return;onKey=null;hint(-1,"");status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(s.notes,t,s.beat))return;
+   status.textContent="Din tur!";let i=0,err=0;
+   const res=await new Promise(r=>{onKey=m=>{if(i>=seq.length)return;if(m===seq[i].m){i++;hint(-1,"");if(i>=seq.length){onKey=null;r(true)}else if(err>=2)hint(seq[i].m,seq[i].f||"")}else{err++;buzz();if(err>=2)hint(seq[i].m,seq[i].f||"");if(err>=6)r(false)}};
+    const again=button("Lyssna igen",()=>r(null),"ghost");again.dataset.tmp=1});
+   bar.querySelectorAll("[data-tmp]").forEach(b=>b.remove());if(t!==tk)return;
+   if(res){done=true;dot(1);if(!await praise(t))return}else if(res===false){rb("wrong");if(!await sleep(900,t))return}}
+  onKey=null;status.textContent="";next()},
  async say(s,t,spoken){const go=button(si===L.steps.length-1?"Klar!":"Vidare",next);
+  if(s.notes){go.disabled=true;const again=button("Lyssna igen",()=>demo(),"ghost");again.disabled=true;
+   const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";if(!await playSeq(s.notes,t,s.beat))return;status.textContent="";again.disabled=false;go.disabled=false};
+   await spoken;if(t!==tk)return;await sleep(400,t);demo();return}
   if(s.demo||s.knock){go.disabled=true;const again=button("Lyssna igen",()=>demo(),"ghost");again.disabled=true;
    if(s.knock)pad.style.display="block";
    const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";const ok=s.demo?await playSeq(parse(s.demo),t):await knocks(s.knock,t);if(!ok)return;status.textContent="";again.disabled=false;go.disabled=false};
@@ -313,6 +389,112 @@ function pitch(buf,sr){const n=buf.length,h=n>>1;let rms=0;for(let i=0;i<n;i++)r
  const c=new Float32Array(h);for(let l=0;l<h;l+=1){let s=0;for(let i=0;i<h;i+=2)s+=buf[i]*buf[i+l];c[l]=s}
  let d=0;while(d<h-1&&c[d]>c[d+1])d++;let mx=-1,mp=-1;for(let i=d;i<h-1;i++)if(c[i]>mx){mx=c[i];mp=i}
  if(mp<=0||mx/c[0]<.5)return[0,rms];const x=c[mp-1],y=c[mp],z=c[mp+1],den=x-2*y+z,sh=den?(x-z)/(2*den):0;const f=sr/(mp+sh);return f>60&&f<2200?[f,rms]:[0,rms]}
+
+/* ---------- Låtar som läggs in för hand (sparas bara på den här datorn) ---------- */
+const SKEY="musik.songs.v1";
+let SONGS=[];try{SONGS=JSON.parse(localStorage.getItem(SKEY)||"[]")}catch(e){SONGS=[]}
+if(!Array.isArray(SONGS))SONGS=[];
+function saveSongs(){try{localStorage.setItem(SKEY,JSON.stringify(SONGS))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function nname(m){return m==null?"paus":NAMES[m%12]+Math.floor(m/12-1)}
+function phrasesOf(notes){const out=[];let cur=[];notes.forEach(n=>{cur.push(n);if(n.end){out.push(cur);cur=[]}});if(cur.length)out.push(cur);
+ if(out.length===1&&out[0].length>12){const a=out[0],r=[];for(let i=0;i<a.length;i+=8)r.push(a.slice(i,i+8));return r}return out}
+function rangeOf(notes){const ms=notes.filter(n=>n.m!=null).map(n=>n.m);let lo=Math.min(...ms),hi=Math.max(...ms);
+ lo-=lo%12;if(hi-lo<16)hi=lo+16;while(NAMES[hi%12].includes("#"))hi++;return[lo,hi]}
+function songLesson(sg,k){const notes=sg.notes,ph=phrasesOf(notes),beat=60000/((sg.bpm||90)*.75),rg=rangeOf(notes),name=sg.name||"låten",steps=[];
+ const names=[...new Set(notes.filter(n=>n.m!=null).map(n=>NAMES[n.m%12]).filter(n=>!n.includes("#")))];
+ steps.push({t:"say",text:`Nu ska vi lära oss ${name}! Vi tar den bit för bit. Först lyssnar vi på hela låten.`,notes,beat});
+ ph.forEach((p,i)=>{
+  steps.push({t:"say",text:`Bit ${i+1} av ${ph.length}. Lyssna noga!`,notes:p,beat});
+  steps.push({t:"sfollow",text:`Spela bit ${i+1}. Tangenterna lyser, och siffran visar vilket finger du ska använda.`,notes:p});
+  steps.push({t:"secho",text:`Nu bit ${i+1} utan lysande tangenter. Jag spelar först, sedan du.`,notes:p,beat});
+  if(i>0)steps.push({t:"sfollow",text:`Nu sätter vi ihop bit ${i} och bit ${i+1}.`,notes:ph[i-1].concat(p)});
+ });
+ steps.push({t:"sfollow",text:"Hela låten, med lysande tangenter!",notes});
+ steps.push({t:"sfollow",text:"Hela låten igen. Nu lyser tangenterna bara om du fastnar.",notes,blind:true});
+ steps.push({t:"mic",self:true,text:"Gå till det riktiga pianot och spela låten. Ta noterna till hjälp om du vill. Tryck på knappen när du har spelat."});
+ steps.push({t:"say",text:`Du kan spela ${name}! Jag är så stolt att fjädrarna står rakt upp. Knack, knack!`});
+ return{id:"song-"+(sg.id||k),song:true,title:name,names,range:rg,steps,phr:ph.length}}
+
+/* ---------- Notinmatning för vuxna ---------- */
+const DURS=[[.25,"Sextondel"],[.5,"Åttondel"],[.75,"Punkt. åttondel"],[1,"Fjärdedel"],[1.5,"Punkt. fjärdedel"],[2,"Halvnot"],[3,"Punkt. halvnot"],[4,"Helnot"]];
+let E={dur:1,fing:0,oct:4,sel:-1,song:null,idx:0};
+function newSong(){SONGS.push({id:Date.now().toString(36),name:"",bpm:90,notes:[]});saveSongs();return SONGS.length-1}
+function edSong(){if(!SONGS.length)newSong();if(!(E.idx>=0&&E.idx<SONGS.length))E.idx=0;return SONGS[E.idx]}
+function emsg(x){$("#emsg").textContent=x||"";if(x)setTimeout(()=>{if($("#emsg").textContent===x)$("#emsg").textContent=""},2500)}
+function edRender(){const sg=E.song;
+ $("#esongs").innerHTML='<label>Låtar</label>'+SONGS.map((x,i)=>`<button class="chip${i===E.idx?" on":""}" data-s="${i}">${esc(x.name||"Namnlös")}</button>`).join("")+'<button class="chip" data-s="new">+ Ny låt</button>';$("#ename").value=sg.name||"";$("#ebpm").value=sg.bpm||90;
+ $("#edur").innerHTML='<label>Längd</label>'+DURS.map(([v,n])=>`<button class="chip${E.dur===v?" on":""}" data-d="${v}">${n}</button>`).join("");
+ $("#efing").innerHTML='<label>Finger</label>'+[0,1,2,3,4,5].map(f=>`<button class="chip${E.fing===f?" on":""}" data-f="${f}">${f||"inget"}</button>`).join("");
+ const nb=$("#notes");nb.innerHTML=sg.notes.length?"":'<small style="color:var(--soft)">Välj längd, tryck sedan på tangenterna i tur och ordning.</small>';
+ sg.notes.forEach((n,i)=>{const sp=document.createElement("span");sp.textContent=nname(n.m)+" "+(DURS.find(d=>d[0]===n.d)||[0,n.d])[1].toLowerCase()+(n.f?" ·"+n.f:"");
+  if(n.m==null)sp.className="rest";if(i===E.sel)sp.classList.add("sel");sp.onclick=()=>{E.sel=E.sel===i?-1:i;if(n.m!=null)tone(n.m,.8);edRender()};nb.appendChild(sp);
+  if(n.end){const bar=document.createElement("i");nb.appendChild(bar)}});
+ nb.scrollTop=nb.scrollHeight;
+ const lo=12*(E.oct+1);ekeys=makeKb($("#kb2"),lo,lo+24,edPress);
+ for(let m=lo;m<=lo+24;m++){const el=ekeys[m];if(el.className==="wk"){const b=el.querySelector("b");b.textContent=NAMES[m%12]==="C"?"C"+(E.oct+Math.floor((m-lo)/12)):""}}}
+let ekeys={};
+function edPress(m){tone(m,1);const el=ekeys[m];if(el){el.classList.add("down");setTimeout(()=>el.classList.remove("down"),160)}
+ const sg=E.song,n={m,d:E.dur};if(E.fing)n.f=E.fing;
+ if(E.sel>=0){const old=sg.notes[E.sel];if(old.end)n.end=true;sg.notes[E.sel]=n;E.sel=-1}else sg.notes.push(n);saveSongs();edRender()}
+function openEditor(){audio();E.song=edSong();E.sel=-1;show("editor");edRender()}
+$("#esongs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;E.idx=b.dataset.s==="new"?newSong():+b.dataset.s;E.song=edSong();E.sel=-1;edRender()};
+$("#edur").onclick=e=>{const b=e.target.closest("[data-d]");if(b){E.dur=+b.dataset.d;edRender()}};
+$("#efing").onclick=e=>{const b=e.target.closest("[data-f]");if(b){E.fing=+b.dataset.f;edRender()}};
+$("#ename").oninput=e=>{E.song.name=e.target.value;saveSongs()};
+$("#ebpm").oninput=e=>{const v=+e.target.value;if(v>=30&&v<=220){E.song.bpm=v;saveSongs()}};
+$("#erest").onclick=()=>{E.song.notes.push({m:null,d:E.dur});saveSongs();edRender()};
+$("#ephrase").onclick=()=>{const ns=E.song.notes,i=E.sel>=0?E.sel:ns.length-1;if(i<0)return;ns[i].end=!ns[i].end;saveSongs();edRender()};
+$("#eundo").onclick=()=>{E.song.notes.pop();E.sel=-1;saveSongs();edRender()};
+$("#edel").onclick=()=>{if(E.sel<0){emsg("Tryck först på en ton i listan");return}E.song.notes.splice(E.sel,1);E.sel=-1;saveSongs();edRender()};
+$("#eoctdn").onclick=()=>{if(E.oct>2){E.oct--;edRender()}};
+$("#eoctup").onclick=()=>{if(E.oct<5){E.oct++;edRender()}};
+let eplaying=false;
+$("#eplay").onclick=async()=>{if(eplaying){eplaying=false;tk++;$("#eplay").textContent="▶ Spela upp";return}
+ eplaying=true;$("#eplay").textContent="■ Stopp";const t=++tk,beat=60000/(E.song.bpm||90);
+ for(const n of E.song.notes){if(!eplaying||t!==tk)break;if(n.m!=null){tone(n.m,Math.max(.9,n.d*beat/1000+.5));const el=ekeys[n.m];if(el){el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),n.d*beat*.8)}}if(!await sleep(n.d*beat,t))break}
+ eplaying=false;$("#eplay").textContent="▶ Spela upp"};
+$("#eexport").onclick=()=>{const c=$("#code");c.style.display="block";c.value=btoa(unescape(encodeURIComponent(JSON.stringify(E.song))));c.select();
+ const ok=()=>emsg("Koden är kopierad. Klistra in den på en annan dator med Läs in kod."),no=()=>emsg("Markera koden och kopiera den");try{navigator.clipboard.writeText(c.value).then(ok,no)}catch(e){no()}};
+$("#eimport").onclick=()=>{const c=$("#code");if(c.style.display!=="block"||!c.value.trim()){c.style.display="block";c.value="";c.focus();emsg("Klistra in koden och tryck på Läs in kod igen");return}
+ try{const sg=JSON.parse(decodeURIComponent(escape(atob(c.value.trim()))));if(!Array.isArray(sg.notes))throw 0;SONGS[E.idx]=Object.assign({id:Date.now().toString(36)},sg);E.song=SONGS[E.idx];saveSongs();c.style.display="none";edRender();emsg("Låten är inläst")}catch(e){emsg("Koden gick inte att läsa")}};
+let clearArm=0;
+$("#eclear").onclick=()=>{if(Date.now()-clearArm>3000){clearArm=Date.now();emsg("Tryck en gång till för att tömma låten");return}E.song.notes=[];E.sel=-1;saveSongs();edRender();emsg("Låten är tömd")};
+
+/* MIDI: läser en vanlig MIDI-fil i webbläsaren och gör om ett spår till en enstämmig melodi */
+function readMidi(buf){const d=new DataView(buf);let p=0;const str=n=>{let x="";for(let i=0;i<n;i++)x+=String.fromCharCode(d.getUint8(p+i));p+=n;return x};
+ const u32=()=>{const v=d.getUint32(p);p+=4;return v},u16=()=>{const v=d.getUint16(p);p+=2;return v};
+ if(str(4)!=="MThd")throw new Error("Inte en MIDI-fil");const hl=u32(),fmt=u16(),nt=u16(),div=u16();p=14+hl-6;
+ if(div&0x8000)throw new Error("Okänd tidsindelning");let tempo=500000;const tracks=[];
+ for(let k=0;k<nt&&p<d.byteLength;k++){if(str(4)!=="MTrk"){break}const len=u32(),end=p+len;let t=0,rs=0,name="";const on={},notes=[];
+  const vlq=()=>{let v=0,b;do{b=d.getUint8(p++);v=(v<<7)|(b&127)}while(b&128);return v};
+  while(p<end){t+=vlq();let st=d.getUint8(p);if(st<128)st=rs;else p++;
+   if(st===0xFF){const ty=d.getUint8(p++),l=vlq();if(ty===0x51&&tempo===500000)tempo=(d.getUint8(p)<<16)|(d.getUint8(p+1)<<8)|d.getUint8(p+2);
+    if(ty===3){let x="";for(let i=0;i<l;i++)x+=String.fromCharCode(d.getUint8(p+i));name=x}p+=l;continue}
+   if(st===0xF0||st===0xF7){p+=vlq();continue}
+   rs=st;const ty=st>>4,a=d.getUint8(p++),b=(ty===0xC||ty===0xD)?0:d.getUint8(p++);
+   if(ty===9&&b>0){on[a]=t}else if(ty===8||(ty===9&&b===0)){if(on[a]!=null){notes.push({m:a,s:on[a]/div,e:t/div});delete on[a]}}}
+  p=end;if(notes.length)tracks.push({name,notes:notes.sort((x,y)=>x.s-y.s||y.m-x.m)})}
+ return{bpm:Math.round(60e6/tempo),tracks}}
+function trackToMelody(tr){const q=x=>Math.round(x*4)/4,out=[];let t=0;
+ const top=[];tr.notes.forEach(n=>{const s=q(n.s);if(top.length&&q(top[top.length-1].s)===s)return;top.push(n)});
+ top.forEach((n,i)=>{const s=q(n.s),nx=top[i+1]?q(top[i+1].s):q(n.e);let e=Math.min(Math.max(q(n.e),s+.25),nx);
+  if(s>t+.01){const r=s-t;if(r>=.25)out.push({m:null,d:r})}out.push({m:n.m,d:Math.max(.25,e-s)});t=Math.max(t,s)+Math.max(.25,e-s);if(nx>t+.01&&i<top.length-1){}});
+ let cnt=0;out.forEach((n,i)=>{cnt+=n.m!=null?1:0;const nxt=out[i+1];if((nxt&&nxt.m==null&&nxt.d>=.5&&cnt>=3)||cnt>=10){n.end=true;cnt=0}});
+ return out}
+$("#emidi").onclick=()=>$("#emidifile").click();
+$("#emidifile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const mid=readMidi(await f.arrayBuffer());if(!mid.tracks.length)throw new Error("Inga toner i filen");
+  const box=$("#etracks");box.innerHTML='<label>Vilket spår är melodin?</label>';
+  mid.tracks.forEach((tr,i)=>{const avg=tr.notes.reduce((a,n)=>a+n.m,0)/tr.notes.length,b=document.createElement("button");b.className="chip";
+   b.textContent=`Spår ${i+1}${tr.name?" ("+tr.name+")":""}: ${tr.notes.length} toner, ${avg>=60?"ljust, troligen höger hand":"mörkt, troligen vänster hand"}`;
+   b.onclick=()=>{E.song.notes=trackToMelody(tr);E.song.bpm=Math.min(220,Math.max(30,mid.bpm));if(!E.song.name)E.song.name=f.name.replace(/\.midi?$/i,"").replace(/[-_]+/g," ");
+    E.sel=-1;saveSongs();box.innerHTML="";edRender();emsg("Melodin är inläst. Lyssna med Spela upp och rätta det som behövs.")};box.appendChild(b)})}
+ catch(err){emsg("Filen gick inte att läsa: "+err.message)}};
+$("#eback").onclick=()=>{eplaying=false;home()};
+(function(){const a=$("#adult");let tm;const up=()=>{clearTimeout(tm);a.classList.remove("hold")};
+ a.addEventListener("pointerdown",e=>{e.preventDefault();a.classList.add("hold");tm=setTimeout(()=>{a.classList.remove("hold");openEditor()},2000)});
+ a.addEventListener("pointerup",up);a.addEventListener("pointerleave",up);a.addEventListener("pointercancel",up)})();
 
 /* ---------- Knappar ---------- */
 $("#back").onclick=home;
