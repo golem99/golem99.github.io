@@ -211,10 +211,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-width:700px){.extras{grid-template-columns:1fr}}
 #tree,#map{background:var(--bg);height:100%}
 .treewrap{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 18px 14px;max-width:1500px;width:100%;margin:0 auto;min-height:0}
-.branch{display:flex;align-items:center;overflow-x:auto;padding:8px 4px;flex:1;min-height:0}
-.gen{display:flex;flex-direction:column;gap:10px;align-items:center;flex:none}
-.twig{flex:1;min-width:86px;text-align:center;font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.15;color:var(--muted);
-  padding:0 6px 8px;border-bottom:5px solid var(--brass);margin:0 2px 30px;border-radius:0 0 12px 12px}
+.branch{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.treebox{position:relative;width:min(100%,calc((100dvh - 236px)*1.6));aspect-ratio:1.6;flex:none}
+.treebox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.treebox .leaf{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border-radius:50%;width:auto}
+.treebox .leaf img,.treebox .leaf .q{width:clamp(46px,9.6vh,84px);height:clamp(46px,9.6vh,84px);border-width:4px;box-shadow:0 3px 10px #0004}
+.treebox .leaf b{margin-top:-10px;padding:1px 9px;border-radius:10px;background:var(--panel);box-shadow:0 1px 4px #0003;font-size:clamp(.8rem,1.9vh,1.05rem);white-space:nowrap}
+.treebox .leaf.lock b{font-size:.75rem}
+.treebox .leaf.on img{border-color:var(--brass);box-shadow:0 0 0 5px #fff8,0 3px 10px #0004}
 .leaf{display:flex;flex-direction:column;align-items:center;gap:3px;width:118px;padding:4px;border-radius:10px}
 .leaf img,.leaf .q{width:clamp(64px,13.5vh,100px);height:clamp(64px,13.5vh,100px);border-radius:50%;object-fit:cover;border:4px solid var(--ochre);background:var(--panel)}
 .leaf .q{display:grid;place-items:center;border-style:dashed;border-color:var(--line);font-family:var(--serif);font-size:2.2rem;color:var(--muted)}
@@ -234,13 +238,39 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .chips button,.chips .chip{padding:8px 16px;border-radius:20px;font-weight:700;background:var(--night);color:#f3e6c9;font-size:1rem}
 .chips button.on{background:var(--ochre);color:var(--night2);box-shadow:0 0 0 3px var(--night)}
 .chips .got{background:#4d8a35;text-decoration:line-through}
-.mapbox{position:relative;width:min(100%,calc((100dvh - 236px)*1600/899));aspect-ratio:1600/899;margin:0 auto;border-radius:8px;overflow:hidden;background:#cdb48a;flex:none}
-.mapbox img,.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mapbox svg{pointer-events:none}
-.pl{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
-.pl i{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--night);box-shadow:0 1px 6px #0008}
-.pl span{position:absolute;left:50%;top:100%;transform:translate(-50%,-6px);white-space:nowrap;font-family:var(--serif);font-weight:800;font-size:clamp(.85rem,1.5vw,1.15rem);
-  color:#2b1d12;background:#f3e3bfe6;padding:1px 8px;border-radius:3px;pointer-events:none}
+.mapstage{position:relative;flex:1;min-height:0;container-type:size;overflow:hidden;background:#cdb48a}
+.mapbox{position:absolute;inset:0;margin:auto;width:min(100cqw,100cqh*1600/899);aspect-ratio:1600/899;overflow:hidden}
+.mapzoom{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.2,1);--s:1}
+.mapzoom img,.mapzoom svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapzoom svg{pointer-events:none}
+.pl{position:absolute;transform:translate(-50%,-50%) scale(calc(1/var(--s)));transition:transform .9s cubic-bezier(.45,0,.2,1);width:54px;height:54px;border-radius:50%;display:grid;place-items:center}
+.pl i{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--night);box-shadow:0 1px 8px #0009}
+.pl:hover i{background:var(--ochre)}
+.pl span{position:absolute;left:50%;top:100%;transform:translate(-50%,-8px);white-space:nowrap;font-family:var(--serif);font-weight:800;font-size:clamp(1rem,2vw,1.35rem);
+  color:#2b1d12;background:#f3e3bff0;padding:2px 10px;border-radius:4px;pointer-events:none;box-shadow:0 1px 6px #0005}
+.pl.sel i{background:var(--ochre);transform:scale(1.3)}
+.pl.shake{animation:plshake2 .4s}
+@keyframes plshake2{25%{margin-left:-6px}75%{margin-left:6px}}
+.mapcard{position:absolute;right:16px;top:16px;max-height:calc(100% - 32px);width:min(380px,40%);background:var(--panel);border-radius:8px;box-shadow:0 6px 30px #0007;
+  padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;border-left:8px solid var(--brass)}
+.mapcard.low{top:auto;bottom:16px}
+.mapzoombtn .btn{background:var(--panel);box-shadow:0 3px 12px #0005}
+.mapcard #mapInfo{display:flex;flex-direction:column;gap:8px}
+.mapcard h3{font-family:var(--serif);font-size:1.6rem;margin:0;line-height:1.15}
+.mapcard p{margin:0}
+.mapcard .qbtns:empty{display:none}
+.evs{display:grid;grid-template-columns:1fr;gap:10px}
+.ev{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;text-align:left;padding:6px;border-radius:6px;background:var(--bg);font:inherit;color:inherit}
+.ev:hover{box-shadow:inset 0 0 0 2px var(--brass)}
+.ev img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block}
+.ev small{display:block;font-weight:700;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.mapzoombtn{position:absolute;left:16px;top:16px;display:none}
+.mapzoombtn.on{display:block}
+.lightbox{position:fixed;inset:0;z-index:50;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:6px}
+.lightbox p{color:#f3e6c9;font-family:var(--serif);font-size:1.3rem;margin:0;text-align:center}
+#map .rchips{position:absolute;left:16px;bottom:14px;justify-content:flex-start;max-width:calc(100% - 32px)}
 .pl.hide span{display:none}
 .pl.hit i{background:#8fd06e;border-color:#2f6a1c}
 .pl.pulse i{animation:pulse 1s ease-in-out 3}
@@ -364,13 +394,14 @@ dialog p,dialog li{font-size:.95rem}
     <h2>Kartan</h2>
   </div>
   <div class="stripe"></div>
-  <div class="treewrap">
-    <div class="mapbox" id="mapbox"><img src="img/map-journeys.webp" alt="Karta över länderna i berättelserna">
-      <svg viewBox="0 0 1100 618" id="mapsvg" aria-hidden="true"></svg></div>
+  <div class="mapstage" id="mapstage">
+    <div class="mapbox"><div class="mapzoom" id="mapbox"><img src="img/map-journeys.webp" alt="Karta över länderna i berättelserna">
+      <svg viewBox="0 0 1100 618" id="mapsvg" aria-hidden="true"></svg></div></div>
     <div class="rchips" id="rchips"></div>
-    <div class="treeinfo" id="mapInfo" aria-live="polite"></div>
-    <div class="qbtns" id="mapBtns" style="justify-content:center"></div>
+    <div class="mapcard" id="mapCard"><div id="mapInfo" aria-live="polite"></div><div class="qbtns" id="mapBtns"></div></div>
+    <div class="mapzoombtn" id="mapOut"><button class="btn alt" type="button">Zooma ut</button></div>
   </div>
+  <div class="lightbox" id="lightbox"><img alt=""><p></p></div>
 </section>
 
 <dialog id="bag">
@@ -1317,14 +1348,34 @@ function treeInfo(p,open){
    :open?`<img class="face" src="img/${p[2]}.webp" alt=""><div><b>${p[1]}</b><p>${p[4]}</p></div>`
    :`<span class="mark">Den här grenen växer fram när du har lyssnat på kapitel ${p[3]+7}.</span>`;
 }
+// Var varje person sitter i trädet: x och y i procent, och var grenen börjar på stammen (svg 1600 × 1000)
+const TPOS={abraham:[38,87,[800,930]],sara:[62,87,[800,930]],isak:[37,66,[800,720]],rebecka:[63,66,[800,720]],
+ esau:[24,47,[800,540]],jakob:[50,47,null],josef:[35,28,[800,350]],broderna:[65,28,[800,350]],
+ miriam:[27,10,[800,230]],aron:[50,7,null],mose:[73,10,[800,230]]};
+const TCAP=[[50,97,"Abraham och Sara, där allt börjar",3],[50,76.5,"Isak, och hans fru Rebecka",3],[37,57.5,"tvillingarna",4],[50,38.5,"Jakobs söner",5],[50,19,"många år senare: Israels folk",6]];
 function drawTree(){
   const B=$("#branch");B.innerHTML="";
-  TREE.forEach(g=>{
-    if(g.link){const t=document.createElement("div");t.className="twig";t.textContent=g.p.some(p=>opened(p[3]))?g.link:"";B.appendChild(t)}
-    const d=document.createElement("div");d.className="gen";
-    g.p.forEach(p=>{
+  const box=document.createElement("div");box.className="treebox";B.appendChild(box);
+  const all=TREE.flatMap(g=>g.p), L=id=>{const p=all.find(x=>x[0]===id);return opened(p[3])};
+  const X=v=>v*16, Y=v=>v*10;
+  const br=(id,w)=>{const [x,y,from]=TPOS[id];if(!from)return"";const fx=from[0],fy=from[1],tx=X(x),ty=Y(y);
+    const cx=fx+(tx-fx)*.55, cy=fy-(fy-ty)*.15-30;
+    return `<path d="M${fx} ${fy}Q${cx} ${cy} ${tx} ${ty}" fill="none" stroke="#6b4426" stroke-width="${w}" stroke-linecap="round" opacity="${L(id)?1:.3}"/>`};
+  const blob=(x,y,r,c,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
+  let svg=`<svg viewBox="0 0 1600 1000" aria-hidden="true">
+   <ellipse cx="800" cy="985" rx="560" ry="34" fill="#a7b86e" opacity=".45"/>
+   ${[[1000,500,300,"#7fa45a",.28],[600,520,290,"#7fa45a",.28],[800,330,340,"#8fb565",.3],[470,170,230,"#8fb565",.3],[1130,170,230,"#8fb565",.3],[800,110,260,"#9cc26f",.3]].map(a=>blob(...a)).join("")}
+   <path d="M700 1000C760 960 772 900 772 820V80h56v740c0 80 12 140 72 180z" fill="#7a4f2c"/>
+   <path d="M790 980V90" stroke="#5b3a1f" stroke-width="5" opacity=".5"/>
+   <path d="M772 980C700 975 640 990 590 996M828 980C900 975 960 990 1010 996" stroke="#6b4426" stroke-width="14" fill="none" stroke-linecap="round"/>
+   ${br("abraham",20)}${br("sara",20)}${br("isak",18)}${br("rebecka",18)}${br("esau",16)}${br("josef",14)}${br("broderna",14)}${br("miriam",11)}${br("mose",11)}
+   ${TCAP.map(c=>opened(c[3])?`<text x="${X(c[0])}" y="${Y(c[1])}" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="25" fill="#5b4632" stroke="#f3e6c9" stroke-width="7" paint-order="stroke">${c[2]}</text>`:"").join("")}
+  </svg>`;
+  box.innerHTML=svg;
+  TREE.forEach(g=>g.p.forEach(p=>{
       const open=opened(p[3]), hid=TP&&TP.left.includes(p[0]);
       const b=document.createElement("button");b.type="button";b.className="leaf"+(open?"":" lock")+(TP&&open&&!hid?" hit":"");
+      b.style.left=TPOS[p[0]][0]+"%";b.style.top=TPOS[p[0]][1]+"%";
       b.innerHTML=(open?`<img src="img/${p[2]}.webp" alt="">`:`<span class="q">?</span>`)+`<b>${open?(hid?"?":p[1]):"Kapitel "+(p[3]+7)}</b>`;
       b.setAttribute("aria-label",open&&!hid?p[1]:open?"Okänd person":"Låst gren");
       b.onclick=()=>{
@@ -1336,8 +1387,7 @@ function drawTree(){
             clip(...say("right"));extraDone("#trBtns",treePractice)}}
         else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(!TP.told){TP.told=1;clip(...say("wrong"))}}
       };
-      d.appendChild(b)});
-    B.appendChild(d)});
+      box.appendChild(b)}));
 }
 function treeChips(){
   const C=$("#trChips");C.innerHTML="";
@@ -1357,72 +1407,103 @@ $("#trBack").onclick=leaveExtra;
 
 // ---------- Kartan ----------
 // Platser i procent av kartbilden, vägar i kartans koordinater (1100 × 618)
-const PLACES={babylon:["Babylon",81.8,40.5],haran:["Haran",58.2,12.5],kanaan:["Kanaan",45.9,46.9],egypten:["Egypten",24.6,58],nilen:["Nilen",24.4,72.5],hav:["Röda havet",32,63.4],berg:["Berget",38.6,77.7]};
+const PLACES={babylon:["Babylon",81.8,40.5],haran:["Haran",58.2,12.5],kanaan:["Kanaan",45.9,46.9],egypten:["Egypten",24.6,58],nilen:["Nilen",24.4,72.5],hav:["Röda havet",32,63.4],berg:["Berget Sinai",38.6,77.7]};
 const ROUTES=[
- [3,"#c4571b","Abraham","Abraham och Sara reste från Babylon till Kanaan, det förlovade landet.","M900 250C840 200 760 130 645 80S540 200 508 285",["babylon","kanaan"]],
+ [3,"#c4571b","Abraham","Abraham och Sara reste från Babylon, via Haran, till Kanaan, det förlovade landet.","M900 250C840 200 760 130 645 80S540 200 508 285",["babylon","haran","kanaan"]],
  [4,"#3f6b2a","Jakob","Jakob flydde från Kanaan till släktingar långt borta, i Haran. Tjugo år senare kom han hem igen.","M520 286C560 220 600 140 652 90",["kanaan","haran"]],
  [5,"#8a4f9e","Josef","Karavanen förde Josef från Kanaan till Egypten. Senare flyttade hela familjen dit.","M498 298C450 330 390 348 345 342S298 346 276 350",["kanaan","egypten"]],
  [6,"#1d6f78","Mose","Mose ledde Israels folk ut ur Egypten, genom Röda havet och öknen, förbi berget där han fick budorden, mot Kanaan. Vandringen tog fyrtio år.","M278 362C300 380 330 388 352 392C380 420 405 450 425 480C470 470 525 425 542 362C546 336 536 316 522 302",["egypten","nilen","hav","berg","kanaan"]]
 ];
-const MAPQ=[[3,"Var föddes Abraham?","babylon"],[3,"Var låg det förlovade landet, dit Abraham och Sara kom?","kanaan"],[4,"Var bodde tvillingarna Jakob och Esau?","kanaan"],
+// Vad som hände på varje plats: [lektion, bild, text]
+const EVENTS={
+ babylon:[[3,"10-home-babylon","Abraham och Sara bodde i den stora staden Babylon."],[3,"10-journey","Abraham lämnade sitt hem och gav sig av."]],
+ haran:[[4,"11-jakob-flees","Jakob flydde från Esau, till sin morbror i Haran."],[4,"11-angel-dream","På vägen drömde Jakob om en stege upp till himlen."]],
+ kanaan:[[3,"10-canaan","Abraham och Sara kom fram till Kanaan, det förlovade landet."],[3,"10-stars-sand","Abraham fick löftet om lika många barn som stjärnor."],[3,"10-isaac-born","Sara fick sonen Isak."],
+  [4,"11-twins","Tvillingarna Esau och Jakob föddes."],[4,"11-blessing","Jakob lurade till sig pappas välsignelse."],[4,"11-reunion","Jakob och Esau blev vänner igen."],
+  [5,"12-josef-coat","Josef fick den färggranna dräkten."],[5,"12-well","Bröderna slängde Josef i en brunn."],[5,"12-sold","Josef såldes till köpmän i en karavan."]],
+ egypten:[[5,"12-egypt","Josef kom till Egypten som slav."],[5,"12-josef-pharaoh","Josef tydde faraos drömmar."],[5,"12-reunion","Josef och hans pappa Jakob träffades igen."],
+  [6,"13-slaves","Israels folk blev slavar i Egypten."],[6,"13-prince","Mose växte upp som prins i faraos palats."],[6,"13-plagues","Tio plågor drabbade Egypten."],[6,"13-exodus","Israels folk lämnade Egypten."]],
+ nilen:[[6,"13-basket-nile","Moses mamma gömde korgen i vassen."],[6,"13-princess-finds","Faraos dotter hittade babyn och kallade honom Mose."]],
+ hav:[[6,"13-red-sea","Havet delade sig och folket gick över på torr botten."],[6,"13-safe-shore","Folket var i säkerhet på andra sidan."]],
+ berg:[[6,"13-burning-bush","Vid berget såg Mose busken som brann."],[6,"13-commandments","Uppe på berget fick Mose de tio budorden."]]
+};
+const MAPQ=[[3,"Var bodde Abraham innan han gav sig av?","babylon"],[3,"Var låg det förlovade landet, dit Abraham och Sara kom?","kanaan"],[4,"Var bodde tvillingarna Jakob och Esau?","kanaan"],[4,"Vart flydde Jakob?","haran"],
  [5,"Vart förde karavanen Josef?","egypten"],[6,"Var hittade prinsessan korgen?","nilen"],[6,"Vilket hav delade sig?","hav"],[6,"Var fick Mose de tio budorden?","berg"],[6,"Vart var Israels folk på väg?","kanaan"]];
-let MQ=null, mapSel=0;
+let MQ=null, mapSel=0, mapPlace=null;
+const card=(html,btns="",big)=>{$("#mapInfo").innerHTML=html;$("#mapBtns").innerHTML=btns;$("#mapCard").classList.toggle("low",!big)};
+function zoomTo(k){
+  const z=$("#mapbox");
+  if(!k){z.style.transform="";z.style.setProperty("--s",1);$("#mapOut").classList.remove("on");return}
+  const [,x,y]=PLACES[k], s=2.3, cx=30, cy=50;
+  let tx=cx-x*s, ty=cy-y*s; tx=Math.min(0,Math.max(100-100*s,tx)); ty=Math.min(0,Math.max(100-100*s,ty));
+  z.style.transform=`translate(${tx}%,${ty}%) scale(${s})`; z.style.setProperty("--s",s); $("#mapOut").classList.add("on");
+}
 function openMap(o){
-  force=o&&o.upto||0; extraTask=!!(o&&o.task); MQ=null;
+  force=o&&o.upto||0; extraTask=!!(o&&o.task); MQ=null; mapPlace=null;
   const open=ROUTES.filter(r=>opened(r[0])); mapSel=open.length?open[open.length-1][0]:0;
-  show("map"); drawMap();
-  if(extraTask)mapPractice(o.upto);
-  else mapIdle();
+  show("map"); zoomTo(null); drawMap();
+  if(extraTask)mapPractice(o.upto); else mapIdle();
 }
 function mapIdle(){
+  mapPlace=null; zoomTo(null); drawMap();
   const r=ROUTES.find(x=>x[0]===mapSel);
-  $("#mapInfo").innerHTML=r?`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Kapitel ${r[0]+7}: ${r[2]}</b><p>${r[3]}</p></div>`
-   :`<span class="mark">Lyssna först på kapitel 10, Abrahams resa, så ritar jag in Abrahams resa på kartan.</span>`;
-  $("#mapBtns").innerHTML=r?`<button class="btn" type="button" id="mapPr">Öva på kartan</button>`:"";
+  card(r?`<h3>${r[2]}s resa</h3><p>${r[3]}</p><p class="mark">Tryck på en plats på kartan, så åker vi dit och ser vad som hände där.</p>`
+   :`<p class="mark">Lyssna först på kapitel 10, Abrahams resa, så ritar jag in den första resan på kartan.</p>`,
+   r?`<button class="btn" type="button" id="mapPr">Öva på kartan</button>`:"");
   if(r)$("#mapPr").onclick=()=>mapPractice();
 }
+function showPlace(k){
+  mapPlace=k; zoomTo(k); drawMap();
+  const ev=(EVENTS[k]||[]).filter(e=>opened(e[0]));
+  card(`<h3>${PLACES[k][0]}</h3>`+(ev.length?`<div class="evs">${ev.map((e,i)=>`<button class="ev" type="button" data-i="${i}"><img src="img/${e[1]}.webp" alt=""><span><small>Kapitel ${e[0]+7}</small>${e[2]}</span></button>`).join("")}</div>`
+    :`<p class="mark">Här har inget hänt i de kapitel du har lyssnat på än.</p>`),`<button class="btn alt" type="button" id="mapBackOut">Tillbaka till hela kartan</button>`,1);
+  $("#mapInfo").querySelectorAll(".ev").forEach(b=>b.onclick=()=>{const e=ev[+b.dataset.i];const L=$("#lightbox");L.querySelector("img").src=`img/${e[1]}.webp`;L.querySelector("p").textContent=e[2];L.classList.add("on")});
+  $("#mapBackOut").onclick=mapIdle;
+}
+$("#lightbox").onclick=()=>$("#lightbox").classList.remove("on");
+$("#mapOut").onclick=()=>{if(MQ)return;mapIdle()};
 function drawMap(){
   const open=ROUTES.filter(r=>opened(r[0]));
-  $("#mapsvg").innerHTML=open.map(r=>{const on=!MQ&&r[0]===mapSel;
+  $("#mapsvg").innerHTML=open.map(r=>{const on=!MQ&&!mapPlace&&r[0]===mapSel;
     return `<path d="${r[4]}" fill="none" stroke="#fff8ea" stroke-width="${on?9:6}" stroke-linecap="round" opacity="${on?.9:.5}"/>
       <path d="${r[4]}" fill="none" stroke="${r[1]}" stroke-width="${on?5:3.5}" stroke-linecap="round" stroke-dasharray="2 11" opacity="${on?1:.75}"/>`
       +(on?`<circle r="8" fill="${r[1]}" stroke="#fff8ea" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="${r[4]}"/></circle>`:"")}).join("");
   const box=$("#mapbox");box.querySelectorAll(".pl").forEach(x=>x.remove());
   const seen=new Set(open.flatMap(r=>r[5]));
   for(const k of Object.keys(PLACES)){ if(!seen.has(k))continue;
-    const [name,x,y]=PLACES[k];const b=document.createElement("button");b.type="button";b.className="pl"+(MQ&&!MQ.found.has(k)?" hide":"")+(MQ&&MQ.found.has(k)?" hit":"");
+    const [name,x,y]=PLACES[k];const b=document.createElement("button");b.type="button";b.className="pl"+(MQ&&!MQ.found.has(k)?" hide":"")+(MQ&&MQ.found.has(k)?" hit":"")+(mapPlace===k?" sel":"");
     b.style.left=x+"%";b.style.top=y+"%";b.dataset.k=k;b.innerHTML=`<i></i><span>${name}</span>`;b.setAttribute("aria-label",MQ&&!MQ.found.has(k)?"Plats":name);
     b.onclick=()=>mapTap(k,b);box.appendChild(b)}
   const C=$("#rchips");C.innerHTML="";
-  if(!MQ)ROUTES.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="rchip"+(r[0]===mapSel?" on":"");b.style.setProperty("--c",r[1]);
-    const ok=opened(r[0]);b.disabled=!ok;b.textContent=ok?r[2]:`Kapitel ${r[0]+7}`;b.onclick=()=>{mapSel=r[0];drawMap();mapIdle()};C.appendChild(b)});
+  if(!MQ)ROUTES.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="rchip"+(r[0]===mapSel&&!mapPlace?" on":"");b.style.setProperty("--c",r[1]);
+    const ok=opened(r[0]);b.disabled=!ok;b.textContent=ok?r[2]:`Kapitel ${r[0]+7}`;b.onclick=()=>{mapSel=r[0];mapIdle()};C.appendChild(b)});
 }
 function mapPractice(upto){
   let qs=MAPQ.filter(q=>opened(q[0]));
   if(!qs.length){mapIdle();return}
   if(upto)qs=shuffle(qs.filter(q=>q[0]===upto)).slice(0,3).concat(shuffle(qs.filter(q=>q[0]<upto)).slice(0,1));
   else qs=shuffle(qs).slice(0,4);
-  MQ={list:qs,i:0,found:new Set(),miss:0,told:0};
-  $("#mapBtns").innerHTML=""; drawMap(); mapAsk();
+  MQ={list:qs,i:0,found:new Set(),miss:0,told:0}; mapPlace=null; zoomTo(null);
+  drawMap(); mapAsk();
 }
 function mapAsk(){
   const q=MQ.list[MQ.i];MQ.miss=0;
-  $("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>${q[1]}</b><p>Tryck på rätt plats på kartan. Fråga ${MQ.i+1} av ${MQ.list.length}.</p></div>`;
+  card(`<img src="img/selma-head-closeup.webp" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><h3>${q[1]}</h3><p>Tryck på rätt plats på kartan. Fråga ${MQ.i+1} av ${MQ.list.length}.</p>`);
 }
 function mapTap(k,b){
-  if(!MQ){const r=ROUTES.filter(r=>opened(r[0])&&r[5].includes(k)).pop();if(r){mapSel=r[0];drawMap();mapIdle()}return}
+  if(!MQ){showPlace(k);return}
   if(MQ.wait)return;
   const q=MQ.list[MQ.i];
   if(k===q[2]){MQ.found.add(k);MQ.wait=1;sfx("bell-chime");drawMap();
-    $("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Rätt! ${PLACES[k][0]}.</b></div>`;
+    card(`<h3>Rätt! ${PLACES[k][0]}.</h3>`);
     setTimeout(()=>{if(!MQ)return;MQ.wait=0;MQ.i++;
       if(MQ.i<MQ.list.length){mapAsk();return}
-      MQ=null;drawMap();$("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Du hittar på kartan.</b><p>Lägg märke till att flera berättelser handlar om samma land: Kanaan.</p></div>`;
+      MQ=null;drawMap();card(`<h3>Du hittar på kartan.</h3><p>Lägg märke till att flera berättelser handlar om samma land: Kanaan.</p>`);
       clip(...say("right"));extraDone("#mapBtns",()=>mapPractice())},1100)}
   else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(!MQ.told){MQ.told=1;clip(...say("wrong"))}
     if(++MQ.miss>=2){const t=$(`.pl[data-k="${q[2]}"]`);t.classList.remove("pulse");void t.offsetWidth;t.classList.add("pulse")}}
 }
-$("#mapBack").onclick=leaveExtra;
+$("#mapBack").onclick=()=>{$("#lightbox").classList.remove("on");leaveExtra()};
 $("#treeBtn").onclick=()=>{ctx();openTree()};
 $("#mapBtn").onclick=()=>{ctx();openMap()};
 
