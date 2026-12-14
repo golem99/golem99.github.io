@@ -63,6 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .lesson img{width:150px;height:100%;min-height:118px;object-fit:cover;display:block}
 .lesson .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}
 .lesson h3{margin:0;font-family:var(--serif);font-size:1.45rem;line-height:1.1;font-weight:700}
+.lesson .chn{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--red));margin-bottom:-4px}
 .lesson .sub{color:var(--muted);font-size:.95rem;margin:0}
 .lesson .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:24px;font-weight:700;min-height:44px;
@@ -630,7 +631,7 @@ Object.assign(ALIGN,{"l5-a-1":{"dur":49.32,"paras":[{"text":"Mmm. Kommer du ihå
 // ---------- Lektionerna: bild, kort, ljud och musik per stycke ----------
 // [bild, {card, sfx, music, img2, at}]
 const LESSONS=[
- {id:1,title:"Bibeln",sub:"Kapitel 7 och 8: Bibeln är de kristnas heliga skrift, och hur du läser Bibeln",cover:"07-library",c:"var(--red)",quiz:"k7",intro:1,parts:[
+ {id:1,ch:"Kapitel 7 och 8",title:"Bibeln är de kristnas heliga skrift",sub:"Och kapitel 8: Hur du läser Bibeln",cover:"07-library",c:"var(--red)",quiz:"k7",intro:1,parts:[
   ["l1-a-1","selma-theme",[["style-anchor",{sfx:"bell-chime"}],["style-anchor"],["07-library"],["ctx-three-houses",{card:"Judarna: Toran\nMuslimerna: Koranen\nDe kristna: Bibeln"}],["07-two-shelves",{card:"66 böcker",sfx:"book-paging"}]]],
   ["l1-a-2",null,[["07-library"],["07-two-shelves",{card:"Gamla testamentet\nNya testamentet"}],["07-two-shelves",{card:"GT: 39 böcker\növer 3 000 år gamla"}]]],
   ["l1-a-3",null,[["07-two-shelves",{card:"NT: 27 böcker\nca 2 000 år gamla"}],["07-two-shelves",{card:"39 + 27 = 66"}],["ctx-scribe",{card:"GT: hebreiska\nNT: grekiska"}]]],
@@ -638,7 +639,7 @@ const LESSONS=[
   ["l1-b-1",null,[["07-two-shelves",{sfx:"page-turn"}],["07-library",{card:"Innehållsförteckningen"}],["07-two-shelves",{card:"Ps. = Psaltaren\n2 Mos. = Andra Moseboken"}],["07-library",{card:"Kapitel: stora siffror"}],["07-library",{card:"Vers: små siffror"}]]],
   ["l1-b-2",null,[["07-library",{card:"Ps. 23:1–4\nbok · kapitel · vers"}],["ctx-shepherd-life",{sfx:"sheep"}],["07-two-shelves",{card:"Kvinnonamn: Rut och Ester"}],["style-anchor"]]]
  ]},
- {id:2,title:"Berättelser i Gamla testamentet",sub:"Kapitel 9: från skapelsen till Jona i fiskens buk",cover:"09-noah-boarding",c:"var(--indigo)",quiz:"k9",intro:2,parts:[
+ {id:2,ch:"Kapitel 9",title:"Berättelser i Gamla testamentet",sub:"Från skapelsen till Jona i fiskens buk",cover:"09-noah-boarding",c:"var(--indigo)",quiz:"k9",intro:2,parts:[
   ["l2-a-1","creation",[["style-anchor",{sfx:"page-turn"}],["09-creation"],["09-creation",{sfx:"morning-birds"}],["09-noah-boarding",{music:"flood"}]]],
   ["l2-a-2",null,[["09-noah-boarding",{sfx:"elephant-trumpet"}],["09-noah-flood",{sfx:"rain-thunder-storm"}],["10-canaan",{music:"journey"}],["10-stars-sand"]]],
   ["l2-a-3",null,[["11-twins"],["11-blessing"]]],
@@ -646,14 +647,14 @@ const LESSONS=[
   ["l2-b-2",null,[["09-moses-basket",{img2:"09-moses-exodus",at:.55}],["09-ten-commandments",{sfx:"choir-shine"}],["09-david-goliath",{music:"journey",sfx:"sling-whoosh"}],["09-david-goliath"]]],
   ["l2-b-3","flood",[["09-jonah-fish",{sfx:"deep-water-bubbles"}],["09-jonah-fish"],["09-jonah-nineveh",{music:"journey",sfx:"crowd-talking-loop"}]]]
  ]},
- {id:3,title:"Abrahams resa",sub:"Kapitel 10: Abraham, Sara och löftet om stjärnorna",cover:"10-journey",c:"var(--ochre)",quiz:"k10",intro:3,parts:[
+ {id:3,ch:"Kapitel 10",title:"Abrahams resa",sub:"Abraham, Sara och löftet om stjärnorna",cover:"10-journey",c:"var(--ochre)",quiz:"k10",intro:3,parts:[
   ["l3-a-1","journey",[["ctx-shepherd-life"],["ctx-shepherd-life",{sfx:"sheep"}],["10-journey",{sfx:"camel-cry"}],["ctx-shepherd-life"]]],
   ["l3-a-2",null,[["ctx-three-houses"],["10-home-babylon"],["10-home-babylon"],["10-home-babylon",{music:"creation"}]]],
   ["l3-a-3","journey",[["10-journey",{sfx:"desert-wind"}],["10-journey"],["10-canaan"],["10-canaan",{sfx:"sheep"}],["10-stars-sand",{music:"creation",sfx:"night-insects"}]]],
   ["l3-b-1","creation",[["10-canaan"],["10-three-visitors",{sfx:"magical-light"}],["10-three-visitors"],["10-sara-laughs"],["10-three-visitors"],["10-sara-laughs"],["10-three-visitors"]]],
   ["l3-b-2","reunion",[["10-isaac-born"],["ctx-shepherd-life"],["10-isaac-born"]]]
  ]},
- {id:4,title:"Jakobs och Esaus gräl",sub:"Kapitel 11: tvillingarna, välsignelsen och försoningen",cover:"11-reunion",c:"#5b7a3a",quiz:"k11",intro:4,parts:[
+ {id:4,ch:"Kapitel 11",title:"Jakobs och Esaus gräl",sub:"Tvillingarna, välsignelsen och försoningen",cover:"11-reunion",c:"#5b7a3a",quiz:"k11",intro:4,parts:[
   ["l4-a-1","creation",[["11-twins"],["11-twins"],["11-twins"],["11-isaac-calls"]]],
   ["l4-a-2",null,[["11-isaac-calls"],["11-isaac-calls",{card:"Den förstföddas\nvälsignelse"}],["11-isaac-calls"],["11-rebekka-plan",{sfx:"goat-baa"}]]],
   ["l4-a-3",null,[["11-rebekka-plan"],["11-rebekka-plan"],["11-blessing"],["11-blessing"],["11-blessing"]]],
@@ -662,7 +663,7 @@ const LESSONS=[
   ["l4-b-3",null,[["11-reunion",{img2:"09-joseph-sold",at:.6}],["11-reunion"],["selma-sunset",{music:"selma-theme"}],["selma-sunset"]]]
  ]},
  // Lektion 5 är delad i två kvällar. Varje kväll är en rad steg: lyssna, uppgift, lyssna, uppgift.
- {id:5,title:"Josef ger förlåtelse",sub:"Kapitel 12: dräkten, brunnen, faraos dröm och bröderna som bugar",cover:"12-josef-coat",c:"#8a4f9e",quiz:"k12",ev:[
+ {id:5,ch:"Kapitel 12",title:"Josef ger förlåtelse",sub:"Dräkten, brunnen, faraos dröm och bröderna som bugar",cover:"12-josef-coat",c:"#8a4f9e",quiz:"k12",ev:[
   {name:"Kväll 1",sub:"Favoriten och brunnen",cover:"12-twelve-sons",steps:[
    {play:[
     ["l5-a-1","journey",[["12-twelve-sons",{sfx:"sheep"}],["12-twelve-sons"],["12-josef-tattles"],["12-josef-tattles"],["12-josef-coat",{card:"Josef\nJakobs älsklingsbarn"}]]],
@@ -696,7 +697,7 @@ const LESSONS=[
 ];
 // L6ALIGN
 // Lektion 6 läggs till först när rösterna finns (ALIGN för l6). Fram till dess syns den inte, och dess frågor är inte med.
-const L6={id:6,title:"Mose får en uppgift",sub:"Kapitel 13: korgen i Nilen, den brinnande busken, plågorna och Röda havet",cover:"13-basket-nile",c:"#1d6f78",quiz:"k13",
+const L6={id:6,ch:"Kapitel 13",title:"Mose får en uppgift",sub:"Korgen i Nilen, den brinnande busken, plågorna och Röda havet",cover:"13-basket-nile",c:"#1d6f78",quiz:"k13",
  doneMsg:"Nu kan du hela berättelsen om Mose. Bra jobbat!",ev:[
   {name:"Kväll 1",sub:"Korgen och busken",cover:"13-many-years",steps:[
    {play:[
@@ -734,7 +735,7 @@ const L6={id:6,title:"Mose får en uppgift",sub:"Kapitel 13: korgen i Nilen, den
  ]};
 const L6ON=!!ALIGN["l6-a-1"];
 if(L6ON)LESSONS.push(L6); else for(let i=Q.length-1;i>=0;i--)if(Q[i].c.startsWith("k13"))Q.splice(i,1);
-const CH={k7:"Bibeln",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl",k12:"Josef ger förlåtelse",k13:"Mose får en uppgift"};
+const CH={k7:"Bibeln är de kristnas heliga skrift",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl",k12:"Josef ger förlåtelse",k13:"Mose får en uppgift"};
 const WHO={josef:["12-face-josef","Josef"],brothers:["12-face-brothers","Bröderna"],jacob:["12-face-jacob","Jakob"],
  guard:["13-face-guard","Vakten"],moses:["13-face-moses","Mose"],bush:["13-face-bush","Rösten ur busken"],miriam:["13-face-miriam","Miriam"]};
 // Selmas förklaring när ett svar blir fel, en per fakta
@@ -866,14 +867,14 @@ function renderHome(){
     const heard=S.lessons[L.id];
     if(L.ev){
       li.innerHTML=`<img src="img/${L.cover}.webp" alt="">
-      <div class="body"><h3>${L.id}. ${L.title}</h3><p class="sub">${L.sub}</p>
+      <div class="body"><span class="chn">${L.ch}</span><h3>${L.title}</h3><p class="sub">${L.sub}</p>
       <div class="acts">${L.ev.map((e,k)=>`<button class="btn${S.ev[L.id+"-"+k]?" alt":""}" type="button" data-ev="${L.id}-${k}">${e.name}: ${e.sub}</button>`).join("")}
       <button class="btn alt" type="button" data-quiz="${L.quiz}">Frågor</button></div>
       <div class="mark">${L.ev.map((e,k)=>e.name+(S.ev[L.id+"-"+k]?" klar":" kvar")).join(" · ")}${stars(L.quiz)}</div></div>`;
       ul.appendChild(li);continue;
     }
     li.innerHTML=`<img src="img/${L.cover}.webp" alt="">
-      <div class="body"><h3>${L.id}. ${L.title}</h3><p class="sub">${L.sub}</p>
+      <div class="body"><span class="chn">${L.ch}</span><h3>${L.title}</h3><p class="sub">${L.sub}</p>
       <div class="acts"><button class="btn" type="button" data-play="${L.id}">${heard?"Lyssna igen":"Lyssna"}</button>
       <button class="btn alt" type="button" data-quiz="${L.quiz}">Frågor</button></div>
       <div class="mark">${heard?"Lyssnat":"Inte lyssnat än"}${stars(L.quiz)}</div></div>`;
@@ -909,7 +910,7 @@ let EV=null;
 function openEvening(id,k){
   L=LESSONS.find(x=>x.id===id); const e=L.ev[k]; EV={k,steps:e.steps,i:-1};
   beats=[];bi=0;curChunk=null;
-  $("#plTitle").textContent=`${L.id}. ${L.title} – ${e.name.toLowerCase()}`;
+  $("#plTitle").textContent=`${L.ch}: ${L.title} – ${e.name.toLowerCase()}`;
   $("#dots").innerHTML=""; setImg(e.cover,true); $("#card").classList.remove("show"); $("#say").textContent="";
   resetBig(); $("#bigstart").style.display=""; playing=false; playIcon();
   show("player");
@@ -947,7 +948,7 @@ function finishEvening(){
 function openLesson(id){
   EV=null;
   L=LESSONS.find(x=>x.id===id); beats=buildBeats(L); bi=0;
-  $("#plTitle").textContent=`${L.id}. ${L.title}`;
+  $("#plTitle").textContent=`${L.ch}: ${L.title}`;
   $("#dots").innerHTML=beats.map(()=>"<i></i>").join("");
   setImg(beats[0].img,true); $("#card").classList.remove("show"); $("#say").textContent="";
   $("#bigstart").style.display=""; playing=false; playIcon();
@@ -1314,7 +1315,7 @@ function openTree(o){
 function treeInfo(p,open){
   $("#trInfo").innerHTML=!p?`<span class="mark">Tryck på en person, så berättar jag vem det är. Grenarna växer fram när du lyssnar på lektionerna.</span>`
    :open?`<img class="face" src="img/${p[2]}.webp" alt=""><div><b>${p[1]}</b><p>${p[4]}</p></div>`
-   :`<span class="mark">Den här grenen växer fram när du har lyssnat på lektion ${p[3]}.</span>`;
+   :`<span class="mark">Den här grenen växer fram när du har lyssnat på kapitel ${p[3]+7}.</span>`;
 }
 function drawTree(){
   const B=$("#branch");B.innerHTML="";
@@ -1324,7 +1325,7 @@ function drawTree(){
     g.p.forEach(p=>{
       const open=opened(p[3]), hid=TP&&TP.left.includes(p[0]);
       const b=document.createElement("button");b.type="button";b.className="leaf"+(open?"":" lock")+(TP&&open&&!hid?" hit":"");
-      b.innerHTML=(open?`<img src="img/${p[2]}.webp" alt="">`:`<span class="q">?</span>`)+`<b>${open?(hid?"?":p[1]):"Lektion "+p[3]}</b>`;
+      b.innerHTML=(open?`<img src="img/${p[2]}.webp" alt="">`:`<span class="q">?</span>`)+`<b>${open?(hid?"?":p[1]):"Kapitel "+(p[3]+7)}</b>`;
       b.setAttribute("aria-label",open&&!hid?p[1]:open?"Okänd person":"Låst gren");
       b.onclick=()=>{
         if(!TP){document.querySelectorAll(".leaf").forEach(x=>x.classList.remove("on"));b.classList.add("on");treeInfo(p,open);return}
@@ -1346,7 +1347,7 @@ function treeChips(){
 }
 function treePractice(){
   const ids=TREE.flatMap(g=>g.p).filter(p=>opened(p[3])).map(p=>p[0]);
-  if(ids.length<2){$("#trInfo").innerHTML=`<span class="mark">Lyssna först på lektion 3, så får trädet sina första grenar.</span>`;return}
+  if(ids.length<2){$("#trInfo").innerHTML=`<span class="mark">Lyssna först på kapitel 10, Abrahams resa, så får trädet sina första grenar.</span>`;return}
   TP={left:ids.slice(),order:shuffle(ids),sel:null};
   $("#trBtns").innerHTML="";
   $("#trInfo").innerHTML=`<span class="mark">Vem är vem? Välj ett namn och tryck sedan på rätt person.</span>`;
@@ -1375,8 +1376,8 @@ function openMap(o){
 }
 function mapIdle(){
   const r=ROUTES.find(x=>x[0]===mapSel);
-  $("#mapInfo").innerHTML=r?`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Lektion ${r[0]}: ${r[2]}</b><p>${r[3]}</p></div>`
-   :`<span class="mark">Lyssna först på lektion 3, så ritar jag in Abrahams resa på kartan.</span>`;
+  $("#mapInfo").innerHTML=r?`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Kapitel ${r[0]+7}: ${r[2]}</b><p>${r[3]}</p></div>`
+   :`<span class="mark">Lyssna först på kapitel 10, Abrahams resa, så ritar jag in Abrahams resa på kartan.</span>`;
   $("#mapBtns").innerHTML=r?`<button class="btn" type="button" id="mapPr">Öva på kartan</button>`:"";
   if(r)$("#mapPr").onclick=()=>mapPractice();
 }
@@ -1394,7 +1395,7 @@ function drawMap(){
     b.onclick=()=>mapTap(k,b);box.appendChild(b)}
   const C=$("#rchips");C.innerHTML="";
   if(!MQ)ROUTES.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="rchip"+(r[0]===mapSel?" on":"");b.style.setProperty("--c",r[1]);
-    const ok=opened(r[0]);b.disabled=!ok;b.textContent=ok?`${r[0]} · ${r[2]}`:`Lektion ${r[0]}`;b.onclick=()=>{mapSel=r[0];drawMap();mapIdle()};C.appendChild(b)});
+    const ok=opened(r[0]);b.disabled=!ok;b.textContent=ok?r[2]:`Kapitel ${r[0]+7}`;b.onclick=()=>{mapSel=r[0];drawMap();mapIdle()};C.appendChild(b)});
 }
 function mapPractice(upto){
   let qs=MAPQ.filter(q=>opened(q[0]));
