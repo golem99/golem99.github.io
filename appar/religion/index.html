@@ -199,6 +199,72 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-width:700px){.drawcard{grid-template-columns:1fr}}
 .evs{display:flex;flex-wrap:wrap;gap:8px}
 
+/* ---------- Släktträdet, kartan och packväskan ---------- */
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px auto 4px}
+.xbtn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:6px;background:var(--panel);
+  box-shadow:inset 0 0 0 2px var(--line);min-height:64px}
+.xbtn:hover{box-shadow:inset 0 0 0 2px var(--brass)}
+.xbtn svg{width:34px;height:34px;flex:none;stroke:var(--brass);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xbtn b{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1.1}
+.xbtn small{color:var(--muted);font-size:.85rem}
+@media (max-width:700px){.extras{grid-template-columns:1fr}}
+#tree,#map{background:var(--bg);height:100%}
+.treewrap{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 18px 14px;max-width:1500px;width:100%;margin:0 auto;min-height:0}
+.branch{display:flex;align-items:center;overflow-x:auto;padding:8px 4px;flex:1;min-height:0}
+.gen{display:flex;flex-direction:column;gap:10px;align-items:center;flex:none}
+.twig{flex:1;min-width:86px;text-align:center;font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.15;color:var(--muted);
+  padding:0 6px 8px;border-bottom:5px solid var(--brass);margin:0 2px 30px;border-radius:0 0 12px 12px}
+.leaf{display:flex;flex-direction:column;align-items:center;gap:3px;width:118px;padding:4px;border-radius:10px}
+.leaf img,.leaf .q{width:clamp(64px,13.5vh,100px);height:clamp(64px,13.5vh,100px);border-radius:50%;object-fit:cover;border:4px solid var(--ochre);background:var(--panel)}
+.leaf .q{display:grid;place-items:center;border-style:dashed;border-color:var(--line);font-family:var(--serif);font-size:2.2rem;color:var(--muted)}
+.leaf b{font-family:var(--serif);font-size:1.12rem;line-height:1.1}
+.leaf.lock b{font-family:var(--sans);font-weight:400;font-size:.85rem;color:var(--muted)}
+.leaf.on{background:var(--panel)}
+.leaf.hit img{border-color:#4d8a35}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pl.shake{animation:plshake .4s}
+@keyframes plshake{25%{transform:translate(calc(-50% - 6px),-50%)}75%{transform:translate(calc(-50% + 6px),-50%)}}
+.treeinfo{display:flex;gap:16px;align-items:center;background:var(--panel);border-radius:6px;padding:10px 16px;border-left:8px solid var(--brass);min-height:84px}
+.treeinfo .face{width:64px;height:64px;object-position:center}
+.treeinfo b{font-family:var(--serif);font-size:1.3rem}
+.treeinfo p{margin:2px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:0}
+.chips button,.chips .chip{padding:8px 16px;border-radius:20px;font-weight:700;background:var(--night);color:#f3e6c9;font-size:1rem}
+.chips button.on{background:var(--ochre);color:var(--night2);box-shadow:0 0 0 3px var(--night)}
+.chips .got{background:#4d8a35;text-decoration:line-through}
+.mapbox{position:relative;width:min(100%,calc((100dvh - 236px)*1600/899));aspect-ratio:1600/899;margin:0 auto;border-radius:8px;overflow:hidden;background:#cdb48a;flex:none}
+.mapbox img,.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox svg{pointer-events:none}
+.pl{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.pl i{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--night);box-shadow:0 1px 6px #0008}
+.pl span{position:absolute;left:50%;top:100%;transform:translate(-50%,-6px);white-space:nowrap;font-family:var(--serif);font-weight:800;font-size:clamp(.85rem,1.5vw,1.15rem);
+  color:#2b1d12;background:#f3e3bfe6;padding:1px 8px;border-radius:3px;pointer-events:none}
+.pl.hide span{display:none}
+.pl.hit i{background:#8fd06e;border-color:#2f6a1c}
+.pl.pulse i{animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.9);background:var(--ochre)}}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rchip{padding:8px 16px;border-radius:20px;font-weight:700;box-shadow:inset 0 0 0 3px var(--c);background:var(--panel)}
+.rchip.on{background:var(--c);color:#fff}
+.rchip:disabled{opacity:.5;box-shadow:inset 0 0 0 2px var(--line);cursor:default}
+.spot{position:relative;width:min(100%,calc((100dvh - 250px)*16/9));aspect-ratio:16/9;margin:0 auto;border-radius:8px;overflow:hidden;cursor:pointer;flex:none}
+.spot img{width:100%;height:100%;object-fit:cover;display:block}
+.ring,.hintring{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.ring{padding:4px 12px;border-radius:16px;background:#f3e3bff0;color:#2b1d12;font-family:var(--serif);font-weight:800;box-shadow:0 0 0 4px #4d8a35,0 3px 12px #0008;white-space:nowrap}
+.hintring{width:9%;aspect-ratio:1;border-radius:50%;border:5px solid var(--ochre);animation:pulse 0.8s ease-in-out 2}
+.cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0}
+.cloud .opt{font-family:var(--serif);font-size:1.3rem;font-weight:700;border-radius:24px;padding:8px 20px;min-height:44px}
+.cloud .opt:nth-child(3n){font-size:1.6rem}.cloud .opt:nth-child(4n+1){font-size:1.15rem}
+.pics.six{grid-template-columns:repeat(5,1fr)}
+@media (max-width:700px){.pics.six{grid-template-columns:1fr 1fr}}
+#cam{width:100%;border-radius:8px;display:block;background:#000}
+#bag{max-width:760px}
+.bagpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bagpics figure{margin:0}.bagpics img{width:100%;border-radius:6px;display:block}
+.bagpics figcaption{font-size:.8rem;color:var(--muted)}
+.bagnote{font-family:var(--serif);white-space:pre-wrap;border-top:1px dashed var(--brass);padding:8px 0;margin:0}
+
 /* ---------- Om ---------- */
 dialog{border:0;border-radius:8px;max-width:560px;width:92%;background:var(--panel);color:var(--fg);padding:22px 24px}
 dialog::backdrop{background:#0009}
@@ -222,6 +288,11 @@ dialog p,dialog li{font-size:.95rem}
   <div class="stripe"></div>
   <div class="wrap">
     <ul class="lessons" id="lessons"></ul>
+    <div class="extras">
+      <button class="xbtn" id="treeBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-3-2-4-5-4M12 14c0-3 2-5 5-5M12 9V5"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="4" r="2"/></svg><span><b>Släktträdet</b><small>Vem är släkt med vem?</small></span></button>
+      <button class="xbtn" id="mapBtn" type="button"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span><b>Kartan</b><small>Var hände berättelserna?</small></span></button>
+      <button class="xbtn" id="bagBtn" type="button"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6L5 9zM9 9V6a3 3 0 016 0v3M9 14h6"/></svg><span><b>Packväskan</b><small>Din dagbok och dina teckningar</small></span></button>
+    </div>
     <div class="exam">
       <div><h3>Provrepetition</h3><p>Femton frågor från alla kapitel. Fem av dem skriver du själv.</p></div>
       <button class="btn big" id="examBtn" type="button">Öva inför provet</button>
@@ -269,6 +340,43 @@ dialog p,dialog li{font-size:.95rem}
   <div class="stripe"></div>
   <div class="qwrap" id="qwrap"></div>
 </section>
+
+<!-- ============ SLÄKTTRÄDET ============ -->
+<section class="screen" id="tree" aria-label="Släktträdet">
+  <div class="top">
+    <button class="iconbtn" id="trBack" type="button" aria-label="Tillbaka"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Släktträdet</h2>
+  </div>
+  <div class="stripe"></div>
+  <div class="treewrap">
+    <div class="branch" id="branch"></div>
+    <div class="chips" id="trChips"></div>
+    <div class="treeinfo" id="trInfo" aria-live="polite"></div>
+    <div class="qbtns" id="trBtns"></div>
+  </div>
+</section>
+
+<!-- ============ KARTAN ============ -->
+<section class="screen" id="map" aria-label="Kartan">
+  <div class="top">
+    <button class="iconbtn" id="mapBack" type="button" aria-label="Tillbaka"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Kartan</h2>
+  </div>
+  <div class="stripe"></div>
+  <div class="treewrap">
+    <div class="mapbox" id="mapbox"><img src="img/map-journeys.webp" alt="Karta över länderna i berättelserna">
+      <svg viewBox="0 0 1100 618" id="mapsvg" aria-hidden="true"></svg></div>
+    <div class="rchips" id="rchips"></div>
+    <div class="treeinfo" id="mapInfo" aria-live="polite"></div>
+    <div class="qbtns" id="mapBtns" style="justify-content:center"></div>
+  </div>
+</section>
+
+<dialog id="bag">
+  <h3>Selmas packväska</h3>
+  <div id="bagBody"></div>
+  <form method="dialog"><button class="btn" type="submit">Stäng</button></form>
+</dialog>
 
 <dialog id="about">
   <h3>Om ljud och bilder</h3>
@@ -438,6 +546,79 @@ const Q=[
 {id:"k12-who-2",c:"k12t",t:"who",q:"Påstår du att du är någon sorts kung, som vi borde buga oss för?",a:["brothers"],img:"12-brothers-angry"},
 {id:"k12-who-3",c:"k12t",t:"who",q:"Känner ni inte igen mig? Jag är er bror Josef.",a:["josef"],img:"12-brothers-bow"},
 {id:"k12-dream-1",c:"k12t",f:88,q:"Farao drömde om sju tjocka kor och sju magra kor. Vad tror du att drömmen betyder?",a:["Först sju goda år, sedan sju nödår","Farao ska köpa fler kor","Nilen ska svämma över i sju dagar"],img:"12-cows-dream"},
+// ---------- Kapitel 13: Mose får en uppgift ----------
+{id:"k13-95-1",c:"k13",f:95,v:1,q:"Hur levde Israels folk i Egypten?",a:["Som slavar","Som kungar","Som herdar i Kanaan"],img:"13-slaves"},
+{id:"k13-95-2",c:"k13",f:95,v:2,t:"write",q:"Vad kallas någon som måste arbeta för en annan utan lön? Skriv ordet.",ans:["slav","en slav","slavar","slaven"],img:"13-slaves"},
+{id:"k13-95-3",c:"k13",f:95,v:3,t:"tf",q:"Sant eller falskt: Den nya farao var snäll mot israeliterna.",ok:false,fix:"Falskt. Han var grym och gjorde dem till slavar.",img:"13-new-pharaoh"},
+{id:"k13-96-1",c:"k13",f:96,v:1,q:"Vad bestämde den grymma farao?",a:["Att alla nyfödda hebreiska pojkar skulle dödas","Att alla skulle få mer mat","Att alla skulle flytta"],img:"13-new-pharaoh"},
+{id:"k13-96-2",c:"k13",f:96,v:2,q:"Vad är hebreer ett annat namn på?",a:["Israeliterna","Egyptierna","Herdarna"],img:"13-many-years"},
+{id:"k13-96-3",c:"k13",f:96,v:3,q:"Varför gömde mamman sin baby?",a:["För att rädda honom från faraos order","För att han grät","För att leka kurragömma"],img:"13-basket-weaving"},
+{id:"k13-97-1",c:"k13",f:97,v:1,q:"Var gömde mamman sitt barn?",a:["I en korg i Nilen","I en brunn","I ett tält"],img:"13-basket-nile"},
+{id:"k13-97-2",c:"k13",f:97,v:2,t:"write",q:"Vad heter floden där korgen flöt? Skriv namnet.",ans:["nilen","nil","floden nilen"],img:"13-basket-nile"},
+{id:"k13-97-3",c:"k13",f:97,v:3,t:"order",q:"Ordna det som hände.",a:["Mamman flätar korgen","Korgen ligger i vassen","Prinsessan hittar korgen","Miriam hämtar mamman"],img:"13-basket-nile"},
+{id:"k13-98-1",c:"k13",f:98,v:1,q:"Vem hittade korgen?",a:["Faraos dotter","Farao","Miriam"],img:"13-princess-finds"},
+{id:"k13-98-2",c:"k13",f:98,v:2,t:"tf",q:"Sant eller falskt: Det var farao själv som hittade korgen.",ok:false,fix:"Falskt. Det var faraos dotter.",img:"13-princess-finds"},
+{id:"k13-98-3",c:"k13",f:98,v:3,q:"Vem gav babyn namnet Mose?",a:["Faraos dotter","Miriam","Aron"],img:"13-princess-finds"},
+{id:"k13-99-1",c:"k13",f:99,v:1,q:"Vem höll ett öga på korgen?",a:["Moses syster Miriam","Faraos dotter","En vakt"],img:"13-basket-nile"},
+{id:"k13-99-2",c:"k13",f:99,v:2,t:"write",q:"Vad hette Moses syster? Skriv namnet.",ans:["miriam","mirjam","miryam"],img:"13-basket-nile"},
+{id:"k13-99-3",c:"k13",f:99,v:3,q:"Vem hämtade Miriam för att amma babyn?",a:["Sin och Moses egen mamma","Faraos dotter","En egyptisk kvinna"],img:"13-miriam-mother"},
+{id:"k13-100-1",c:"k13",f:100,v:1,q:"Vad betyder namnet Mose?",a:["Uppdragen ur vatten","Han skrattar","Pappa till många"],img:"13-princess-finds"},
+{id:"k13-100-2",c:"k13",f:100,v:2,q:"Vems namn betyder ”uppdragen ur vatten”?",a:["Moses","Isaks","Abrahams"],img:"13-princess-finds"},
+{id:"k13-100-3",c:"k13",f:100,v:3,t:"tf",q:"Sant eller falskt: Namnet Mose betyder ”han skrattar”.",ok:false,fix:"Falskt. Mose betyder uppdragen ur vatten. Det är Isak som betyder han skrattar.",img:"13-princess-finds"},
+{id:"k13-101-1",c:"k13",f:101,v:1,q:"Var tillbringade Mose sin barndom?",a:["Hos farao, i palatset","I öknen","I Kanaan"],img:"13-prince"},
+{id:"k13-101-2",c:"k13",f:101,v:2,q:"Varför var det förvånande att Mose blev en egyptisk prins?",a:["Han var en vanlig israelit, och israeliterna var slavar","Han var mycket ung","Han var en herde"],img:"13-prince"},
+{id:"k13-101-3",c:"k13",f:101,v:3,t:"tf",q:"Sant eller falskt: Mose behandlades som en riktig prins.",ok:true,fix:"Sant.",img:"13-prince"},
+{id:"k13-102-1",c:"k13",f:102,v:1,q:"Varför tvingades Mose fly?",a:["Han dödade en vakt i ilska","Han stal en kamel","Farao blev sjuk"],img:"13-flight"},
+{id:"k13-102-2",c:"k13",f:102,v:2,q:"Varför blev Mose arg?",a:["Egyptierna behandlade israeliterna illa","Han fick ingen mat","Farao skrek åt honom"],img:"13-guard"},
+{id:"k13-102-3",c:"k13",f:102,v:3,q:"Vad gjorde Mose i öknen?",a:["Han vallade boskap","Han byggde pyramider","Han sökte efter guld"],img:"13-desert-shepherd"},
+{id:"k13-103-1",c:"k13",f:103,v:1,q:"Vad såg Mose i öknen?",a:["En buske som brann utan att brinna upp","En talande kamel","En pyramid"],img:"13-burning-bush"},
+{id:"k13-103-2",c:"k13",f:103,v:2,q:"Vad sa rösten ur busken att Mose skulle göra?",a:["Gå till farao och föra Israels folk ut ur Egypten","Bygga en ark","Bli kung"],img:"13-burning-bush"},
+{id:"k13-103-3",c:"k13",f:103,v:3,t:"tf",q:"Sant eller falskt: Elden brände buskens kvistar.",ok:false,fix:"Falskt. Busken brann utan att brinna upp.",img:"13-burning-bush"},
+{id:"k13-104-1",c:"k13",f:104,v:1,q:"Vad svarade Mose först?",a:["Jag kan inte, jag är ingen bra talare","Ja, genast","Jag har ingen tid"],img:"13-moses-listens"},
+{id:"k13-104-2",c:"k13",f:104,v:2,t:"write",q:"Vad hette Moses bror? Skriv namnet.",ans:["aron","aaron"],img:"13-moses-aaron-pharaoh"},
+{id:"k13-104-3",c:"k13",f:104,v:3,q:"Varför skulle Aron hjälpa till?",a:["Han var en god talare","Han var stark","Han kände farao"],img:"13-moses-aaron-pharaoh"},
+{id:"k13-105-1",c:"k13",f:105,v:1,q:"Vad svarade farao när Mose bad honom befria folket?",a:["Det kommer inte på fråga","Ja, gå i fred","Jag ska fundera på saken"],img:"13-moses-aaron-pharaoh"},
+{id:"k13-105-2",c:"k13",f:105,v:2,q:"Vem sa: ”Ni israeliter är riktiga latmaskar. Ni ska arbeta mera!”",a:["Farao","Mose","Aron"],img:"13-moses-aaron-pharaoh"},
+{id:"k13-105-3",c:"k13",f:105,v:3,t:"tf",q:"Sant eller falskt: Farao släppte folket direkt.",ok:false,fix:"Falskt. Först sa han nej.",img:"13-moses-aaron-pharaoh"},
+{id:"k13-106-1",c:"k13",f:106,v:1,q:"Hur många plågor drabbade Egypten?",a:["Tio","Sju","Tolv"],img:"13-plagues"},
+{id:"k13-106-2",c:"k13",f:106,v:2,t:"write",q:"Hur många plågor drabbade Egypten? Skriv siffran.",ans:["10","tio"],img:"13-plagues"},
+{id:"k13-106-3",c:"k13",f:106,v:3,q:"Vad är en hemsökelse?",a:["En plåga","En fest","En resa"],img:"13-plagues"},
+{id:"k13-107-1",c:"k13",f:107,v:1,q:"Vad sa farao till sist?",a:["För bort ditt folk härifrån!","Stanna kvar!","Bygg en pyramid!"],img:"13-pharaoh-night"},
+{id:"k13-107-2",c:"k13",f:107,v:2,t:"tf",q:"Sant eller falskt: Farao ändrade sig igen och skickade trupper efter israeliterna.",ok:true,fix:"Sant.",img:"13-chariots"},
+{id:"k13-107-3",c:"k13",f:107,v:3,t:"order",q:"Ordna det som hände.",a:["Mose går till farao","Plågorna drabbar Egypten","Farao släpper folket","Farao skickar trupperna"],img:"13-exodus"},
+{id:"k13-108-1",c:"k13",f:108,v:1,q:"Vad hände vid Röda havet?",a:["Havet delade sig och Israels folk kunde gå över","Israeliterna byggde en båt","Faraos trupper vann"],img:"13-red-sea"},
+{id:"k13-108-2",c:"k13",f:108,v:2,t:"write",q:"Vilket hav delade sig? Skriv namnet.",ans:["röda havet","röda","det röda havet"],img:"13-red-sea"},
+{id:"k13-108-3",c:"k13",f:108,v:3,q:"Vad hände med faraos trupper?",a:["De sköljdes bort av vattnet","De gick över havet","De vände hem"],img:"13-safe-shore"},
+{id:"k13-109-1",c:"k13",f:109,v:1,q:"Vad fick Mose under färden?",a:["Tio budord på tavlor av sten","En karta","En krona"],img:"13-commandments"},
+{id:"k13-109-2",c:"k13",f:109,v:2,t:"write",q:"Hur många budord fick Mose? Skriv siffran.",ans:["10","tio"],img:"13-commandments"},
+{id:"k13-109-3",c:"k13",f:109,v:3,q:"Vad lovade Gud folket?",a:["Att ta hand om dem så länge de följde budorden","Ett palats","Guld"],img:"13-commandments"},
+{id:"k13-110-1",c:"k13",f:110,v:1,q:"Hur länge vandrade israeliterna i öknen?",a:["40 år","4 år","400 år"],img:"13-wandering"},
+{id:"k13-110-2",c:"k13",f:110,v:2,t:"write",q:"Hur många år vandrade israeliterna i öknen? Skriv siffran.",ans:["40","fyrtio"],img:"13-wandering"},
+{id:"k13-110-3",c:"k13",f:110,v:3,q:"Vart var israeliterna på väg?",a:["Till det förlovade landet","Tillbaka till Egypten","Till Babylon"],img:"13-wandering"},
+{id:"k13-111-1",c:"k13",f:111,v:1,q:"Varför var Mose en viktig person för Israels folk?",a:["Han ledde dem ur slaveriet och förmedlade budorden","Han var kung i Egypten","Han byggde arken"],img:"13-moses-old"},
+{id:"k13-111-2",c:"k13",f:111,v:2,q:"I vilka religioner är Mose en profet?",a:["Judendom, kristendom och islam","Bara judendom","Bara kristendom"],img:"13-moses-old"},
+{id:"k13-111-3",c:"k13",f:111,v:3,t:"write",q:"Vad kallas ett Guds sändebud? Skriv ordet.",ans:["profet","en profet","profeten"],img:"13-moses-old"},
+{id:"k13-112-1",c:"k13",f:112,v:1,x:1,q:"Vad firar judarna till minne av befrielsen ur Egypten?",a:["Påsk, pesach","Jul","Midsommar"],img:"13-exodus"},
+{id:"k13-112-2",c:"k13",f:112,v:2,x:1,t:"tf",q:"Sant eller falskt: Judarnas påsk påminner om när Israels folk blev fria.",ok:true,fix:"Sant.",img:"13-exodus"},
+{id:"k13-112-3",c:"k13",f:112,v:3,x:1,q:"Vad heter Mose i islam?",a:["Musa","Ibrahim","Isa"],img:"13-moses-old"},
+{id:"k13-113-1",c:"k13",f:113,v:1,x:1,q:"Vilken av de här var en av plågorna?",a:["Grodor","Snö","Jordbävning"],img:"13-frogs"},
+{id:"k13-113-2",c:"k13",f:113,v:2,x:1,t:"write",q:"Nämn en av plågorna. Skriv ett ord.",ans:["grodor","groda","flugor","flugan","fluga","mygg","myggor","gräshoppor","gräshoppa","hagel","mörker","blod","blod i nilen"],img:"13-plagues"},
+{id:"k13-113-3",c:"k13",f:113,v:3,x:1,t:"tf",q:"Sant eller falskt: Under en av plågorna blev det mörkt i hela landet i tre dagar.",ok:true,fix:"Sant.",img:"13-darkness"},
+{id:"k13-114-1",c:"k13",f:114,v:1,x:1,q:"Vilket av de här är ett av budorden?",a:["Du ska inte stjäla","Du ska äta frukost","Du ska bo i tält"],img:"13-commandments"},
+{id:"k13-114-2",c:"k13",f:114,v:2,x:1,t:"tf",q:"Sant eller falskt: ”Hedra din far och din mor” är ett av budorden.",ok:true,fix:"Sant.",img:"13-commandments"},
+{id:"k13-114-3",c:"k13",f:114,v:3,x:1,q:"Var fick Mose budorden?",a:["Uppe på ett berg","I palatset","I fängelset"],img:"13-commandments"},
+// Uppgifter i lektion 6 (inte med i frågerundorna)
+{id:"k13-card-1",c:"k13t",f:101,t:"tf",q:"Mose var en egyptisk prins från början.",ok:false,fix:"Falskt. Han var en vanlig israelit som blev prins.",img:"13-princess-finds"},
+{id:"k13-card-2",c:"k13t",f:111,t:"tf",q:"Mose ledde Israels folk ur slaveriet.",ok:true,fix:"Sant.",img:"13-slaves"},
+{id:"k13-card-3",c:"k13t",f:100,t:"tf",q:"Namnet Mose betyder ”uppdragen ur vatten”.",ok:true,fix:"Sant.",img:"13-basket-nile"},
+{id:"k13-card-4",c:"k13t",f:111,t:"tf",q:"Mose är profet bara inom kristendomen.",ok:false,fix:"Falskt. Han är profet i judendom, kristendom och islam.",img:"13-princess-finds"},
+{id:"k13-card-5",c:"k13t",f:99,t:"tf",q:"Miriam var Moses syster.",ok:true,fix:"Sant.",img:"13-miriam-mother"},
+{id:"k13-card-6",c:"k13t",f:98,t:"tf",q:"Farao själv hittade korgen.",ok:false,fix:"Falskt. Det var faraos dotter.",img:"13-princess-finds"},
+{id:"k13-who-1",c:"k13t",t:"who",who:["guard","moses","bush","miriam"],q:"Din latmask!",a:["guard"],img:"13-guard"},
+{id:"k13-who-2",c:"k13t",t:"who",who:["guard","moses","bush","miriam"],q:"Sluta med det där!",a:["moses"],img:"13-guard"},
+{id:"k13-who-3",c:"k13t",t:"who",who:["guard","moses","bush","miriam"],q:"Mose! Mose! Jag är din Gud. Mitt folk lider.",a:["bush"],img:"13-burning-bush"},
+{id:"k13-who-4",c:"k13t",t:"who",who:["guard","moses","bush","miriam"],q:"Jag kan inte. Jag är ingen bra talare.",a:["moses"],img:"13-moses-listens"},
+{id:"k13-who-5",c:"k13t",t:"who",who:["guard","moses","bush","miriam"],q:"Be din bror Aron om hjälp. Han är en god talare.",a:["bush"],img:"13-burning-bush"},
 {id:"k12-dream-2",c:"k12t",f:88,q:"Vad är klokt att göra under de goda åren?",a:["Spara spannmål","Äta upp allt","Sälja alla kor"],img:"12-granaries"},
 ];
 
@@ -513,10 +694,51 @@ const LESSONS=[
   ]}
  ]}
 ];
-const CH={k7:"Bibeln",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl",k12:"Josef ger förlåtelse"};
-const WHO={josef:["12-face-josef","Josef"],brothers:["12-face-brothers","Bröderna"],jacob:["12-face-jacob","Jakob"]};
+// L6ALIGN
+// Lektion 6 läggs till först när rösterna finns (ALIGN för l6). Fram till dess syns den inte, och dess frågor är inte med.
+const L6={id:6,title:"Mose får en uppgift",sub:"Kapitel 13: korgen i Nilen, den brinnande busken, plågorna och Röda havet",cover:"13-basket-nile",c:"#1d6f78",quiz:"k13",
+ doneMsg:"Nu kan du hela berättelsen om Mose. Bra jobbat!",ev:[
+  {name:"Kväll 1",sub:"Korgen och busken",cover:"13-many-years",steps:[
+   {play:[
+    ["l6-a-1","egypt",[["13-many-years",{card:"Israeliterna\nIsraels folk"}],["13-new-pharaoh"],["13-slaves",{card:"Slavar i Egypten"}],["13-new-pharaoh",{card:"Hebreer = israeliter"}],["13-basket-weaving"]]],
+    ["l6-a-2",null,[["13-basket-nile",{sfx:"river-flowing"}],["13-princess-finds"],["13-princess-finds",{card:"Mose =\nuppdragen ur vatten",sfx:"baby-crying"}],["13-miriam-mother"],["13-miriam-mother",{card:"Amma = ge ett litet\nbarn mjölk"}],["13-basket-nile"]]]
+   ]},
+   {quiz:["k13-card-1","k13-card-2","k13-card-3","k13-card-4","k13-card-5","k13-card-6"],title:"Mose-kortet: sant eller falskt"},
+   {play:[
+    ["l6-b-1","egypt",[["13-prince"],["13-prince"],["13-guard"],["13-guard"],["13-flight",{sfx:"footsteps-wasteland",music:"flood"}],["13-desert-shepherd",{music:"journey",sfx:"sheep"}],["13-desert-shepherd"]]],
+    ["l6-b-2","creation",[["13-burning-bush",{sfx:"magical-light"}],["13-burning-bush"],["13-moses-listens"],["13-moses-listens",{card:"Aron\nMoses bror, en god talare"}],["13-burning-bush"]]]
+   ]},
+   {quiz:["k13-who-1","k13-who-2","k13-who-3","k13-who-4","k13-who-5"],take:3,title:"Vem sa vad?"},
+   {draw:"Rita korgen i vassen. Vem tittar fram bakom vassen?",img:"13-task-basket",alt:["Rita den brinnande busken. Var står Mose?","Rita Mose som prins i faraos palats."]}
+  ]},
+  {name:"Kväll 2",sub:"Plågorna och havet",cover:"13-red-sea",steps:[
+   {quiz:"three",facts:[95,96,97,98,99,100,101,102,103,104],title:"Kvällens tre"},
+   {play:[
+    ["l6-c-1","egypt",[["13-moses-aaron-pharaoh"],["13-moses-aaron-pharaoh"],["13-moses-aaron-pharaoh"],["13-plagues",{card:"Tio plågor\n= hemsökelser",music:"flood"}],["13-frogs"],["13-plagues"],["13-hail-locusts",{img2:"13-darkness",at:.7}]]],
+    ["l6-c-2",null,[["13-darkness"],["13-pharaoh-night"],["13-exodus",{music:"journey",sfx:"goat-herd-moving"}],["13-exodus",{card:"Påsk, pesach"}],["13-chariots",{music:"flood",sfx:"horse-gallop-dirt"}]]]
+   ]},
+   {spot:"13-plagues",find:[["Grodor",30,70,9],["Flugor",60,30,9],["Gräshoppor",75,60,9]],title:"Hitta plågorna i bilden",done:"Du hittade plågorna: grodor, flugor och gräshoppor."},
+   {play:[
+    ["l6-d-1","flood",[["13-at-the-shore"],["13-at-the-shore"],["13-red-sea",{music:"creation",sfx:"choir-shine"}],["13-red-sea"],["13-safe-shore",{sfx:"deep-water-bubbles"}],["13-safe-shore",{music:"reunion",sfx:"crowd-cheering"}]]],
+    ["l6-d-2","journey",[["13-wandering",{card:"Det förlovade landet\nKanaan"}],["13-commandments",{sfx:"choir-shine"}],["13-commandments",{card:"Hedra din far och din mor\nDu ska inte stjäla\nDu ska inte ljuga om någon annan"}],["13-commandments"],["13-wandering",{card:"40 år i öknen",sfx:"desert-wind"}],["13-moses-old",{card:"Profet = Guds sändebud",music:"selma-theme"}],["13-wandering"]]]
+   ]},
+   {quiz:["k13-101-1","k13-101-2","k13-111-1","k13-108-2"],title:"Bokens frågor"},
+   {feel:["rädd","arg","modig","glad","ledsen","orolig","förvånad","lättad","tacksam","stolt"],lures:["uttråkad","sömnig","busig","kittlig"],title:"Känslor",
+    moments:[["Havet har delat sig och hela folket har kommit över.","lättad",["uttråkad","arg"]],["Mose ser vakten skrika åt slaven.","arg",["glad","sömnig"]],
+     ["Rösten ur busken säger åt Mose att gå till farao.","rädd",["stolt","uttråkad"]],["Prinsessan hittar en gråtande baby i en korg.","förvånad",["arg","stolt"]],["Mamman sätter korgen i floden.","orolig",["glad","uttråkad"]]]},
+   {imgorder:[["13-task-basket","Korgen"],["13-task-prince","Prinsen"],["13-task-bush","Busken"],["13-task-pharaoh","Farao"],["13-task-plagues","Plågorna"],["13-task-sea","Havet"]],pick:5,title:"Lägg bilderna i ordning"},
+   {mapq:6,title:"Var hände det?"},
+   {treeq:6,title:"Släktträdet"},
+   {draw:"Rita havet som delar sig. Var är folket? Var är vattnet?",img:"13-task-sea",alt:["Rita stentavlorna med budorden.","Rita grodorna som hoppar överallt i Egypten."]}
+  ]}
+ ]};
+const L6ON=!!ALIGN["l6-a-1"];
+if(L6ON)LESSONS.push(L6); else for(let i=Q.length-1;i>=0;i--)if(Q[i].c.startsWith("k13"))Q.splice(i,1);
+const CH={k7:"Bibeln",k9:"Berättelser i Gamla testamentet",k10:"Abrahams resa",k11:"Jakobs och Esaus gräl",k12:"Josef ger förlåtelse",k13:"Mose får en uppgift"};
+const WHO={josef:["12-face-josef","Josef"],brothers:["12-face-brothers","Bröderna"],jacob:["12-face-jacob","Jakob"],
+ guard:["13-face-guard","Vakten"],moses:["13-face-moses","Mose"],bush:["13-face-bush","Rösten ur busken"],miriam:["13-face-miriam","Miriam"]};
 // Selmas förklaring när ett svar blir fel, en per fakta
-const EXPL=f=>f>=78&&f<=86?["explain-l5-1",f-78]:f>=87&&f<=94?["explain-l5-2",f-87]:null;
+const EXPL=f=>{const e=f>=78&&f<=86?["explain-l5-1",f-78]:f>=87&&f<=94?["explain-l5-2",f-87]:f>=95&&f<=104?["explain-l6-1",f-95]:f>=105&&f<=114?["explain-l6-2",f-105]:null;return e&&ALIGN[e[0]]?e:null};
 // Replikbanken. Appen slumpar och undviker de senast använda.
 const seq=(f,n)=>Array.from({length:n},(_,i)=>[f,i]);
 const RB={
@@ -526,6 +748,8 @@ const RB={
  streak:[["general-1",7]].concat(seq("streak-2",4)),
  hello:seq("hello-2",8), hello2:seq("hello-part2",2), bye:seq("bye-2",8)
 };
+// Nya omgångar av repliker (right-3, wrong-3 …) kommer med automatiskt när filerna finns i ALIGN
+for(const [k,f] of [["right","right-3"],["wrong","wrong-3"],["lead","wrong-3"],["streak","streak-3"],["hello","hello-3"],["bye","bye-3"]])if(ALIGN[f])RB[k]=RB[k].concat(seq(f,ALIGN[f].paras.length));
 const recent={};
 function say(kind){
   const r=recent[kind]||(recent[kind]=[]);
@@ -538,7 +762,7 @@ function say(kind){
 
 // ---------- Sparat ----------
 const KEY="religion.v1";
-function loadS(){const d=()=>({lessons:{},best:{},stats:{},ev:{},plays:{},diary:[]});try{return Object.assign(d(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return d()}}
+function loadS(){const d=()=>({lessons:{},best:{},stats:{},ev:{},plays:{},diary:[],drawings:[]});try{return Object.assign(d(),JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return d()}}
 let S=loadS();
 function saveS(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -691,7 +915,7 @@ function openEvening(id,k){
   show("player");
 }
 function nextStep(){
-  if(!EV)return; EV.i++; const s=EV.steps[EV.i];
+  if(!EV)return; stopCam(); EV.i++; const s=EV.steps[EV.i];
   if(!s){finishEvening();return}
   if(s.play){
     beats=buildBeats({parts:s.play}); bi=0; curChunk=null;
@@ -700,10 +924,12 @@ function nextStep(){
   } else if(s.quiz){
     let list;
     if(s.quiz==="three"){ // tre frågor ur kväll 1, en per fakta
-      list=shuffle([78,79,80,81,82,83,84,85]).slice(0,3).map(f=>pickVar(f,1+(S.plays.k12||0)%3));
-    } else list=s.quiz.map(id=>Q.find(q=>q.id===id));
+      list=shuffle(s.facts||[78,79,80,81,82,83,84,85]).slice(0,3).map(f=>pickVar(f,1+(S.plays[L.quiz]||0)%3));
+    } else{list=s.quiz.map(id=>Q.find(q=>q.id===id));if(s.take)list=shuffle(list).slice(0,s.take)}
     startQuiz("mini",{list,title:s.title,onEnd:nextStep});
-  } else showTask(s);
+  } else if(s.mapq)openMap({task:1,upto:s.mapq});
+  else if(s.treeq)openTree({task:1,upto:s.treeq});
+  else showTask(s);
 }
 function finishEvening(){
   const key=L.id+"-"+EV.k; S.ev[key]=Date.now();
@@ -711,7 +937,7 @@ function finishEvening(){
   saveS();
   const last=EV.k===L.ev.length-1; EV=null;
   show("player"); setCard(null); pause();
-  $("#say").textContent=last?"Nu kan du hela berättelsen om Josef. Bra jobbat!":"Fortsättning följer nästa kväll. Bra jobbat!";$("#say").classList.remove("hide");
+  $("#say").textContent=last?(L.doneMsg||"Nu kan du hela berättelsen om Josef. Bra jobbat!"):"Fortsättning följer nästa kväll. Bra jobbat!";$("#say").classList.remove("hide");
   $("#bigstart").innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${last?'<button class="btn" id="toQuiz" type="button">Frågor om lektionen</button>':""}<button class="btn" style="background:#f3e6c9;color:#2b1d12" id="toHome" type="button">Tillbaka till tältet</button></div>`;
   $("#bigstart").style.display="";
   if(last)$("#toQuiz").onclick=()=>{resetBig();startQuiz(L.quiz)};
@@ -834,7 +1060,7 @@ function pickVar(f,n){
 function factWrong(f){let w=0;for(const q of Q)if(q.f===f&&q.v){const s=S.stats[q.id];if(s)w+=s.w*2-s.r*.5}return w}
 function examPool(){ // gamla kapitel som de är, kapitel 12 med en slumpad variant per fakta
   const out=Q.filter(q=>!q.v&&!q.c.endsWith("t"));
-  for(let f=78;f<=94;f++)out.push(pickVar(f,0));
+  for(const f of new Set(Q.filter(q=>q.v).map(q=>q.f)))out.push(pickVar(f,0));
   return out;
 }
 function pickChapter(kind){
@@ -851,7 +1077,7 @@ function pickExam(){
   const w=q=>{const s=S.stats[q.id];return 1+(s?s.w*2-s.r*.5:1)+(q.x?-.5:0)};
   const pool=shuffle(rest).sort((a,b)=>w(b)-w(a));
   const chosen=writes.slice(0,5);
-  for(const ch of ["k7","k9","k10","k11","k12"]) for(const q of pool.filter(q=>q.c===ch).slice(0,2)) chosen.push(q);
+  for(const ch of ["k7","k9","k10","k11","k12","k13"]) for(const q of pool.filter(q=>q.c===ch).slice(0,2)) chosen.push(q);
   for(const q of pool){if(chosen.length>=15)break;if(!chosen.includes(q))chosen.push(q)}
   return shuffle(chosen.slice(0,15));
 }
@@ -878,7 +1104,7 @@ function renderQ(){
     <div class="qimg"><img src="img/${q.img||"style-anchor"}.webp" alt="">${q.card?`<div class="card show">${q.card}</div>`:""}</div>
     <div class="qside">${q.t==="who"?`<blockquote class="bubble">”${q.q}”</blockquote><p class="mark" style="margin-top:8px">Vem sa det?</p>`:`<h3 class="q">${q.q}</h3>`}<div id="ans"></div>
     <div class="fb" id="fb" aria-live="polite"></div><div class="qbtns" id="qb"></div></div>`;
-  const A=$("#ans");
+  const A=$("#ans");A.style.gridTemplateColumns="";
   if(q.x&&!z.said.x){z.said.x=1;clip("general-2",10)}
   if(!q.t||q.t==="mc"){
     A.className="opts";
@@ -886,7 +1112,8 @@ function renderQ(){
       b.dataset.v=t;b.innerHTML=`<span class="n">${"ABCD"[k]}</span>${t}`;b.onclick=()=>answerMC(b,t===q.a[0]);A.appendChild(b)});
   } else if(q.t==="who"){
     A.className="faces";
-    Object.keys(WHO).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="facebtn";b.dataset.v=k;
+    const who=q.who||["josef","brothers","jacob"];A.style.gridTemplateColumns=`repeat(${who.length},1fr)`;
+    who.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="facebtn";b.dataset.v=k;
       b.innerHTML=`<img src="img/${WHO[k][0]}.webp" alt=""><span>${WHO[k][1]}</span>`;
       b.onclick=()=>{if(A.dataset.done)return;A.dataset.done=1;
         A.querySelectorAll(".facebtn").forEach(x=>{if(x.dataset.v===q.a[0])x.classList.add("right")});
@@ -973,7 +1200,7 @@ function endQuiz(){
   $("#again").onclick=()=>startQuiz(k);$("#home2").onclick=()=>{stopMusic();renderHome();show("home")};
   (k==="exam"&&pct>=80?clip("general-1",11):clip("general-2",12)).then(()=>{if(pct===100)clip("general-1",10)});
 }
-$("#qBack").onclick=()=>{EV=null;QZ=null;clearInterval(glassT);stopMusic();renderHome();show("home")};
+$("#qBack").onclick=()=>{EV=null;QZ=null;stopCam();clearInterval(glassT);stopMusic();renderHome();show("home")};
 
 // ---------- Uppgifter: ordna bilder, dagbok, rita ----------
 let glassT;
@@ -986,16 +1213,17 @@ function showTask(s){
   $("#qTitle").textContent=s.title||"Rita en bild"; show("quiz");
   const W=$("#qwrap");
   if(s.imgorder){
-    const right=s.imgorder.map(x=>x[0]); let picked=[];
-    W.innerHTML=`<div class="task"><h3>Vad hände först? Tryck på bilderna i rätt ordning.</h3><div class="pics" id="pics"></div><div id="tdone"></div></div>`;
+    let items=s.imgorder; if(s.pick&&items.length>s.pick){const drop=shuffle(items).slice(0,items.length-s.pick);items=items.filter(x=>!drop.includes(x))}
+    const right=items.map(x=>x[0]); let picked=[];
+    W.innerHTML=`<div class="task"><h3>Vad hände först? Tryck på bilderna i rätt ordning.</h3><div class="pics${items.length>4?" six":""}" id="pics"></div><div id="tdone"></div></div>`;
     const draw=()=>{$("#pics").querySelectorAll(".pic").forEach(b=>{const k=picked.indexOf(b.dataset.v);b.classList.toggle("picked",k>=0);b.querySelector(".no").style.display=k>=0?"":"none";b.querySelector(".no").textContent=k+1})};
-    let order=shuffle(s.imgorder); if(order.every((x,i)=>x[0]===right[i]))order=order.reverse();
+    let order=shuffle(items); if(order.every((x,i)=>x[0]===right[i]))order=order.reverse();
     order.forEach(([img,name])=>{const b=document.createElement("button");b.type="button";b.className="pic";b.dataset.v=img;b.setAttribute("aria-label",name);
       b.innerHTML=`<img src="img/${img}.webp" alt=""><span class="no" style="display:none"></span>`;
       b.onclick=()=>{if(W.dataset.done)return;const k=picked.indexOf(img);if(k>=0)picked.splice(k,1);else picked.push(img);draw();
         if(picked.length===right.length){
           if(picked.every((p,i)=>p===right[i])){W.dataset.done=1;$("#pics").querySelectorAll(".pic").forEach(x=>x.classList.add("ok"));
-            const l=say("right");clip(l[0],l[1]);taskDone("Rätt ordning: dräkten, brunnen, karavanen och sorgen.")}
+            const l=say("right");clip(l[0],l[1]);taskDone(s.pick?"Rätt ordning: "+items.map(x=>x[1].toLowerCase()).join(", ")+".":"Rätt ordning: dräkten, brunnen, karavanen och sorgen.")}
           else{const l=say("wrong");clip(l[0],l[1]);setTimeout(()=>{picked=[];draw()},900)}}};
       $("#pics").appendChild(b)});
     delete W.dataset.done;
@@ -1014,16 +1242,221 @@ function showTask(s){
       S.diary.push({t:Date.now(),day,text:v});saveS();$("#dsave").disabled=true;$("#dskip").style.display="none";
       const l=say("right");clip(l[0],l[1]);taskDone("Sparat i Selmas packväska.")};
     $("#dskip").onclick=()=>nextStep();
+  } else if(s.spot){
+    const left=s.find.map(x=>x[0]); let miss=0;
+    W.innerHTML=`<div class="task"><h3>Hitta plågorna i bilden. Tryck på dem.</h3><div class="chips" id="spChips"></div><div class="spot" id="spot"><img src="img/${s.spot}.webp" alt=""></div><div id="tdone"></div></div>`;
+    const chips=()=>{$("#spChips").innerHTML=s.find.map(x=>`<span class="chip${left.includes(x[0])?"":" got"}">${x[0]}</span>`).join("")};chips();
+    $("#spot").onclick=e=>{if(!left.length)return;const r=$("#spot").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+      const hit=s.find.find(f=>left.includes(f[0])&&Math.hypot(x-f[1],(y-f[2])*r.height/r.width)<=f[3]);
+      const mark=(f,cls,txt)=>{const m=document.createElement("span");m.className=cls;m.style.left=f[1]+"%";m.style.top=f[2]+"%";m.textContent=txt;$("#spot").appendChild(m);return m};
+      if(hit){left.splice(left.indexOf(hit[0]),1);mark(hit,"ring","Plåga: "+hit[0].toLowerCase());sfx("bell-chime");chips();
+        if(!left.length){const l=say("right");clip(l[0],l[1]);taskDone(s.done||"Du hittade alla.")}}
+      else if(++miss%4===0){const m=mark(s.find.find(f=>left.includes(f[0])),"hintring","");setTimeout(()=>m.remove(),1700)}};
+  } else if(s.feel){
+    const lures=shuffle(s.lures).slice(0,3), sel=new Set();
+    W.innerHTML=`<div class="task"><h3>Vilka känslor fanns i berättelsen?</h3><p id="fhint">Välj minst fem känslor som någon i berättelsen kände. Några av orden hör inte dit.</p><div class="cloud" id="cloud"></div><div class="qbtns" id="fbtns"><button class="btn big" type="button" id="fok">Klar</button></div><div id="fmom"></div><div id="tdone"></div></div>`;
+    clip("general-2",8);
+    shuffle(s.feel.concat(lures)).forEach(t=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{if(W.dataset.done)return;sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle("sel");b.setAttribute("aria-pressed",sel.has(t))};$("#cloud").appendChild(b)});
+    delete W.dataset.done;
+    $("#fok").onclick=()=>{
+      if(sel.size<5){$("#fhint").textContent="Välj minst fem känslor. Du har valt "+sel.size+".";return}
+      W.dataset.done=1;const bad=[...sel].filter(t=>lures.includes(t));
+      $("#cloud").querySelectorAll(".opt").forEach(b=>{const t=b.textContent;b.classList.remove("sel");if(lures.includes(t)){if(sel.has(t))b.classList.add("wrong");else b.style.opacity=.4}else b.classList.add("right")});
+      $("#fhint").textContent=bad.length?"De gröna känslorna finns i berättelsen. "+bad.join(" och ")+" hittar jag inte där.":"Ja, alla de känslorna finns i berättelsen.";
+      const l=say(bad.length?"wrong":"right");clip(l[0],l[1]);
+      const m=s.moments[Math.random()*s.moments.length|0];
+      $("#fbtns").innerHTML="";
+      $("#fmom").innerHTML=`<h3 style="margin-top:6px">${m[0]}</h3><p>Vilken känsla passar bäst?</p><div class="tf" style="grid-template-columns:repeat(3,1fr);margin-top:8px" id="fopts"></div>`;
+      shuffle([m[1]].concat(m[2])).forEach(t=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+        b.onclick=()=>{if($("#fopts").dataset.done)return;$("#fopts").dataset.done=1;
+          $("#fopts").querySelectorAll(".opt").forEach(x=>{if(x.textContent===m[1])x.classList.add("right")});
+          if(t!==m[1])b.classList.add("wrong");const l=say(t===m[1]?"right":"wrong");clip(l[0],l[1]);taskDone(t===m[1]?"Just det: "+m[1]+".":"Jag tror mest på: "+m[1]+".")};
+        $("#fopts").appendChild(b)});
+    };
   } else if(s.draw){
-    W.innerHTML=`<div class="task"><div class="drawcard"><img src="img/${s.img}.webp" alt=""><div style="display:flex;flex-direction:column;gap:14px">
-      <h3>Rita på papper</h3><p style="font-family:var(--serif);font-size:1.35rem;line-height:1.35">${s.draw}</p>
+    const again=EV&&S.ev[L.id+"-"+EV.k]&&s.alt, text=again?s.alt[Math.random()*s.alt.length|0]:s.draw, canCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+    W.innerHTML=`<div class="task"><div class="drawcard"><div id="camBox"><img src="img/${s.img}.webp" alt=""></div><div style="display:flex;flex-direction:column;gap:14px">
+      <h3>Rita på papper</h3><p style="font-family:var(--serif);font-size:1.35rem;line-height:1.35">${text}</p>
       <div class="glass" aria-hidden="true"><i id="sand"></i></div><p class="mark">Timglaset rinner i tre minuter. Du får rita längre om du vill.</p>
-      <div class="qbtns"><button class="btn big" type="button" id="ddone">Klar!</button><button class="btn alt" type="button" id="dskip">Hoppa över</button></div><div id="tdone"></div></div></div></div>`;
+      <div class="qbtns"><button class="btn big" type="button" id="ddone">Klar!</button><button class="btn alt" type="button" id="dskip">Hoppa över</button></div>
+      ${canCam?'<div class="qbtns"><button class="btn alt" type="button" id="camBtn">Visa teckningen för kameran</button></div><p class="mark" id="camMsg">Om du vill kan du spara en bild av teckningen i Selmas packväska.</p>':""}<div id="tdone"></div></div></div></div>`;
+    if(canCam)$("#camBtn").onclick=()=>camStart(text);
     const t0=Date.now();clearInterval(glassT);
     glassT=setInterval(()=>{const k=Math.max(0,1-(Date.now()-t0)/180000);const e=$("#sand");if(!e){clearInterval(glassT);return}e.style.transform=`scaleX(${k})`;if(!k)clearInterval(glassT)},1000);
     $("#ddone").onclick=()=>{$("#ddone").disabled=true;$("#dskip").disabled=true;clearInterval(glassT);const l=say("right");clip(l[0],l[1]).then(nextStep)};
     $("#dskip").onclick=()=>{if($("#ddone").disabled)return;clearInterval(glassT);nextStep()};
   }
+}
+
+// ---------- Släktträdet ----------
+// [id, namn, bild, lektion som låser upp, text]
+const TREE=[
+ {p:[["abraham","Abraham","tree-abraham",3,"En patriark, alltså en förfader. Namnet betyder: pappa till många."],["sara","Sara","tree-sara",3,"Abrahams fru. Hon skrattade när hon hörde att hon skulle få barn."]]},
+ {link:"fick sonen",p:[["isak","Isak","tree-isaac",3,"Abrahams och Saras son. Namnet betyder: han skrattar."],["rebecka","Rebecka","tree-rebecca",4,"Isaks fru och tvillingarnas mamma. Hon hjälpte Jakob att få välsignelsen."]]},
+ {link:"fick tvillingarna",p:[["esau","Esau","tree-esau",4,"Den äldre tvillingen, en skicklig jägare. Till sist förlät han sin bror."],["jakob","Jakob","tree-jacob",4,"Den yngre tvillingen. Han fick välsignelsen, och senare namnet Israel."]]},
+ {link:"Jakob fick tolv söner",p:[["josef","Josef","12-face-josef",5,"Jakobs älsklingsbarn. Han blev faraos favorit i Egypten och förlät sina bröder."],["broderna","Bröderna","12-face-brothers",5,"Josefs elva bröder. De sålde Josef, men bad senare om förlåtelse."]]},
+ {link:"många år senare, ur Israels folk",p:[["miriam","Miriam","13-face-miriam",6,"Moses storasyster. Hon vaktade korgen i vassen."],["aron","Aron","13-face-aaron",6,"Moses bror, en god talare."],["mose","Mose","13-face-moses",6,"Han ledde Israels folk ur slaveriet och förmedlade de tio budorden."]]}
+];
+let force=0, TP=null, extraTask=false;
+const opened=n=>(n<6||L6ON)&&(!!S.lessons[n]||force>=n);
+function leaveExtra(){EV=null;TP=null;MQ=null;force=0;stopMusic();renderHome();show("home")}
+function extraDone(box,again){
+  if(extraTask){$(box).innerHTML=`<button class="btn big" type="button" id="xNext">Vidare</button>`;$("#xNext").onclick=()=>{$(box).innerHTML="";nextStep()};$("#xNext").focus()}
+  else{$(box).innerHTML=`<button class="btn" type="button" id="xAgain">Öva igen</button>`;$("#xAgain").onclick=again}
+}
+function openTree(o){
+  force=o&&o.upto||0; extraTask=!!(o&&o.task); TP=null;
+  show("tree"); drawTree(); treeInfo();
+  if(extraTask)treePractice();
+  else{$("#trChips").innerHTML="";$("#trBtns").innerHTML=`<button class="btn" type="button" id="trPr">Öva namnen</button>`;$("#trPr").onclick=treePractice}
+}
+function treeInfo(p,open){
+  $("#trInfo").innerHTML=!p?`<span class="mark">Tryck på en person, så berättar jag vem det är. Grenarna växer fram när du lyssnar på lektionerna.</span>`
+   :open?`<img class="face" src="img/${p[2]}.webp" alt=""><div><b>${p[1]}</b><p>${p[4]}</p></div>`
+   :`<span class="mark">Den här grenen växer fram när du har lyssnat på lektion ${p[3]}.</span>`;
+}
+function drawTree(){
+  const B=$("#branch");B.innerHTML="";
+  TREE.forEach(g=>{
+    if(g.link){const t=document.createElement("div");t.className="twig";t.textContent=g.p.some(p=>opened(p[3]))?g.link:"";B.appendChild(t)}
+    const d=document.createElement("div");d.className="gen";
+    g.p.forEach(p=>{
+      const open=opened(p[3]), hid=TP&&TP.left.includes(p[0]);
+      const b=document.createElement("button");b.type="button";b.className="leaf"+(open?"":" lock")+(TP&&open&&!hid?" hit":"");
+      b.innerHTML=(open?`<img src="img/${p[2]}.webp" alt="">`:`<span class="q">?</span>`)+`<b>${open?(hid?"?":p[1]):"Lektion "+p[3]}</b>`;
+      b.setAttribute("aria-label",open&&!hid?p[1]:open?"Okänd person":"Låst gren");
+      b.onclick=()=>{
+        if(!TP){document.querySelectorAll(".leaf").forEach(x=>x.classList.remove("on"));b.classList.add("on");treeInfo(p,open);return}
+        if(!open||!hid)return;
+        if(!TP.sel){$("#trInfo").innerHTML=`<span class="mark">Välj först ett namn här ovanför. Tryck sedan på rätt person.</span>`;return}
+        if(TP.sel===p[0]){TP.left.splice(TP.left.indexOf(p[0]),1);TP.sel=null;sfx("bell-chime");drawTree();treeChips();
+          if(!TP.left.length){TP=null;drawTree();$("#trChips").innerHTML="";$("#trInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Hela släkten på plats.</b><p>Från Abraham och framåt, gren för gren.</p></div>`;
+            clip(...say("right"));extraDone("#trBtns",treePractice)}}
+        else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(!TP.told){TP.told=1;clip(...say("wrong"))}}
+      };
+      d.appendChild(b)});
+    B.appendChild(d)});
+}
+function treeChips(){
+  const C=$("#trChips");C.innerHTML="";
+  TP.order.filter(id=>TP.left.includes(id)).forEach(id=>{const p=TREE.flatMap(g=>g.p).find(x=>x[0]===id);
+    const b=document.createElement("button");b.type="button";b.textContent=p[1];b.className=TP.sel===id?"on":"";
+    b.onclick=()=>{TP.sel=id;treeChips()};C.appendChild(b)});
+}
+function treePractice(){
+  const ids=TREE.flatMap(g=>g.p).filter(p=>opened(p[3])).map(p=>p[0]);
+  if(ids.length<2){$("#trInfo").innerHTML=`<span class="mark">Lyssna först på lektion 3, så får trädet sina första grenar.</span>`;return}
+  TP={left:ids.slice(),order:shuffle(ids),sel:null};
+  $("#trBtns").innerHTML="";
+  $("#trInfo").innerHTML=`<span class="mark">Vem är vem? Välj ett namn och tryck sedan på rätt person.</span>`;
+  drawTree();treeChips();
+}
+$("#trBack").onclick=leaveExtra;
+
+// ---------- Kartan ----------
+// Platser i procent av kartbilden, vägar i kartans koordinater (1100 × 618)
+const PLACES={babylon:["Babylon",81.8,40.5],haran:["Haran",58.2,12.5],kanaan:["Kanaan",45.9,46.9],egypten:["Egypten",24.6,58],nilen:["Nilen",24.4,72.5],hav:["Röda havet",32,63.4],berg:["Berget",38.6,77.7]};
+const ROUTES=[
+ [3,"#c4571b","Abraham","Abraham och Sara reste från Babylon till Kanaan, det förlovade landet.","M900 250C840 200 760 130 645 80S540 200 508 285",["babylon","kanaan"]],
+ [4,"#3f6b2a","Jakob","Jakob flydde från Kanaan till släktingar långt borta, i Haran. Tjugo år senare kom han hem igen.","M520 286C560 220 600 140 652 90",["kanaan","haran"]],
+ [5,"#8a4f9e","Josef","Karavanen förde Josef från Kanaan till Egypten. Senare flyttade hela familjen dit.","M498 298C450 330 390 348 345 342S298 346 276 350",["kanaan","egypten"]],
+ [6,"#1d6f78","Mose","Mose ledde Israels folk ut ur Egypten, genom Röda havet och öknen, förbi berget där han fick budorden, mot Kanaan. Vandringen tog fyrtio år.","M278 362C300 380 330 388 352 392C380 420 405 450 425 480C470 470 525 425 542 362C546 336 536 316 522 302",["egypten","nilen","hav","berg","kanaan"]]
+];
+const MAPQ=[[3,"Var föddes Abraham?","babylon"],[3,"Var låg det förlovade landet, dit Abraham och Sara kom?","kanaan"],[4,"Var bodde tvillingarna Jakob och Esau?","kanaan"],
+ [5,"Vart förde karavanen Josef?","egypten"],[6,"Var hittade prinsessan korgen?","nilen"],[6,"Vilket hav delade sig?","hav"],[6,"Var fick Mose de tio budorden?","berg"],[6,"Vart var Israels folk på väg?","kanaan"]];
+let MQ=null, mapSel=0;
+function openMap(o){
+  force=o&&o.upto||0; extraTask=!!(o&&o.task); MQ=null;
+  const open=ROUTES.filter(r=>opened(r[0])); mapSel=open.length?open[open.length-1][0]:0;
+  show("map"); drawMap();
+  if(extraTask)mapPractice(o.upto);
+  else mapIdle();
+}
+function mapIdle(){
+  const r=ROUTES.find(x=>x[0]===mapSel);
+  $("#mapInfo").innerHTML=r?`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Lektion ${r[0]}: ${r[2]}</b><p>${r[3]}</p></div>`
+   :`<span class="mark">Lyssna först på lektion 3, så ritar jag in Abrahams resa på kartan.</span>`;
+  $("#mapBtns").innerHTML=r?`<button class="btn" type="button" id="mapPr">Öva på kartan</button>`:"";
+  if(r)$("#mapPr").onclick=()=>mapPractice();
+}
+function drawMap(){
+  const open=ROUTES.filter(r=>opened(r[0]));
+  $("#mapsvg").innerHTML=open.map(r=>{const on=!MQ&&r[0]===mapSel;
+    return `<path d="${r[4]}" fill="none" stroke="#fff8ea" stroke-width="${on?9:6}" stroke-linecap="round" opacity="${on?.9:.5}"/>
+      <path d="${r[4]}" fill="none" stroke="${r[1]}" stroke-width="${on?5:3.5}" stroke-linecap="round" stroke-dasharray="2 11" opacity="${on?1:.75}"/>`
+      +(on?`<circle r="8" fill="${r[1]}" stroke="#fff8ea" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="${r[4]}"/></circle>`:"")}).join("");
+  const box=$("#mapbox");box.querySelectorAll(".pl").forEach(x=>x.remove());
+  const seen=new Set(open.flatMap(r=>r[5]));
+  for(const k of Object.keys(PLACES)){ if(!seen.has(k))continue;
+    const [name,x,y]=PLACES[k];const b=document.createElement("button");b.type="button";b.className="pl"+(MQ&&!MQ.found.has(k)?" hide":"")+(MQ&&MQ.found.has(k)?" hit":"");
+    b.style.left=x+"%";b.style.top=y+"%";b.dataset.k=k;b.innerHTML=`<i></i><span>${name}</span>`;b.setAttribute("aria-label",MQ&&!MQ.found.has(k)?"Plats":name);
+    b.onclick=()=>mapTap(k,b);box.appendChild(b)}
+  const C=$("#rchips");C.innerHTML="";
+  if(!MQ)ROUTES.forEach(r=>{const b=document.createElement("button");b.type="button";b.className="rchip"+(r[0]===mapSel?" on":"");b.style.setProperty("--c",r[1]);
+    const ok=opened(r[0]);b.disabled=!ok;b.textContent=ok?`${r[0]} · ${r[2]}`:`Lektion ${r[0]}`;b.onclick=()=>{mapSel=r[0];drawMap();mapIdle()};C.appendChild(b)});
+}
+function mapPractice(upto){
+  let qs=MAPQ.filter(q=>opened(q[0]));
+  if(!qs.length){mapIdle();return}
+  if(upto)qs=shuffle(qs.filter(q=>q[0]===upto)).slice(0,3).concat(shuffle(qs.filter(q=>q[0]<upto)).slice(0,1));
+  else qs=shuffle(qs).slice(0,4);
+  MQ={list:qs,i:0,found:new Set(),miss:0,told:0};
+  $("#mapBtns").innerHTML=""; drawMap(); mapAsk();
+}
+function mapAsk(){
+  const q=MQ.list[MQ.i];MQ.miss=0;
+  $("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>${q[1]}</b><p>Tryck på rätt plats på kartan. Fråga ${MQ.i+1} av ${MQ.list.length}.</p></div>`;
+}
+function mapTap(k,b){
+  if(!MQ){const r=ROUTES.filter(r=>opened(r[0])&&r[5].includes(k)).pop();if(r){mapSel=r[0];drawMap();mapIdle()}return}
+  if(MQ.wait)return;
+  const q=MQ.list[MQ.i];
+  if(k===q[2]){MQ.found.add(k);MQ.wait=1;sfx("bell-chime");drawMap();
+    $("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Rätt! ${PLACES[k][0]}.</b></div>`;
+    setTimeout(()=>{if(!MQ)return;MQ.wait=0;MQ.i++;
+      if(MQ.i<MQ.list.length){mapAsk();return}
+      MQ=null;drawMap();$("#mapInfo").innerHTML=`<img class="face" src="img/selma-head-closeup.webp" alt=""><div><b>Du hittar på kartan.</b><p>Lägg märke till att flera berättelser handlar om samma land: Kanaan.</p></div>`;
+      clip(...say("right"));extraDone("#mapBtns",()=>mapPractice())},1100)}
+  else{b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");if(!MQ.told){MQ.told=1;clip(...say("wrong"))}
+    if(++MQ.miss>=2){const t=$(`.pl[data-k="${q[2]}"]`);t.classList.remove("pulse");void t.offsetWidth;t.classList.add("pulse")}}
+}
+$("#mapBack").onclick=leaveExtra;
+$("#treeBtn").onclick=()=>{ctx();openTree()};
+$("#mapBtn").onclick=()=>{ctx();openMap()};
+
+// ---------- Packväskan: dagbok och teckningar ----------
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const dstr=t=>new Date(t).toLocaleDateString("sv-FI",{day:"numeric",month:"long"});
+$("#bagBtn").onclick=()=>{
+  const dr=S.drawings||[], di=S.diary||[];
+  $("#bagBody").innerHTML=(dr.length||di.length?"":`<p>Packväskan är tom än så länge. Här hamnar det du skriver i dagboken och teckningarna du visar för kameran.</p>`)
+   +(dr.length?`<p><b>Teckningar</b></p><div class="bagpics">${dr.slice().reverse().map(d=>`<figure><img src="${d.img}" alt="Teckning"><figcaption>${dstr(d.t)}</figcaption></figure>`).join("")}</div>`:"")
+   +(di.length?`<p><b>Dagboken</b></p>${di.slice().reverse().map(d=>`<p class="bagnote"><b>${esc(d.day)}</b> · ${dstr(d.t)}\n${esc(d.text)}</p>`).join("")}`:"");
+  $("#bag").showModal();
+};
+// Kameran i rituppgiften. Bilden sparas bara i den här webbläsaren.
+let camStream=null;
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}}
+function camStart(task){
+  const box=$("#camBox"), msg=t=>{$("#camMsg").textContent=t};
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}},audio:false}).then(st=>{
+    camStream=st;
+    box.innerHTML=`<video id="cam" autoplay playsinline muted></video>`;$("#cam").srcObject=st;
+    $("#camBtn").textContent="Ta bild";msg("Håll upp teckningen framför kameran.");
+    $("#camBtn").onclick=()=>{
+      const v=$("#cam"); if(!v.videoWidth)return;
+      const k=Math.min(1,900/v.videoWidth), c=document.createElement("canvas");c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);
+      c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+      const url=c.toDataURL("image/jpeg",.72); stopCam();
+      box.innerHTML=`<img src="${url}" alt="Din teckning">`;
+      if(!S.drawings)S.drawings=[];
+      S.drawings.push({t:Date.now(),task,img:url});
+      try{localStorage.setItem(KEY,JSON.stringify(S));msg("Sparat i Selmas packväska.")}
+      catch(e){S.drawings.pop();msg("Packväskan är full, så bilden gick inte att spara. Visa teckningen för någon hemma i stället.")}
+      $("#camBtn").style.display="none";
+    };
+  }).catch(()=>{msg("Kameran gick inte att starta. Visa teckningen för någon hemma i stället.");$("#camBtn").style.display="none"});
 }
 
 // ---------- Start ----------
