@@ -301,7 +301,7 @@ body.gridq #talk,body.gridq #know{display:none}
 </style>
 </head>
 <body>
-<a id="toSchool" href="../skola/">🏫 Sagaskolan</a>
+<a id="toSchool" href="../matte/">← Matte</a>
 
 <!-- ============ STARTSIDAN ============ -->
 <div id="home" class="view on"></div>
@@ -1298,6 +1298,9 @@ function endDuel(w){
 /* ================= Start ================= */
 document.addEventListener("touchstart",()=>ac(),{once:true});
 renderHome();
+// Direktlänkar från mattemenyn: ?go=troll, ?go=tabell, ?go=songs
+{const go=new URLSearchParams(location.search).get("go");
+ if(go&&S.av.img){history.replaceState(null,"",location.pathname);setTimeout(()=>{if(go==="troll")trollFight();else if(go==="tabell")vanishSheet();else if(go==="songs")plSheet()},150)}}
 if(!S.av.img)setTimeout(()=>avatarSheet(true),400);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

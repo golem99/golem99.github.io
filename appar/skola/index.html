@@ -181,7 +181,7 @@ function load(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e)
 // Klassrummen. Nya ämnen läggs till här.
 const ROOMS=[
   {id:"finska",name:"Finska",c:"var(--fi)",href:"../siili/",img:"../siili/img6/vilkutan.webp",alt:"Siili vinkar",who:"Siili lär dig finska",inside:"Tervetuloa!"},
-  {id:"matte",name:"Matematik",c:"var(--ma)",href:"../sjuan/",img:"../sjuan/img/troll-friendly.webp",alt:"Matematiktrollet",who:"Tabellresan",inside:"Välkommen ombord!"},
+  {id:"matte",name:"Matematik",c:"var(--ma)",href:"../matte/",img:"../sjuan/img/troll-friendly.webp",alt:"Matematiktrollet",who:"Matte och klockan",inside:"Välkommen!"},
   {id:"omg",name:"Omgivningslära",c:"var(--sv)",href:"../omgivningslara/",img:"../omgivningslara/icon-192.png",alt:"Korpen Krax",who:"Ut med Krax",inside:"Krax!",vignette:"../omgivningslara/video/vignette-krax.mp4"},
   {id:"religion",name:"Religion",c:"var(--re)",href:"../religion/",img:"../religion/icon-192.png",alt:"Kamelen Selma",who:"Selmas tält",inside:"Välkommen!"},
   {id:"musik",name:"Musik",c:"var(--li)",href:"../musikskola/",img:"../musikskola/icon-192.png",alt:"Hackspetten Ture Takt",who:"Tures musikskola",inside:"Knack, knack!"},
@@ -224,7 +224,7 @@ function build(){
     if(r.id==="religion") note=religionNote();
     if(r.id==="omg") note=omgNote();
     if(r.id==="musik") note=musikNote();
-    if(r.id==="matte"){const av=matteNote(); if(av&&av.img){who=`Tabellresan med ${av.name||"din kompis"}`;
+    if(r.id==="matte"){const av=matteNote(); if(av&&av.img){who=`Matte med ${av.name||"din kompis"}`;
       win=`<img src="../sjuan/img/avatars/${av.img}.webp" alt="${av.name||"Din kompis"}" onerror="this.src='${r.img}'">`}}
     el.innerHTML=`<div class="plate">${r.name}</div>
       <div class="frame"><div class="inside">${r.inside||""}</div>
