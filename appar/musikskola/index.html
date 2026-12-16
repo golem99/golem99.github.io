@@ -146,6 +146,10 @@ body.glade{background-image:none}
 #vinbox.on{display:flex}
 #vin{width:100%;height:100%;object-fit:contain}
 #vinSkip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);color:#24211d;font-family:"Baloo 2";font-weight:800;padding:.45em 1.1em;border-radius:999px}
+.chap{grid-column:1/-1;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:1.25rem;margin:8px 4px -2px}
+.chap:first-child{margin-top:0}
+.bk b{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:clamp(.6rem,1.5vw,.95rem);pointer-events:none}
+.bk em{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.8rem;pointer-events:none}
 </style>
 </head>
 <body>
@@ -194,6 +198,7 @@ body.glade{background-image:none}
     <button class="chip" id="eexport">Kopiera som kod</button>
     <button class="chip" id="eimport">Läs in kod</button>
     <button class="chip" id="eclear">Töm låten</button>
+    <button class="chip" id="eunlock"></button>
     <span id="emsg"></span>
   </div>
   <div class="row" id="etracks"></div>
@@ -223,11 +228,16 @@ body.glade{background-image:none}
 
 <script>
 /* ---------- Röstfiler: lägg till id här när mp3-filen finns i voice/ ---------- */
-const VOICE=new Set(["m1-01","m1-02","m1-03","m1-04","m1-05","m1-06","m1-07","m1-08","m1-09","m1-10","r-1","r-2","r-3","r-4","r-5","w-1","w-2","w-3","w-4"]);
+const VOICE=new Set(["m1-01", "m1-02", "m1-03", "m1-04", "m1-05", "m1-06", "m1-07", "m1-08", "m1-09", "m1-10", "r-1", "r-2", "r-3", "r-4", "r-5", "w-1", "w-2", "w-3", "w-4", "m2-01", "m2-02", "m2-03", "m2-04", "m2-05", "m2-06", "m2-07", "m2-08", "m2-09", "m2-10", "m2-11", "m2-12", "m2-13", "m2-14", "m2-15", "m2-16", "m2-17", "m2-18", "m2-19", "m3-01", "m3-02", "m3-03", "m3-04", "m3-05", "m3-06", "m3-07", "m3-08", "m3-09", "m3-10", "m3-11", "m3-12", "m3-13", "m3-14", "m3-15", "m3-16", "m3-17", "m3-18", "m4-01", "m4-02", "m4-03", "m4-04", "m4-05", "m4-06", "m4-07", "m4-08", "m4-09", "m4-10", "m4-11", "m4-12", "m4-13", "m4-14", "m4-15", "m4-16", "m5-01", "m5-02", "m5-03", "m5-04", "m5-05", "m5-06", "m5-07", "m5-08", "m5-09", "m5-10", "m5-11", "m5-12", "m5-13", "m5-14", "m5-15", "m5-16", "m5-17", "m5-18", "m5-19", "s-t1", "s-t2", "s-01", "s-02", "s-04"]);
 
 /* ---------- Lektionerna ---------- */
-const KNACKAR1="C4 C4 D4 D4 E4 E4 E4:2", KNACKAR2="E4 E4 D4 D4 C4 C4 C4:2";
-const NOAK_A1="C4 C4 C4 E4 D4 D4 D4 F4", NOAK_A2="E4 E4 D4 D4 C4:4", NOAK_B1="E4 E4 E4 E4 G4:2 F4:2", NOAK_B2="D4 D4 D4 D4 F4:2 E4:2";
+/* Fingerkartor: midi -> finger. FD = D-läget, FH = höga läget (tummen på A), FL = vänster hand (tummen på låga D) */
+const FD={62:1,64:2,65:3,67:4,69:5},FH={69:1,70:2,73:3,74:4,76:5},FL={43:5,45:4,46:3,48:2,50:1};
+const DANS1="D4 F4 A4 F4 D4 E4 F4:2",DANS2="G4 F4 E4 G4 F4 E4 D4:2",DANSTXT="Dansa, dansa, ett, två, tre, hemma i D, kom och se!";
+const DANSL="D3:2 D3:2 A2:2 D3:2 A#2:2 A2:2 A2:2 D3:2";
+const DANSDUO="D3+D4 F4 D3+A4 F4 A2+D4 E4 D3+F4:2 A#2+G4 F4 A2+E4 G4 A2+F4 E4 D3+D4:2";
+const TI8=n=>Array(8).fill(n+":0.5").join(" "),TI4=n=>Array(4).fill(n+":0.5").join(" ");
+const DA=[62,64,65,67,69];
 const LESSONS=[
 {id:1,title:"Hitta C",sub:"Svarta gäng och hemmatonen",names:[],steps:[
  {t:"say",v:"m1-01",text:"Knack, knack! Hej Saga! Jag heter Ture Takt. Jag är hackspett, trummis och pianolärare. Och i dag ska du och jag spela piano!"},
@@ -241,45 +251,163 @@ const LESSONS=[
  {t:"mic",v:"m1-09",text:"Nu är det dags för det riktiga pianot. Leta upp två svarta tangenter mitt på pianot, och spela C:et till vänster om dem tre gånger. Jag lyssnar!",names:["C"],want:[0],n:3},
  {t:"say",v:"m1-10",text:"Du hittade C! Det är hemmatonen, den kommer vi alltid tillbaka till. Vi ses nästa gång. Knack, knack!",names:["C"]}
 ]},
-{id:2,title:"Tre toner",sub:"C, D, E och Tures egen låt",names:["C","D","E"],steps:[
- {t:"say",v:"m2-01",text:"Knack, knack, Saga! Minns du C? I dag får C två grannar."},
- {t:"say",v:"m2-02",text:"Efter C kommer D, och efter D kommer E. C, D, E. Tre toner, tre trappsteg uppåt.",demo:"C4 D4 E4:2"},
- {t:"follow",v:"m2-03",text:"Spela trappan uppåt: C, D, E.",seq:"C4 D4 E4:2"},
- {t:"follow",v:"m2-04",text:"Och nu nedåt: E, D, C.",seq:"E4 D4 C4:2"},
- {t:"follow",v:"m2-05",text:"Nu fingrarna. Högerhanden: tummen på C, pekfingret på D och långfingret på E. Tummen är finger ett. Spela med rätt finger!",seq:"C4 D4 E4 D4 C4:2",fingers:3},
- {t:"echo",v:"m2-06",text:"Härma mig! Jag spelar, sedan du.",fingers:3,phr:["C4 D4 E4:2","E4 D4 C4:2","C4 C4 D4 D4 E4:2"]},
- {t:"say",v:"m2-07",text:"Nu ska du få lära dig min egen låt. Den heter Ture knackar. Lyssna först!",demo:KNACKAR1+" "+KNACKAR2,lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!"},
- {t:"follow",v:"m2-08",text:"Första raden. Tangenterna lyser, du spelar.",seq:KNACKAR1,lyric:"Knacka, knacka, en, två, tre",fingers:3},
- {t:"follow",v:"m2-09",text:"Andra raden. Den går nedåt.",seq:KNACKAR2,lyric:"Ture spelar, kom och se",fingers:3},
- {t:"echo",v:"m2-10",text:"Nu hela låten, utan lysande tangenter. Jag spelar först.",fingers:3,phr:[KNACKAR1,KNACKAR2],lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!"},
- {t:"mic",v:"m2-11",text:"Spela Ture knackar på det riktiga pianot. Sätt tummen på C. Tryck på knappen när du har spelat.",self:true},
- {t:"say",v:"m2-12",text:"Tre toner och en hel låt! Nästa gång trummar vi. Knack, knack!"}
+{id:2,title:"Hemma i D",sub:"D-läget med fem fingrar",names:["D","E","F","G","A"],fmap:FD,steps:[
+ {t:"say",v:"m2-01",text:"Knack, knack, Saga! Minns du C? I dag flyttar vi ett steg upp, till D. D är hemmatonen i La Seine, låten som vi ska lära oss.",names:["C","D"],fmap:{},demo:"C4 D4:2"},
+ {t:"say",v:"m2-02",text:"D bor mitt i gänget med två svarta tangenter, precis mellan dem. Lyssna, här är ett lågt och ett högt D.",names:["D"],fmap:{},demo:"D4:2 D5:2"},
+ {t:"tap",v:"m2-03",text:"Hitta båda D på pianot.",keys:[62,74],names:[],fmap:{}},
+ {t:"say",v:"m2-04",text:"Nu en tekniknyckel. Kupa handen som om du håller en liten boll. Fingertopparna står på tangenterna som små ben."},
+ {t:"say",v:"m2-05",text:"Lägg högerhanden på D. Tummen på D, pekfingret på E, långfingret på F, ringfingret på G och lillfingret på A. Siffrorna visar vilket finger.",demo:"D4 E4 F4 G4 A4:2"},
+ {t:"follow",v:"m2-06",text:"Gå uppför trappan, ett finger i taget.",seq:"D4 E4 F4 G4 A4:2"},
+ {t:"follow",v:"m2-07",text:"Och nerför igen.",seq:"A4 G4 F4 E4 D4:2"},
+ {t:"follow",v:"m2-08",text:"Nu hela vägen upp och ner, utan att stanna.",seq:"D4 E4 F4 G4 A4 G4 F4 E4 D4:2"},
+ {t:"follow",v:"m2-09",text:"Nu hoppar vi! Bara tummen, långfingret och lillfingret.",seq:"D4 F4 A4 F4 D4:2"},
+ {t:"echo",v:"m2-10",text:"Härma mig! Jag spelar först, sedan du.",phr:["D4 E4 F4:2","F4 E4 D4:2","D4 F4 A4:2","A4 G4 F4 E4 D4:2"]},
+ {t:"say",v:"m2-11",text:"Nu ska du få lära dig min nya låt. Den heter Dansen i D. Lyssna!",demo:DANS1+" "+DANS2,lyric:DANSTXT},
+ {t:"follow",v:"m2-12",text:"Första raden. Tangenterna lyser.",seq:DANS1,lyric:"Dansa, dansa, ett, två, tre"},
+ {t:"follow",v:"m2-13",text:"Andra raden. Den går hem till D.",seq:DANS2,lyric:"hemma i D, kom och se"},
+ {t:"follow",v:"m2-14",text:"Hela låten, med lysande tangenter.",seq:DANS1+" "+DANS2,lyric:DANSTXT},
+ {t:"echo",v:"m2-15",text:"Nu utan ljus. Jag spelar en rad, sedan du.",phr:[DANS1,DANS2],lyric:DANSTXT},
+ {t:"taste",v:"m2-16",text:"Smakbit! Här är en liten bit ur La Seine som bara använder tonerna du redan kan. Lyssna!",allow:DA},
+ {t:"mic",v:"m2-17",text:"Dags för det riktiga pianot. Hitta D mitt på pianot, mellan två svarta, och spela det tre gånger. Jag lyssnar!",want:[2],n:3,hear:"D"},
+ {t:"mic",v:"m2-18",self:true,text:"Lägg handen i D-läget och spela trappan upp och ner. Spela sedan Dansen i D. Tryck på knappen när du har spelat."},
+ {t:"say",v:"m2-19",text:"Nu bor du i D! Nästa gång lär vi oss att gunga i takt. Knack, knack!"}
 ]},
-{id:3,title:"Slå takten",sub:"Ta och ti-ti på stubben",names:["C","D","E"],steps:[
- {t:"say",v:"m3-01",text:"Knack, knack! I dag är det trumdag, min favoritdag. All musik har en puls, precis som ditt hjärta."},
- {t:"say",v:"m3-02",text:"Ett lugnt slag kallar jag ta. Två snabba slag kallar jag ti-ti. Lyssna: ta, ta, ti-ti, ta.",knock:[1,1,.5,.5,1]},
- {t:"rhythm",v:"m3-03",text:"Slå på stubben precis som jag. Först fyra lugna: ta, ta, ta, ta.",pat:[1,1,1,1],words:"ta  ta  ta  ta"},
- {t:"rhythm",v:"m3-04",text:"Nu med två snabba i mitten: ta, ti-ti, ta, ta.",pat:[1,.5,.5,1,1],words:"ta  ti-ti  ta  ta"},
- {t:"rhythm",v:"m3-05",text:"Den här är klurigare: ti-ti, ti-ti, ta, ta.",pat:[.5,.5,.5,.5,1,1],words:"ti-ti  ti-ti  ta  ta"},
- {t:"rhythm",v:"m3-06",text:"Och den sista: ta, ta, ti-ti, ta.",pat:[1,1,.5,.5,1],words:"ta  ta  ti-ti  ta"},
- {t:"follow",v:"m3-07",text:"Nu sätter vi ihop det. Spela Ture knackar medan jag knackar takten. Försök hålla jämna steg med mig.",seq:KNACKAR1+" "+KNACKAR2,lyric:"Knacka, knacka, en, två, tre. Ture spelar, kom och se!",fingers:3,clicks:true},
- {t:"mic",v:"m3-08",text:"Gå till pianot och spela låten igen. Räkna tyst för dig själv: ett, två, tre, fyra. Tryck på knappen när du har spelat.",self:true},
- {t:"say",v:"m3-09",text:"Vilken trummis du är! Takten sitter i kroppen nu. Vi ses nästa gång. Knack, knack!"}
+{id:3,title:"Ta och ti-ti",sub:"Pulsen och de snabba tonerna",names:["D","E","F","G","A"],fmap:FD,steps:[
+ {t:"say",v:"m3-01",text:"Knack, knack! I dag trummar vi. All musik har en puls, precis som ditt hjärta. Lyssna: ta, ta, ta, ta.",knock:[1,1,1,1]},
+ {t:"say",v:"m3-02",text:"Ett lugnt slag heter ta. Två snabba slag på samma tid heter ti-ti. Lyssna: ta, ta, ti-ti, ta.",knock:[1,1,.5,.5,1]},
+ {t:"say",v:"m3-03",text:"I La Seine räknar man bara till två: ett, två, ett, två. Som när man går: vänster, höger, vänster, höger.",knock:[1,1,1,1]},
+ {t:"rhythm",v:"m3-04",text:"Slå på stubben precis som jag: ta, ta, ta, ta.",pat:[1,1,1,1],words:"ta  ta  ta  ta"},
+ {t:"rhythm",v:"m3-05",text:"Nu ti-ti, ti-ti, ta, ta.",pat:[.5,.5,.5,.5,1,1],words:"ti-ti  ti-ti  ta  ta"},
+ {t:"rhythm",v:"m3-06",text:"Och den här: ta, ti-ti, ta, ti-ti.",pat:[1,.5,.5,1,.5,.5],words:"ta  ti-ti  ta  ti-ti"},
+ {t:"rhythm",v:"m3-07",text:"Den sista: ti-ti, ta, ti-ti, ta.",pat:[.5,.5,1,.5,.5,1],words:"ti-ti  ta  ti-ti  ta"},
+ {t:"say",v:"m3-08",text:"Nu flyttar vi trumman till pianot. Jag räknar in, och tonerna ska komma precis på mina knack.",demo:"D4 D4 D4:0.5 D4:0.5 D4"},
+ {t:"timed",v:"m3-09",text:"Spela D i takt: ta, ta, ti-ti, ta. Jag räknar in: ett, två.",seq:"D4 D4 D4:0.5 D4:0.5 D4",bpm:76},
+ {t:"timed",v:"m3-10",text:"Nu trappan i ti-ti, och en lång ton på A.",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:2",bpm:76},
+ {t:"timed",v:"m3-11",text:"Och samma väg ner.",seq:"A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:76},
+ {t:"timed",v:"m3-12",text:"Dansen i D, i takt med mig.",seq:DANS1+" "+DANS2,bpm:80,lyric:DANSTXT},
+ {t:"timed",v:"m3-13",text:"Tempotrappan! Steg ett: trappan upp och ner i ti-ti, lugnt.",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:66},
+ {t:"timed",v:"m3-14",text:"Steg två: lite fortare.",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:80},
+ {t:"timed",v:"m3-15",text:"Steg tre: nästan lika fort som i La Seine!",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:92},
+ {t:"taste",v:"m3-16",text:"Smakbit ur La Seine! Lyssna efter ta och ti-ti.",allow:DA},
+ {t:"mic",v:"m3-17",self:true,clicks:true,bpm:80,text:"Gå till pianot. Jag knackar takten härifrån. Spela trappan i ti-ti, upp och ner, precis på mina knack. Tryck på knappen när du har spelat."},
+ {t:"say",v:"m3-18",text:"Takten sitter i kroppen nu. Nästa gång lär vi oss att vänta. Det är svårare än man tror! Knack, knack!"}
 ]},
-{id:4,title:"Fem toner och en hel visa",sub:"F, G och Gubben Noak",names:["C","D","E","F","G"],steps:[
- {t:"say",v:"m4-01",text:"Knack, knack, Saga! I dag blir vi fem. C, D och E får sällskap av F och G.",demo:"C4 D4 E4 F4 G4:2"},
- {t:"say",v:"m4-02",text:"Ringfingret, finger fyra, spelar F. Lillfingret, finger fem, spelar G. Nu har varje finger sin egen tangent.",fingers:5},
- {t:"follow",v:"m4-03",text:"Spela hela trappan upp, ett finger i taget.",seq:"C4 D4 E4 F4 G4:2",fingers:5},
- {t:"follow",v:"m4-04",text:"Och ner igen.",seq:"G4 F4 E4 D4 C4:2",fingers:5},
- {t:"echo",v:"m4-05",text:"Härma mig! Nu hoppar jag över några tangenter.",fingers:5,phr:["C4 E4 G4:2","G4 E4 C4:2","C4 D4 E4 F4 G4:2"]},
- {t:"say",v:"m4-06",text:"Nu en riktig gammal visa: Gubben Noak. Den är över tvåhundra år gammal. Lyssna!",demo:NOAK_A1+" "+NOAK_A2,lyric:"Gubben Noak, Gubben Noak var en hedersman"},
- {t:"follow",v:"m4-07",text:"Första delen. Tangenterna lyser, du spelar.",seq:NOAK_A1,lyric:"Gubben Noak, Gubben Noak",fingers:5},
- {t:"follow",v:"m4-08",text:"Och slutet på raden. Sista tonen är lång.",seq:NOAK_A2,lyric:"var en hedersman",fingers:5},
- {t:"follow",v:"m4-09",text:"Nu mitten av visan. Här kommer G, lillfingret!",seq:NOAK_B1+" "+NOAK_B2,lyric:"När han gick ur arken, plantera han på marken",fingers:5},
- {t:"follow",v:"m4-10",text:"Slutet låter precis som början. Nu spelar vi hela visan!",seq:[NOAK_A1,NOAK_A2,NOAK_B1,NOAK_B2,NOAK_A1,NOAK_A2].join(" "),lyric:"Gubben Noak",fingers:5},
- {t:"mic",v:"m4-11",text:"Spela Gubben Noak på det riktiga pianot, för någon där hemma. Tryck på knappen när du har spelat.",self:true},
- {t:"say",v:"m4-12",text:"Fem fingrar, fem toner och en hel visa. Jag är så stolt att fjädrarna står rakt upp! Knack, knack!"}
+{id:4,title:"Paus, uppslag och kort-lång",sub:"Låtens rytmiska knep",names:["D","E","F","G","A"],fmap:FD,steps:[
+ {t:"say",v:"m4-01",text:"Knack, knack! En paus är musik som håller andan. Man spelar inte, men man räknar ändå. Lyssna: D, paus, F.",demo:"D4 R F4:2"},
+ {t:"timed",v:"m4-02",text:"Spela D, håll andan ett slag, och spela F.",seq:"D4 R F4:2",bpm:72},
+ {t:"timed",v:"m4-03",text:"Två pauser nu. Räkna tyst när du inte spelar.",seq:"D4 E4 R F4 G4 R A4:2",bpm:72},
+ {t:"say",v:"m4-04",text:"Nu ett knep som finns i La Seine: uppslaget. Jag räknar ett, två, och sedan väntar du ett litet ögonblick och börjar på och.",knock:[1,1,.5]},
+ {t:"timed",v:"m4-05",text:"Din tur! Jag räknar ett, två. Vänta ett halvt slag och börja på och.",seq:"R:0.5 A4:0.5 F4 D4:2",bpm:72,upbeat:true},
+ {t:"timed",v:"m4-06",text:"Ett uppslag till. Börja på och!",seq:"R:0.5 D4:0.5 E4 F4:0.5 E4:0.5 D4:2",bpm:72,upbeat:true},
+ {t:"say",v:"m4-07",text:"Nu kort-lång. Det är som att hoppa över en vattenpöl: hopp, laaandning! En kort ton och en lång.",knock:[.5,1.5,.5,1.5]},
+ {t:"rhythm",v:"m4-08",text:"Slå kort-lång på stubben.",pat:[.5,1.5,.5,1.5,1,1],words:"kort-lång  kort-lång  ta  ta"},
+ {t:"timed",v:"m4-09",text:"Kort-lång på pianot.",seq:"D4:0.5 F4:1.5 E4:0.5 G4:1.5 A4:2",bpm:72},
+ {t:"say",v:"m4-10",text:"Och sist de pyttesnabba: ti-tiki. Ett ti och två ännu snabbare. Lyssna: ti-tiki, ta.",knock:[.5,.25,.25,1,.5,.25,.25,1]},
+ {t:"rhythm",v:"m4-11",text:"Slå ti-tiki, ta på stubben.",pat:[.5,.25,.25,1,.5,.25,.25,1],words:"ti-tiki  ta  ti-tiki  ta"},
+ {t:"timed",v:"m4-12",text:"Ti-tiki på pianot, lugnt.",seq:"D4:0.5 E4:0.25 F4:0.25 G4 A4:0.5 G4:0.25 F4:0.25 E4",bpm:60},
+ {t:"echo",v:"m4-13",text:"Härma mig! Lyssna noga på rytmen.",phr:["D4:0.5 F4:1.5 A4:2","R:0.5 A4:0.5 G4 F4:2","D4:0.5 E4:0.25 F4:0.25 G4 A4:2"]},
+ {t:"taste",v:"m4-14",text:"Smakbit ur La Seine! Hör du något av dagens knep?",allow:DA},
+ {t:"mic",v:"m4-15",self:true,clicks:true,bpm:72,text:"Vid pianot: jag knackar takten. Räkna ett, två, och börja på och. Spela uppslaget och kort-lång-övningen. Tryck på knappen när du har spelat."},
+ {t:"say",v:"m4-16",text:"Nu kan du alla rytmer som finns i La Seine! Knack, knack!"}
+]},
+{id:5,title:"Svarta grannar och handflytt",sub:"B, Ciss och det höga läget",names:["D","E","F","G","A","B","Ciss"],fmap:FH,range:[60,79],steps:[
+ {t:"say",v:"m5-01",text:"Knack, knack! I dag får vi två svarta grannar. Den första heter B. Den bor mellan A och H.",names:["A","B","H"],fmap:{},demo:"A4 A#4 A4:2"},
+ {t:"tap",v:"m5-02",text:"Hitta B.",keys:[70],names:["A","H"],fmap:{}},
+ {t:"say",v:"m5-03",text:"Den andra heter Ciss. Den bor precis till vänster om D, som en liten trampolin upp till D.",names:["Ciss","D"],fmap:{},demo:"C#5 D5:2 C#4 D4:2"},
+ {t:"tap",v:"m5-04",text:"Hitta båda Ciss.",keys:[61,73],names:["D"],fmap:{}},
+ {t:"say",v:"m5-05",text:"Nu flyttar handen till det höga läget. Tummen på A, pekfingret på B, långfingret på Ciss, ringfingret på D och lillfingret på E.",demo:"A4 A#4 C#5 D5 E5:2"},
+ {t:"follow",v:"m5-06",text:"Spela det höga läget uppåt.",seq:"A4 A#4 C#5 D5 E5:2"},
+ {t:"follow",v:"m5-07",text:"Och neråt.",seq:"E5 D5 C#5 A#4 A4:2"},
+ {t:"follow",v:"m5-08",text:"Trampolinen! Ciss hoppar alltid upp till D.",seq:"C#5 D5 C#5 D5 A4:2"},
+ {t:"say",v:"m5-09",text:"Ibland måste handen nå ända upp till höga F. Långfingret på D, ringfingret på E och lillfingret på F.",names:["D","E","F"],fmap:{},demo:"D5 E5 F5:2"},
+ {t:"follow",v:"m5-10",text:"Spela upp till höga F och ner igen.",seq:"D5:1:3 E5:1:4 F5:2:5 E5:1:4 D5:2:3",fmap:{}},
+ {t:"say",v:"m5-11",text:"Nu det svåraste: handflytten. Du spelar i D-läget, lyfter handen som en fågel och landar med tummen på A.",names:["D","A"],fmap:{},demo:"D4 E4 F4 G4 A4 A#4 C#5 D5:2"},
+ {t:"follow",v:"m5-12",text:"Spela D-läget, och landa med tummen på A.",seq:"D4:1:1 E4:1:2 F4:1:3 G4:1:4 A4:1:1 A#4:1:2 C#5:1:3 D5:2:4",fmap:{}},
+ {t:"follow",v:"m5-13",text:"Och tillbaka ner till D-läget.",seq:"D5:1:4 C#5:1:3 A#4:1:2 A4:1:1 G4:1:4 F4:1:3 E4:1:2 D4:2:1",fmap:{}},
+ {t:"echo",v:"m5-14",text:"Härma mig! Nu hoppar melodierna mellan lägena.",fmap:{},phr:["D4 F4 A4 D5:2","D5 C#5 D5 A4:2","A4 A#4 A4 F4 D4:2"]},
+ {t:"taste",v:"m5-15",text:"Smakbit ur La Seine! Nu kan du alla toner i höger hand, så biten blir längre.",allow:[62,64,65,67,69,70,73,74,76,77],max:10,fmap:{}},
+ {t:"mic",v:"m5-16",text:"Vid pianot: hitta B och spela det två gånger. Jag lyssnar!",want:[10],n:2,hear:"B"},
+ {t:"mic",v:"m5-17",text:"Hitta nu Ciss, till vänster om D, och spela det två gånger.",want:[1],n:2,hear:"Ciss"},
+ {t:"mic",v:"m5-18",self:true,text:"Gör handflytten på pianot: D-läget uppåt, lyft handen och landa med tummen på A. Tryck på knappen när du har spelat."},
+ {t:"say",v:"m5-19",text:"Nu når du varenda ton i höger hand i La Seine! Och vet du vad? Nu öppnas låtstationen. Knack, knack!"}
+]},
+{id:6,title:"Vänster hand hittar hem",sub:"Låga D och jämna ti-ti",names:["G","A","B","C","D"],fmap:FL,range:[43,64],steps:[
+ {t:"say",text:"Knack, knack! Nu får vänsterhanden jobba. Den spelar de låga tonerna och håller takten, som en trumma.",fmap:{},names:[],demo:TI4("D3")+" D3:2"},
+ {t:"say",text:"Vänsterhanden har också siffror. Tummen är ett och lillfingret är fem, precis som på högerhanden.",names:[]},
+ {t:"say",text:"Det låga D bor en hel trappa under det D du redan kan. Lyssna!",names:["D"],fmap:{},demo:"D4:2 D3:2"},
+ {t:"tap",text:"Hitta båda D.",keys:[50,62],names:[],fmap:{}},
+ {t:"say",text:"Lägg vänsterhanden så här: tummen på låga D, pekfingret på C, långfingret på B, ringfingret på A och lillfingret på G.",demo:"D3 C3 A#2 A2 G2:2"},
+ {t:"follow",text:"Spela nerför, från tummen till lillfingret.",seq:"D3 C3 A#2 A2 G2:2"},
+ {t:"follow",text:"Och uppför igen.",seq:"G2 A2 A#2 C3 D3:2"},
+ {t:"rhythm",text:"Vänsterhanden spelar mest ti-ti i La Seine. Slå åtta jämna ti-ti på stubben.",pat:[.5,.5,.5,.5,.5,.5,.5,.5],words:"ti-ti  ti-ti  ti-ti  ti-ti"},
+ {t:"timed",text:"Åtta ti-ti på låga D med tummen. Jämnt, och rusa inte!",seq:TI8("D3")+" D3:2",bpm:72},
+ {t:"timed",text:"En gång till, lite fortare.",seq:TI8("D3")+" D3:2",bpm:88},
+ {t:"echo",text:"Härma mig med vänsterhanden!",phr:["D3 D3 G2:2","D3 C3 A#2 A2 G2:2","G2 A2 A#2 C3 D3:2"]},
+ {t:"taste",part:"left",text:"Smakbit! Så här låter vänsterhanden i La Seine. Lyssna!",allow:[43,45,46,48,50],max:12},
+ {t:"mic",text:"Vid pianot: hitta låga D och spela det fyra gånger med vänster tumme. Jag lyssnar!",want:[2],n:4,hear:"låga D"},
+ {t:"mic",self:true,clicks:true,bpm:72,text:"Spela ti-ti på låga D medan jag knackar. Håll det jämnt i åtta slag. Tryck på knappen när du har spelat."},
+ {t:"say",text:"Vänsterhanden har vaknat! Nästa gång får den byta ton. Knack, knack!"}
+]},
+{id:7,title:"Vänster hand byter ton",sub:"D, C, B, A och G i takt",names:["G","A","B","C","D"],fmap:FL,range:[43,64],steps:[
+ {t:"say",text:"Knack, knack! Vänsterhanden byter mellan fem låga toner: D, C, B, A och G. Lyssna!",demo:"D3:2 G2:2 C3:2 A2:2 A#2:2 D3:2"},
+ {t:"tap",text:"Hitta låga G med lillfingret.",keys:[43],names:[]},
+ {t:"tap",text:"Hitta låga B, den svarta mellan A och H.",keys:[46],names:["A","H"]},
+ {t:"follow",text:"Spela tonerna i den ordning jag visar.",seq:"D3 G2 C3 A2 A#2 D3:2"},
+ {t:"echo",text:"Härma mig!",phr:["D3 G2 D3:2","D3 A2 D3:2","C3 A#2 A2 D3:2"]},
+ {t:"say",text:"Nu det viktiga: att byta ton utan att tappa takten. Fyra ti-ti på en ton, och sedan direkt nästa ton.",demo:TI4("D3")+" "+TI4("G2")+" D3:2"},
+ {t:"timed",text:"Fyra ti-ti på D, sedan fyra på G.",seq:TI4("D3")+" "+TI4("G2")+" D3:2",bpm:72},
+ {t:"timed",text:"Fyra på C, sedan fyra på A.",seq:TI4("C3")+" "+TI4("A2")+" D3:2",bpm:72},
+ {t:"timed",text:"Fyra på B, fyra på A och hem till D.",seq:TI4("A#2")+" "+TI4("A2")+" D3:2",bpm:72},
+ {t:"say",text:"I andra delen av La Seine spelar vänsterhanden en ton och sedan en paus. Lyssna!",demo:"D3 R G2 R A2 R D3:2"},
+ {t:"timed",text:"Ton och paus. Räkna tyst i pauserna.",seq:"D3 R G2 R A2 R D3:2",bpm:72},
+ {t:"taste",part:"left",text:"Smakbit ur vänsterhanden i La Seine. Lyssna när tonen byter!",allow:[43,45,46,48,50],max:12},
+ {t:"mic",self:true,clicks:true,bpm:72,text:"Vid pianot: fyra ti-ti på D, fyra på G, fyra på A och hem till D. Jag knackar takten. Tryck på knappen när du har spelat."},
+ {t:"say",text:"Vänsterhanden kan byta ton i takt. Nästa gång får händerna prata med varandra. Knack, knack!"}
+]},
+{id:8,title:"Fråga och svar",sub:"Händerna turas om",names:["D","A"],fmap:{},range:[43,72],steps:[
+ {t:"say",text:"Knack, knack! I dag får händerna prata med varandra. Högerhanden frågar och vänsterhanden svarar. Lyssna!",demo:"D4 E4 F4:2 D3 C3 D3:2"},
+ {t:"follow",text:"Höger frågar: D, E, F. Vänster svarar: D, C, D.",seq:"D4:1:1 E4:1:2 F4:2:3 D3:1:1 C3:1:2 D3:2:1"},
+ {t:"follow",text:"En fråga till. Höger går upp och vänster går ner.",seq:"F4:1:3 G4:1:4 A4:2:5 D3:1:1 A2:1:4 D3:2:1"},
+ {t:"echo",text:"Härma mig! Lyssna på vilken hand som spelar.",phr:["D4 F4 A4:2 D3 D3:2","A4 G4 F4:2 A2 D3:2","D4 E4 F4 E4 D3 C3 A#2 A2:2"]},
+ {t:"timed",text:"Fråga och svar i takt. Ingen paus mellan händerna!",seq:"D4:1:1 E4:1:2 F4:2:3 D3:1:1 C3:1:2 D3:2:1",bpm:72},
+ {t:"timed",text:"Nu i ti-ti. Höger fyra snabba, vänster fyra snabba.",seq:"D4:0.5:1 E4:0.5:2 F4:0.5:3 G4:0.5:4 "+TI4("D3")+" A4:2:5",bpm:72},
+ {t:"say",text:"Tekniknyckel: titta på skärmen eller noterna, inte på händerna. Händerna hittar själva när de har övat."},
+ {t:"mic",self:true,clicks:true,bpm:72,text:"Vid pianot: höger spelar D, E, F och vänster svarar D, C, D. Fyra gånger, i takt med mina knack. Tryck på knappen när du har spelat."},
+ {t:"say",text:"Händerna pratar med varandra! Nästa gång spelar de samtidigt. Knack, knack!"}
+]},
+{id:9,title:"Två händer samtidigt",sub:"Långsamt och tillsammans",names:["D","A"],fmap:{},range:[43,72],steps:[
+ {t:"say",text:"Knack, knack! I dag spelar händerna samtidigt. Det är det svåraste hittills, så vi tar det långsamt. Lyssna!",demo:"D3+D4:2 D3+E4:2 D3+F4:2 D3+G4:2 D3+A4:2"},
+ {t:"say",text:"På skärmen trycker du tangenterna som lyser en i taget. På det riktiga pianot trycker du dem samtidigt."},
+ {t:"follow",text:"Vänster håller låga D, och höger går uppför trappan.",seq:"D3+D4:2 D3+E4:2 D3+F4:2 D3+G4:2 D3+A4:2"},
+ {t:"follow",text:"Nu byter vänster också.",seq:"D3+D4 A2+F4 A#2+G4 A2+A4 D3+D4:2"},
+ {t:"say",text:"Så här låter det när vänster spelar ti-ti och höger spelar ta. Precis så är La Seine byggd.",demo:"D3+D4:0.5 D3:0.5 D3+E4:0.5 D3:0.5 D3+F4:0.5 D3:0.5 D3+G4:0.5 D3:0.5 D3+A4:2"},
+ {t:"follow",text:"Spela det med lysande tangenter.",seq:"D3+D4:0.5 D3:0.5 D3+E4:0.5 D3:0.5 D3+F4:0.5 D3:0.5 D3+G4:0.5 D3:0.5 D3+A4:2"},
+ {t:"say",text:"Hemligheten är att vänsterhanden kan sin del utan att tänka. Då kan huvudet sköta högerhanden."},
+ {t:"mic",self:true,clicks:true,bpm:60,text:"Vid pianot, steg ett: vänster hand ensam, ti-ti på låga D. Spela tills det går av sig självt. Tryck på knappen när du är klar."},
+ {t:"mic",self:true,clicks:true,bpm:60,text:"Steg två: höger hand ensam, trappan D, E, F, G, A, ett slag på varje ton. Tryck på knappen när du är klar."},
+ {t:"mic",self:true,clicks:true,bpm:56,text:"Steg tre: båda ihop, jättelångsamt. Vänster ti-ti på D, höger trappan. Två ti för varje ton i höger. Tryck på knappen när du har spelat."},
+ {t:"say",text:"Två händer samtidigt! Det tar ett tag innan det sitter, så spela det lite varje dag. Knack, knack!"}
+]},
+{id:10,title:"Öva smart",sub:"Proffsens tre regler",names:["D","A"],fmap:{},range:[43,72],steps:[
+ {t:"say",text:"Knack, knack! I dag lär jag dig proffsens hemlighet: hur man övar. Det finns tre regler."},
+ {t:"say",text:"Regel ett: långsamt först. Det som sitter långsamt går att spela fort. Det som spelas fort med fel blir fel varje gång."},
+ {t:"timed",text:"Dansen i D, jättelångsamt.",seq:DANS1+" "+DANS2,bpm:60,fmap:FD,lyric:DANSTXT},
+ {t:"timed",text:"Samma låt, lite fortare.",seq:DANS1+" "+DANS2,bpm:80,fmap:FD,lyric:DANSTXT},
+ {t:"timed",text:"Och nu i full fart!",seq:DANS1+" "+DANS2,bpm:100,fmap:FD,lyric:DANSTXT},
+ {t:"say",text:"Regel två: en bit i taget. Hellre fem riktiga gånger på en kort bit än en hel låt med fel."},
+ {t:"say",text:"Regel tre: händerna var för sig, sedan ihop. Dansen i D får ett komp i vänster hand. Lyssna!",demo:DANSDUO},
+ {t:"timed",text:"Höger hand ensam först.",seq:DANS1+" "+DANS2,bpm:80,fmap:FD},
+ {t:"timed",text:"Vänster hand ensam. Två slag på varje ton.",seq:DANSL,bpm:80,fmap:FL},
+ {t:"follow",text:"Nu ihop, med lysande tangenter.",seq:DANSDUO},
+ {t:"say",text:"Tekniknyckel: armtyngd. Låt armen vara tung och avslappnad, som en sovande katt. Kraften kommer från armen, inte från att trycka hårt med fingrarna."},
+ {t:"mic",self:true,text:"Vid pianot: öva Dansen i D med båda händerna enligt de tre reglerna. Långsamt, en rad i taget, händerna var för sig och sedan ihop. Tryck på knappen när du har spelat."},
+ {t:"say",text:"Nu kan du allt du behöver för att spela La Seine med båda händerna. Låtstationen väntar! Knack, knack!"}
 ]}
+];
+LESSONS.forEach(l=>l.key=l.id===1?1:"k"+l.id);
+const CHAPTERS=[
+ {title:"Kapitel 1 · D-läget och rytmerna",ls:[1,2,3,4,5],st:{id:"st1",kind:"rh",title:"La Seine – höger hand"}},
+ {title:"Kapitel 2 · Vänster hand",ls:[6,7,8,9,10],st:{id:"st2",kind:"both",title:"La Seine – båda händerna"}}
 ];
 /* Reaktionsbank: [röst-id, text] */
 const RB={
@@ -295,7 +423,8 @@ const PC={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,H:11};
 const NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","H"];
 let LO=60,HI=76;
 function midi(n){const m=n.match(/^([A-H]#?)(\d)$/);return 12*(+m[2]+1)+PC[m[1]]}
-function parse(s){return s.trim().split(/\s+/).map(x=>{const[a,b]=x.split(":");return{m:midi(a),d:b?+b:1}})}
+function parse(s){return s.trim().split(/\s+/).map(x=>{const[a,b,f]=x.split(":");const d=b?+b:1;if(a==="R")return{m:null,d};const ms=a.split("+").map(midi),n={m:ms[ms.length-1],d};if(ms.length>1)n.ms=ms;if(f)n.f=+f;return n})}
+const DN=m=>({1:"Ciss",10:"B"})[m%12]||NAMES[m%12];
 const KEY="musik.v1";
 let S={done:{},plays:{},snd:true};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -317,7 +446,7 @@ const kb=$("#kb");let keys={};
 function makeKb(box,lo,hi,fn){box.innerHTML="";const map={};let wi=0;const whites=[];for(let m=lo;m<=hi;m++)if(!NAMES[m%12].includes("#"))whites.push(m);
  const w=100/whites.length;
  for(let m=lo;m<=hi;m++){const n=NAMES[m%12],el=document.createElement("button");el.dataset.m=m;map[m]=el;
-  if(n.includes("#")){el.className="bk";el.style.width=w*.62+"%";el.style.left=(wi*w-w*.31)+"%"}
+  if(n.includes("#")){el.className="bk";el.innerHTML='<em style="display:none"></em><b></b>';el.style.width=w*.62+"%";el.style.left=(wi*w-w*.31)+"%"}
   else{el.className="wk";el.innerHTML='<em style="display:none"></em><b></b>';wi++}
   el.setAttribute("aria-label",n+Math.floor(m/12-1));box.appendChild(el)}
  box.onpointerdown=e=>{const el=e.target.closest("[data-m]");if(!el)return;e.preventDefault();fn(+el.dataset.m)};return map}
@@ -333,10 +462,12 @@ function fly(m){const el=keys[m];if(!el||!$("#play").classList.contains("on"))re
  document.body.appendChild(s);setTimeout(()=>s.remove(),2000)}
 function press(m){tone(m);fly(m);const el=keys[m];el.classList.add("down");setTimeout(()=>el.classList.remove("down"),160);if(onKey)onKey(m)}
 function light(m,ms){const el=keys[m];if(!el)return;fly(m);el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),ms)}
-function hint(m,f){for(const k in keys){const on=+k===m;keys[k].classList.toggle("hint",on);if(f!==undefined&&keys[k].className.startsWith("wk")){const em=keys[k].querySelector("em");em.textContent=on&&f?f:"";em.style.display=on&&f?"grid":"none"}}}
-function dress(names,fingers){for(let m=LO;m<=HI;m++){const el=keys[m];if(el.className.startsWith("bk"))continue;const n=NAMES[m%12];
-  el.querySelector("b").textContent=names.includes(n)?n:"";
-  const f=fingers&&m>=60&&m<60+[0,2,4,5,7][fingers-1]+1?[1,0,2,0,3,4,0,5][m-60]:0;const em=el.querySelector("em");em.textContent=f||"";em.style.display=f?"grid":"none"}}
+function hint(m,f){const set=Array.isArray(m)?m:[m],fs=Array.isArray(f)?f:[f];for(const k in keys){const i=set.indexOf(+k),on=i>=0;keys[k].classList.toggle("hint",on);
+  if(f!==undefined){const em=keys[k].querySelector("em");if(em){const v=on?(fs[i]!==undefined?fs[i]:fs[0])||"":"";em.textContent=v;em.style.display=v?"grid":"none"}}}}
+function dress(names,fingers,fmap){for(let m=LO;m<=HI;m++){const el=keys[m],b=el.querySelector("b"),em=el.querySelector("em");
+  if(b)b.textContent=names.includes(DN(m))?DN(m):"";
+  let f=0;if(fmap)f=fmap[m]||0;else if(fingers&&el.className.startsWith("wk"))f=m>=60&&m<60+[0,2,4,5,7][fingers-1]+1?[1,0,2,0,3,4,0,5][m-60]:0;
+  if(em){em.textContent=f||"";em.style.display=f?"grid":"none"}}}
 
 /* ---------- Scen ---------- */
 const say=$("#say"),react=$("#react"),status=$("#status"),lyric=$("#lyric"),count=$("#count"),bar=$("#bar"),pad=$("#pad");
@@ -346,37 +477,58 @@ async function praise(t){await Promise.all([rb("right"),sleep(1100,t)]);return t
 function dots(n){count.innerHTML="";for(let i=0;i<n;i++)count.appendChild(document.createElement("i"))}
 function dot(i){[...count.children].forEach((d,k)=>d.classList.toggle("on",k<i))}
 function button(txt,fn,cls){const b=document.createElement("button");b.className="btn "+(cls||"");b.textContent=txt;b.onclick=fn;bar.appendChild(b);return b}
-async function playSeq(seq,t,beat=560){for(const n of seq){if(t!==tk)return false;if(n.m!=null){tone(n.m,Math.max(.9,n.d*beat/1000+.5));light(n.m,n.d*beat*.8)}if(!await sleep(n.d*beat,t))return false}return true}
+async function playSeq(seq,t,beat=560){for(const n of seq){if(t!==tk)return false;if(n.m!=null)(n.ms||[n.m]).forEach(m=>{tone(m,Math.max(.9,n.d*beat/1000+.5));light(m,n.d*beat*.8)});if(!await sleep(n.d*beat,t))return false}return true}
+function metro(beat,t){let on=true,b=0;(async()=>{while(on&&t===tk){knock(b%2===0);b++;if(!await sleep(beat,t))break}})();return()=>{on=false}}
 async function knocks(pat,t,beat=620){for(const d of pat){if(t!==tk)return false;knock();pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);if(!await sleep(d*beat,t))return false}return true}
 
 let L=null,si=0;
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));document.body.classList.toggle("glade",id!=="editor")}
 document.body.classList.add("glade");
+function seine(){const ok=x=>x&&Array.isArray(x.notes)&&x.notes.some(n=>n.m!=null);return SONGS.find(x=>ok(x)&&/seine/i.test(x.name||""))||SONGS.find(ok)||null}
+function card(list,o){const b=document.createElement("button");b.className="les"+(o.cls||"")+(o.done?" done":"")+(o.lock?" lock":"");
+ b.innerHTML=`<span class="num">${o.done?"✓":o.num}</span><span><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></span>`;if(o.go)b.onclick=o.go;list.appendChild(b)}
 function home(){tk++;if(vinDone)vinDone();onKey=null;stopMic();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
- LESSONS.forEach((l,i)=>{const ready=VOICE.has(l.steps[0].v),b=document.createElement("button");b.className="les"+(S.done[l.id]?" done":"")+(!ready||(i>0&&!S.done[LESSONS[i-1].id])?" lock":"");
-  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":l.id}</span><span><b>${l.title}</b><small>${ready?l.sub:"Kommer snart"}</small></span>`;b.onclick=()=>openLesson(l);list.appendChild(b)});
- SONGS.forEach((sg,k)=>{if(!sg.notes||!sg.notes.some(n=>n.m!=null))return;const l=songLesson(sg,k),pos=(S.songPos||{})[l.id]||0,b=document.createElement("button");
-  b.className="les song"+(S.done[l.id]?" done":"");
-  b.innerHTML=`<span class="num">${S.done[l.id]?"✓":"♪"}</span><span><b>${esc(sg.name||"Pappas låt")}</b><small>${pos?`Fortsätt: steg ${pos+1} av ${l.steps.length}`:(l.phr>1?`Lär dig låten bit för bit, ${l.phr} bitar`:"Lär dig låten")}</small></span>`;b.onclick=()=>openLesson(l);list.appendChild(b)});
+ let open=true;const sg=seine();
+ CHAPTERS.forEach(ch=>{const h=document.createElement("div");h.className="chap";h.textContent=ch.title;list.appendChild(h);
+  ch.ls.forEach(id=>{const l=LESSONS.find(x=>x.id===id),done=!!S.done[l.key];card(list,{num:l.id,title:l.title,sub:l.sub,done,lock:!open&&!S.unlock,go:()=>openLesson(l)});open=done});
+  const st=ch.st,hasL=sg&&Array.isArray(sg.left)&&sg.left.some(n=>n.m!=null),ok=sg&&(st.kind==="rh"||hasL);
+  if(!ok){card(list,{num:"♪",cls:" song",title:st.title,sub:sg?"Läs in MIDI-filen igen, så följer vänster hand med":"Väntar på låten",lock:true});return}
+  const l=stationLesson(st,sg),done=!!S.done[st.id],pos=(S.songPos||{})[l.id]||0;
+  card(list,{num:"♪",cls:" song",title:st.title,sub:pos?`Fortsätt: steg ${pos+1} av ${l.steps.length}`:`Låtstation, ${l.phr} bitar`,done,lock:!open&&!S.unlock,go:()=>openLesson(l)});open=done});
+ const rest=SONGS.filter(x=>x!==sg&&x.notes&&x.notes.some(n=>n.m!=null));
+ if(rest.length){const h=document.createElement("div");h.className="chap";h.textContent="Fler låtar";list.appendChild(h)}
+ rest.forEach(x=>{const k=SONGS.indexOf(x),l=songLesson(x,k),pos=(S.songPos||{})[l.id]||0;
+  card(list,{num:"♪",cls:" song",title:x.name||"Pappas låt",sub:pos?`Fortsätt: steg ${pos+1} av ${l.steps.length}`:(l.phr>1?`Lär dig låten bit för bit, ${l.phr} bitar`:"Lär dig låten"),done:!!S.done[l.id],go:()=>openLesson(l)})});
  show("home")}
-function openLesson(l){audio();L=l;si=L.song?((S.songPos||{})[L.id]||0):0;if(si>=L.steps.length)si=0;$("#ltitle").textContent=L.song?L.title:L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
+/* Smakbit: letar i den inlästa låten efter en bit som bara använder tillåtna toner */
+function tasteSteps(s,l){const sg=seine();if(!sg)return[];const src=s.part==="left"?sg.left:sg.notes;if(!Array.isArray(src))return[];
+ const max=s.max||8,min=s.min||4;let best=null,bn=0;
+ for(let i=0;i<src.length;i++){if(src[i].m==null)continue;let j=i,c=0;
+  while(j<src.length&&c<max){const n=src[j];if(n.m==null){if(n.d>1)break}else if(!s.allow.includes(n.m))break;else c++;j++}
+  let run=src.slice(i,j);while(run.length&&run[run.length-1].m==null)run.pop();if(c>=min&&c>bn){best=run;bn=c}}
+ if(!best)return[];const beat=60000/((sg.bpm||90)*.75),fm=s.fmap||l.fmap,run=best.map(n=>({m:n.m,d:n.d}));
+ return[{t:"say",v:s.v,text:s.text,notes:run,beat},{t:"sfollow",v:"s-t1",text:"Spela smakbiten. Tangenterna lyser.",notes:run,fmap:fm},{t:"secho",v:"s-t2",text:"Och nu utan ljus. Jag spelar först, sedan du.",notes:run,beat,fmap:fm}]}
+function expand(l){const out=[];l.steps.forEach(s=>{if(s.t==="taste")out.push(...tasteSteps(s,l));else out.push(s)});return out}
+function openLesson(l){audio();L=Object.assign({},l,{steps:expand(l)});si=L.song?((S.songPos||{})[L.id]||0):0;if(si>=L.steps.length)si=0;$("#ltitle").textContent=L.song?L.title:L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
 let vinDone=null;
 function vignette(){const box=$("#vinbox"),v=$("#vin");const t=++tk;return new Promise(r=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();box.classList.remove("on");v.onended=v.onerror=null;vinDone=null;r(t===tk)};vinDone=end;
   box.classList.add("on");v.muted=!S.snd;v.currentTime=0;v.onended=end;v.onerror=end;v.play().catch(()=>{v.muted=true;v.play().catch(end)})})}
 $("#vinSkip").onclick=()=>{if(vinDone)vinDone()};
-function next(){si++;if(si>=L.steps.length){S.done[L.id]=true;S.plays[L.id]=(S.plays[L.id]||0)+1;if(L.song&&S.songPos)delete S.songPos[L.id];save();home()}else run()}
+function next(){si++;if(si>=L.steps.length){const K=L.key||L.id;S.done[K]=true;S.plays[K]=(S.plays[K]||0)+1;if(L.song&&S.songPos)delete S.songPos[L.id];save();home()}else run()}
 function run(){const t=++tk,s=L.steps[si];onKey=null;stopMic();hint(-1);bar.innerHTML="";status.textContent="";lyric.textContent=s.lyric||"";count.innerHTML="";pad.style.display="none";react.textContent="";
  [...$("#dots").children].forEach((d,k)=>d.classList.toggle("on",k<=si));
  const v=$("#tvid"),src="video/ture-"+(si%4+1)+".mp4";if(!v.src.endsWith(src)){v.src=src;v.play().catch(()=>{})}
  const rg=s.range||L.range||[60,76];setRange(rg[0],rg[1]);
  if(L.song){S.songPos=S.songPos||{};S.songPos[L.id]=si;save()}
- dress(s.names||L.names||[],s.fingers);say.textContent=s.text;const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
+ dress(s.names||L.names||[],s.fingers,s.fmap||L.fmap);say.textContent=s.text;const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
 
 const STEP={
- async sfollow(s,t,spoken){const seq=s.notes.filter(n=>n.m!=null);let i=0;dots(Math.min(seq.length,16));
-  const show=()=>s.blind?hint(-1,""):hint(seq[i].m,seq[i].f||"");show();
-  status.textContent=s.blind?"Spela låten. Fastnar du visar jag nästa tangent.":"Spela tangenten som lyser";
-  onKey=m=>{if(i>=seq.length)return;if(m!==seq[i].m){buzz();hint(seq[i].m,seq[i].f||"");return}i++;dot(Math.round(i/seq.length*count.children.length));
+ async sfollow(s,t,spoken){const seq=s.notes.filter(n=>n.m!=null);let i=0;const got=new Set();dots(Math.min(seq.length,16));
+  const fOf=(n,m)=>(!n.ms&&n.f)||(s.fmap&&s.fmap[m])||"";
+  const left=()=>{const n=seq[i];return(n.ms||[n.m]).filter(m=>!got.has(m))};
+  const show=(force)=>{if(s.blind&&!force)return hint(-1,"");const n=seq[i],r=left();hint(r,r.map(m=>fOf(n,m)))};show();
+  status.textContent=s.blind?"Spela låten. Fastnar du visar jag nästa tangent.":(seq.some(n=>n.ms)?"Tryck tangenterna som lyser, en i taget":"Spela tangenten som lyser");
+  onKey=m=>{if(i>=seq.length)return;const n=seq[i],ms=n.ms||[n.m];if(!ms.includes(m)){buzz();show(true);return}got.add(m);if(left().length){if(!s.blind)show();return}got.clear();i++;dot(Math.round(i/seq.length*count.children.length));
    if(i>=seq.length){onKey=null;hint(-1,"");praise(t).then(ok=>{if(ok)next()})}else show()}},
  async secho(s,t,spoken){await spoken;const seq=s.notes.filter(n=>n.m!=null);dots(1);let done=false;
   while(!done){if(t!==tk)return;onKey=null;hint(-1,"");status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(s.notes,t,s.beat))return;
@@ -387,6 +539,9 @@ const STEP={
    if(res){done=true;dot(1);if(!await praise(t))return}else if(res===false){rb("wrong");if(!await sleep(900,t))return}}
   onKey=null;status.textContent="";next()},
  async say(s,t,spoken){const go=button(si===L.steps.length-1?"Klar!":"Vidare",next);
+  if(s.parts){go.disabled=true;const again=button("Lyssna igen",()=>demo(),"ghost");again.disabled=true;
+   const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";const r=await Promise.all(s.parts.map(p=>playSeq(p,t,s.beat)));if(r.includes(false))return;status.textContent="";again.disabled=false;go.disabled=false};
+   await spoken;if(t!==tk)return;await sleep(400,t);demo();return}
   if(s.notes){go.disabled=true;const again=button("Lyssna igen",()=>demo(),"ghost");again.disabled=true;
    const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";if(!await playSeq(s.notes,t,s.beat))return;status.textContent="";again.disabled=false;go.disabled=false};
    await spoken;if(t!==tk)return;await sleep(400,t);demo();return}
@@ -394,25 +549,47 @@ const STEP={
    if(s.knock)pad.style.display="block";
    const demo=async()=>{again.disabled=true;status.textContent="Lyssna!";const ok=s.demo?await playSeq(parse(s.demo),t):await knocks(s.knock,t);if(!ok)return;status.textContent="";again.disabled=false;go.disabled=false};
    await spoken;if(t!==tk)return;await sleep(300,t);demo()}},
- tap(s,t){const two=[61,63,73,75],three=[66,68,70],cs=[60,72];let got=new Set(),n=0;
+ tap(s,t){if(s.keys){const got=new Set();dots(s.keys.length);onKey=m=>{if(!s.keys.includes(m)){buzz();return rb("wrong")}got.add(m);dot(got.size);if(got.size>=s.keys.length){onKey=null;praise(t).then(ok=>{if(ok)next()})}};return}
+  const two=[61,63,73,75],three=[66,68,70],cs=[60,72];let got=new Set(),n=0;
   dots(s.want==="allC"?cs.length:s.n);
   onKey=m=>{let ok;if(s.want==="allC"){ok=cs.includes(m);if(ok)got.add(m);n=got.size}else{ok=(s.want==="black2"?two:three).includes(m);if(ok){got.add(m);n=s.want==="black3"?got.size:n+1}}
    dot(n);if(!ok){buzz();return rb("wrong")}
    if(n>=count.children.length){onKey=null;praise(t).then(ok=>{if(ok)next()})}}},
  async echo(s,t,spoken){await spoken;dots(s.phr.length);
-  for(let p=0;p<s.phr.length;p++){const seq=parse(s.phr[p]);let done=false;
-   while(!done){if(t!==tk)return;onKey=null;hint(-1);status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(seq,t))return;
+  for(let p=0;p<s.phr.length;p++){const all=parse(s.phr[p]),seq=all.filter(n=>n.m!=null);let done=false;
+   while(!done){if(t!==tk)return;onKey=null;hint(-1);status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(all,t))return;
     status.textContent="Din tur!";let i=0,err=0;
     const res=await new Promise(r=>{onKey=m=>{if(i>=seq.length)return;if(m===seq[i].m){i++;hint(-1);if(i>=seq.length){onKey=null;r(true)}else if(err>=2)hint(seq[i].m)}else{err++;buzz();if(err>=2)hint(seq[i].m);if(err>=5)r(false)}};
      const again=button("Lyssna igen",()=>r(null),"ghost");again.dataset.tmp=1});
     bar.querySelectorAll("[data-tmp]").forEach(b=>b.remove());if(t!==tk)return;
     if(res){done=true;dot(p+1);if(!await praise(t))return}else if(res===false){rb("wrong");if(!await sleep(900,t))return}}}
   onKey=null;status.textContent="";next()},
- async follow(s,t,spoken){const seq=parse(s.seq);let i=0,stop=false;dots(Math.min(seq.length,16));
+ async follow(s,t,spoken){const seq=parse(s.seq).filter(n=>n.m!=null);let i=0,stop=false;const got=new Set(),perF=seq.some(n=>n.f);dots(Math.min(seq.length,16));
   if(s.clicks){(async()=>{await spoken;let b=0;while(!stop&&t===tk){knock(b%4===0);b++;await sleep(620,t)}})()}
-  hint(seq[0].m);status.textContent="Spela tangenten som lyser";
-  onKey=m=>{if(i>=seq.length)return;if(m!==seq[i].m){buzz();return}i++;dot(Math.round(i/seq.length*count.children.length));
-   if(i>=seq.length){stop=true;onKey=null;hint(-1);praise(t).then(ok=>{if(ok)next()})}else hint(seq[i].m)}},
+  const show=()=>{const n=seq[i],r=(n.ms||[n.m]).filter(m=>!got.has(m));if(perF)hint(r,r.map(()=>n.ms?"":n.f||""));else hint(r)};
+  show();status.textContent=seq.some(n=>n.ms)?"Tryck tangenterna som lyser, en i taget":"Spela tangenten som lyser";
+  onKey=m=>{if(i>=seq.length)return;const n=seq[i],ms=n.ms||[n.m];if(!ms.includes(m)){buzz();return}got.add(m);if(ms.some(x=>!got.has(x))){show();return}got.clear();i++;dot(Math.round(i/seq.length*count.children.length));
+   if(i>=seq.length){stop=true;onKey=null;hint(-1,perF?"":undefined);praise(t).then(ok=>{if(ok)next()})}else show()}},
+ async timed(s,t,spoken){const all=parse(s.seq),bt=60000/(s.bpm||80)/(window.TFAST||1),cnt=s.count||2,ev=[];let acc=0;all.forEach(n=>{if(n.m!=null)ev.push({n,at:acc});acc+=n.d});
+  const total=acc,perF=ev.some(e=>e.n.f),lights=s.lights!==false;let fails=0;dots(1);
+  const show=(i,got)=>{if(!lights||i>=ev.length)return hint(-1,perF?"":undefined);const n=ev[i].n,r=(n.ms||[n.m]).filter(m=>!got.has(m));if(perF)hint(r,r.map(()=>n.ms?"":n.f||""));else hint(r)};
+  await spoken;
+  while(t===tk){onKey=null;hint(-1,perF?"":undefined);status.textContent="Lyssna! Jag räknar in.";if(!await sleep(400,t))return;
+   let stop=metro(bt,t);if(!await sleep(cnt*bt,t))return stop();const ok1=await playSeq(all,t,bt);stop();if(!ok1)return;if(!await sleep(700,t))return;
+   status.textContent="Din tur! Ett, två …";const t0=performance.now();stop=metro(bt,t);const start=t0+cnt*bt;show(0,new Set());
+   const times=[];const res=await new Promise(r=>{let i=0;const got=new Set();const to=setTimeout(()=>r(false),(cnt+total+4)*bt);
+    onKey=m=>{if(i>=ev.length)return;const n=ev[i].n,ms=n.ms||[n.m];if(!ms.includes(m)){buzz();return}if(!got.size)times[i]=performance.now();got.add(m);if(i===0)status.textContent="Spela!";
+     if(ms.some(x=>!got.has(x))){show(i,got);return}got.clear();i++;show(i,got);if(i>=ev.length){clearTimeout(to);r(true)}}});
+   stop();onKey=null;hint(-1,perF?"":undefined);if(t!==tk)return;
+   let msg="";if(!res)msg="Det gick lite för långsamt. Vi tar det igen!";
+   else{const act=times.map(x=>(x-start)/bt),entry=act[0]-ev[0].at,lim=s.upbeat?.4:.6;
+    if(entry<-lim)msg=s.upbeat?"Du började lite för tidigt. Vänta på och!":"Du började lite för tidigt. Vänta tills jag räknat ett, två.";
+    else if(entry>lim+.4)msg=s.upbeat?"Du kom in lite för sent. Börja precis på och!":"Du kom in lite för sent. Börja direkt efter ett, två.";
+    else if(ev.length>2){let A=0,E=0;const a=[],e=[];for(let k=1;k<ev.length;k++){a.push(act[k]-act[k-1]);e.push(ev[k].at-ev[k-1].at)}A=a.reduce((x,y)=>x+y,0);E=e.reduce((x,y)=>x+y,0);
+     const tol=Math.max(.12,.9/ev.length);if(A/E<.55)msg="Det gick för fort! Följ mina knack.";else if(!a.every((v,k)=>Math.abs(v/A-e[k]/E)<tol))msg="Nästan! Rytmen blev lite ojämn. Lyssna och försök igen.";}}
+   if(!msg){dot(1);status.textContent="";if(await praise(t))next();return}
+   if(++fails>=3){status.textContent="";say.textContent="Det här övar vi mer på en annan gång. Bra kämpat!";if(await praise(t))next();return}
+   status.textContent=msg;rb("wrong");if(!await sleep(1800,t))return}},
  async rhythm(s,t,spoken){pad.style.display="block";lyric.textContent=s.words;let fails=0;await spoken;
   while(t===tk){pad.onpointerdown=null;status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await knocks(s.pat,t))return;status.textContent="Din tur! Slå på stubben.";
    const taps=[];const res=await new Promise(r=>{let to;pad.onpointerdown=e=>{e.preventDefault();knock(true);pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);taps.push(performance.now());clearTimeout(to);
@@ -421,10 +598,11 @@ const STEP={
    if(res||++fails>=3){if(!res)say.textContent="Det där övar vi mer på en annan gång. Bra kämpat!";if(await praise(t))next();return}
    rb("wrong");if(!await sleep(1000,t))return}},
  async mic(s,t,spoken){const done=button(s.self?"Jag har spelat!":"Jag har spelat, gå vidare",()=>{stopMic();next()},s.self?"":"ghost");
+  if(s.clicks){const mb=button("Takten av",()=>{if(stopT){stopT();stopT=null;mb.textContent="Takten på"}else{stopT=metro(60000/(s.bpm||80),t);mb.textContent="Takten av"}},"ghost");let stopT=null;spoken.then(()=>{if(t===tk&&!stopT&&mb.textContent==="Takten av")stopT=metro(60000/(s.bpm||80),t)})}
   if(s.self)return;dots(s.n);status.textContent="Väntar på mikrofonen …";
   let n=0;const ok=await startMic(pc=>{if(t!==tk||!s.want.includes(pc))return;n++;dot(n);const c=$("#tcirc");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");
    if(n>=s.n){stopMic();praise(t).then(ok=>{if(ok)next()})}});
-  if(t!==tk)return;status.textContent=ok?"Jag lyssnar … spela C på pianot":"Jag hör inget utan mikrofon. Spela ändå, och tryck på knappen!";if(!ok)done.className="btn"}
+  if(t!==tk)return;status.textContent=ok?"Jag lyssnar … spela "+(s.hear||"C")+" på pianot":"Jag hör inget utan mikrofon. Spela ändå, och tryck på knappen!";if(!ok)done.className="btn"}
 };
 function judge(taps,pat){if(taps.length!==pat.length)return false;const io=[],pp=pat.slice(0,-1);for(let i=1;i<taps.length;i++)io.push(taps[i]-taps[i-1]);
  const a=io.reduce((x,y)=>x+y,0),b=pp.reduce((x,y)=>x+y,0);return io.every((v,i)=>Math.abs(v/a-pp[i]/b)<.11)}
@@ -454,20 +632,46 @@ function phrasesOf(notes){const out=[];let cur=[];notes.forEach(n=>{cur.push(n);
  if(out.length===1&&out[0].length>12){const a=out[0],r=[];for(let i=0;i<a.length;i+=8)r.push(a.slice(i,i+8));return r}return out}
 function rangeOf(notes){const ms=notes.filter(n=>n.m!=null).map(n=>n.m);let lo=Math.min(...ms),hi=Math.max(...ms);
  lo-=lo%12;if(hi-lo<16)hi=lo+16;while(NAMES[hi%12].includes("#"))hi++;return[lo,hi]}
-function songLesson(sg,k){const notes=sg.notes,ph=phrasesOf(notes),beat=60000/((sg.bpm||90)*.75),rg=rangeOf(notes),name=sg.name||"låten",steps=[];
- const names=[...new Set(notes.filter(n=>n.m!=null).map(n=>NAMES[n.m%12]).filter(n=>!n.includes("#")))];
- steps.push({t:"say",text:`Nu ska vi lära oss ${name}! Vi tar den bit för bit. Först lyssnar vi på hela låten.`,notes,beat});
+function rangeFit(notes){const ms=notes.filter(n=>n.m!=null).flatMap(n=>n.ms||[n.m]);let lo=Math.min(...ms),hi=Math.max(...ms);while(NAMES[lo%12].includes("#"))lo--;while(NAMES[hi%12].includes("#"))hi++;if(hi-lo<16)hi=lo+16;while(NAMES[hi%12].includes("#"))hi++;return[lo,hi]}
+function songLesson(sg,k,o){o=o||{};const notes=sg.notes,ph=phrasesOf(notes),beat=60000/((sg.bpm||90)*.75),rg=rangeOf(notes),name=sg.name||"låten",steps=[];
+ const names=[...new Set(notes.filter(n=>n.m!=null).map(n=>DN(n.m)))];
+ steps.push({t:"say",v:"s-01",text:"Nu ska vi lära oss en riktig låt! Vi tar den bit för bit. Först lyssnar vi på hela låten.",notes,beat});
  ph.forEach((p,i)=>{
-  steps.push({t:"say",text:`Bit ${i+1} av ${ph.length}. Lyssna noga!`,notes:p,beat});
-  steps.push({t:"sfollow",text:`Spela bit ${i+1}. Tangenterna lyser, och siffran visar vilket finger du ska använda.`,notes:p});
-  steps.push({t:"secho",text:`Nu bit ${i+1} utan lysande tangenter. Jag spelar först, sedan du.`,notes:p,beat});
-  if(i>0)steps.push({t:"sfollow",text:`Nu sätter vi ihop bit ${i} och bit ${i+1}.`,notes:ph[i-1].concat(p)});
+  steps.push({t:"say",v:i?"s-03":"s-02",text:i?"Nästa bit. Lyssna noga!":"Här kommer första biten. Lyssna noga!",notes:p,beat});
+  steps.push({t:"sfollow",v:"s-04",text:"Spela biten. Tangenterna lyser, och siffran visar vilket finger du ska använda.",notes:p});
+  steps.push({t:"secho",v:"s-05",text:"Nu samma bit utan lysande tangenter. Jag spelar först, sedan du.",notes:p,beat});
+  if(i>0)steps.push({t:"sfollow",v:"s-06",text:"Nu sätter vi ihop den här biten med den förra.",notes:ph[i-1].concat(p)});
  });
- steps.push({t:"sfollow",text:"Hela låten, med lysande tangenter!",notes});
- steps.push({t:"sfollow",text:"Hela låten igen. Nu lyser tangenterna bara om du fastnar.",notes,blind:true});
- steps.push({t:"mic",self:true,text:"Gå till det riktiga pianot och spela låten. Ta noterna till hjälp om du vill. Tryck på knappen när du har spelat."});
- steps.push({t:"say",text:`Du kan spela ${name}! Jag är så stolt att fjädrarna står rakt upp. Knack, knack!`});
- return{id:"song-"+(sg.id||k),song:true,title:name,names,range:rg,steps,phr:ph.length}}
+ steps.push({t:"sfollow",v:"s-07",text:"Hela låten, med lysande tangenter!",notes});
+ steps.push({t:"sfollow",v:"s-08",text:"Hela låten igen. Nu lyser tangenterna bara om du fastnar.",notes,blind:true});
+ steps.push({t:"mic",v:"s-09",self:true,text:"Gå till det riktiga pianot och spela låten. Ta noterna till hjälp om du vill. Tryck på knappen när du har spelat."});
+ steps.push({t:"say",v:"s-10",text:"Du kan spela hela låten! Jag är så stolt att fjädrarna står rakt upp. Knack, knack!"});
+ return{id:o.id||"song-"+(sg.id||k),song:true,title:o.title||name,names,range:rg,steps,phr:ph.length}}
+/* Tidslinje: varje ton får sin starttid i slag */
+function onsets(notes){let a=0;return notes.map(n=>{const o=Object.assign({},n,{at:a});a+=n.d;return o})}
+function win(notes,a,b){return onsets(notes).filter(n=>n.at>=a-.01&&n.at<b-.01).map(n=>({m:n.m,d:n.d,f:n.f}))}
+function mergeWin(r,l,a,b){const ev=[];[r,l].forEach(p=>onsets(p).forEach(n=>{if(n.m!=null&&n.at>=a-.01&&n.at<b-.01)ev.push({at:n.at,m:n.m})}));ev.sort((x,y)=>x.at-y.at||x.m-y.m);
+ const g=[];ev.forEach(e=>{const z=g[g.length-1];if(z&&Math.abs(z.at-e.at)<.01){if(!z.ms.includes(e.m))z.ms.push(e.m)}else g.push({at:e.at,ms:[e.m]})});
+ return g.map((x,i)=>({m:x.ms[x.ms.length-1],ms:x.ms.length>1?x.ms:undefined,d:(g[i+1]?g[i+1].at:x.at+1)-x.at}))}
+function duoLesson(sg,o){const r=sg.notes,l=sg.left,ph=phrasesOf(r),beat=60000/((sg.bpm||90)*.75),steps=[],full=onsets(r).concat(onsets(l)).reduce((x,n)=>Math.max(x,n.at+n.d),0);
+ const starts=[];let acc=0;ph.forEach(p=>{starts.push(acc);acc+=p.reduce((x,n)=>x+n.d,0)});
+ const names=[...new Set(r.concat(l).filter(n=>n.m!=null).map(n=>DN(n.m)))];
+ steps.push({t:"say",v:"d-01",text:"Nu sätter vi ihop händerna! Lyssna först på båda händerna tillsammans.",parts:[r,l],beat});
+ steps.push({t:"say",v:"d-02",text:"Så här låter vänsterhanden ensam.",notes:l,beat});
+ ph.forEach((p,i)=>{const a=starts[i],b=i<ph.length-1?starts[i+1]:full+1,lw=win(l,a,b),both=mergeWin(r,l,a,b);if(!lw.some(n=>n.m!=null))return;
+  steps.push({t:"say",v:i?"d-04":"d-03",text:i?"Nästa bit, med båda händerna. Lyssna!":"Första biten, med båda händerna. Lyssna!",parts:[win(r,a,b),lw],beat});
+  steps.push({t:"sfollow",v:"d-05",text:"Vänster hand ensam. Tangenterna lyser.",notes:lw});
+  steps.push({t:"secho",v:"d-06",text:"Vänster hand utan ljus. Jag spelar först, sedan du.",notes:lw,beat});
+  steps.push({t:"sfollow",v:"d-07",text:"Båda händerna! Tryck tangenterna som lyser, en i taget.",notes:both});
+ });
+ steps.push({t:"sfollow",v:"d-08",text:"Hela vänsterhanden, med lysande tangenter.",notes:l});
+ steps.push({t:"sfollow",v:"d-09",text:"Hela låten med båda händerna, med lysande tangenter!",notes:mergeWin(r,l,0,full+1)});
+ steps.push({t:"mic",v:"d-10",self:true,text:"Vid pianot: spela en takt i taget med båda händerna, jättelångsamt. Tryck på knappen när du har gått igenom första halvan."});
+ steps.push({t:"mic",v:"d-11",self:true,text:"Nu andra halvan på samma sätt. Tryck på knappen när du har spelat."});
+ steps.push({t:"mic",v:"d-12",self:true,text:"Och nu hela låten med båda händerna. Långsamt är helt rätt. Tryck på knappen när du har spelat."});
+ steps.push({t:"say",v:"d-13",text:"Du spelar La Seine med båda händerna! Mina fjädrar står rakt upp! Knack, knack!"});
+ return{id:o.id,song:true,title:o.title,names,range:rangeFit(r.concat(l)),steps,phr:ph.length}}
+function stationLesson(st,sg){return st.kind==="rh"?songLesson(sg,0,{id:st.id,title:st.title}):duoLesson(sg,{id:st.id,title:st.title})}
 
 /* ---------- Notinmatning för vuxna ---------- */
 const DURS=[[.25,"Sextondel"],[.5,"Åttondel"],[.75,"Punkt. åttondel"],[1,"Fjärdedel"],[1.5,"Punkt. fjärdedel"],[2,"Halvnot"],[3,"Punkt. halvnot"],[4,"Helnot"]];
@@ -512,7 +716,7 @@ $("#eexport").onclick=()=>{const c=$("#code");c.style.display="block";c.value=bt
 $("#eimport").onclick=()=>{const c=$("#code");if(c.style.display!=="block"||!c.value.trim()){c.style.display="block";c.value="";c.focus();emsg("Klistra in koden och tryck på Läs in kod igen");return}
  try{const sg=JSON.parse(decodeURIComponent(escape(atob(c.value.trim()))));if(!Array.isArray(sg.notes))throw 0;SONGS[E.idx]=Object.assign({id:Date.now().toString(36)},sg);E.song=SONGS[E.idx];saveSongs();c.style.display="none";edRender();emsg("Låten är inläst")}catch(e){emsg("Koden gick inte att läsa")}};
 let clearArm=0;
-$("#eclear").onclick=()=>{if(Date.now()-clearArm>3000){clearArm=Date.now();emsg("Tryck en gång till för att tömma låten");return}E.song.notes=[];E.sel=-1;saveSongs();edRender();emsg("Låten är tömd")};
+$("#eclear").onclick=()=>{if(Date.now()-clearArm>3000){clearArm=Date.now();emsg("Tryck en gång till för att tömma låten");return}E.song.notes=[];delete E.song.left;E.sel=-1;saveSongs();edRender();emsg("Låten är tömd")};
 
 /* MIDI: läser en vanlig MIDI-fil i webbläsaren och gör om ett spår till en enstämmig melodi */
 function readMidi(buf){const d=new DataView(buf);let p=0;const str=n=>{let x="";for(let i=0;i<n;i++)x+=String.fromCharCode(d.getUint8(p+i));p+=n;return x};
@@ -541,10 +745,13 @@ $("#emidifile").onchange=async e=>{const f=e.target.files[0];e.target.value="";i
   const box=$("#etracks");box.innerHTML='<label>Vilket spår är melodin?</label>';
   mid.tracks.forEach((tr,i)=>{const avg=tr.notes.reduce((a,n)=>a+n.m,0)/tr.notes.length,b=document.createElement("button");b.className="chip";
    b.textContent=`Spår ${i+1}${tr.name?" ("+tr.name+")":""}: ${tr.notes.length} toner, ${avg>=60?"ljust, troligen höger hand":"mörkt, troligen vänster hand"}`;
-   b.onclick=()=>{E.song.notes=trackToMelody(tr);E.song.bpm=Math.min(220,Math.max(30,mid.bpm));if(!E.song.name)E.song.name=f.name.replace(/\.midi?$/i,"").replace(/[-_]+/g," ");
-    E.sel=-1;saveSongs();box.innerHTML="";edRender();emsg("Melodin är inläst. Lyssna med Spela upp och rätta det som behövs.")};box.appendChild(b)})}
+   b.onclick=()=>{E.song.notes=trackToMelody(tr);const av=x=>x.notes.reduce((a,n)=>a+n.m,0)/x.notes.length,oth=mid.tracks.filter(x=>x!==tr);let lm="";
+    if(oth.length){const lt=oth.reduce((a,x)=>av(x)<av(a)?x:a);if(av(lt)<av(tr)){E.song.left=trackToMelody(lt);lm=` Vänster hand: spår ${mid.tracks.indexOf(lt)+1}.`}}E.song.bpm=Math.min(220,Math.max(30,mid.bpm));if(!E.song.name)E.song.name=f.name.replace(/\.midi?$/i,"").replace(/[-_]+/g," ");
+    E.sel=-1;saveSongs();box.innerHTML="";edRender();emsg("Melodin är inläst."+lm+" Lyssna med Spela upp och rätta det som behövs.")};box.appendChild(b)})}
  catch(err){emsg("Filen gick inte att läsa: "+err.message)}};
 $("#eback").onclick=()=>{eplaying=false;home()};
+function unlockUI(){$("#eunlock").textContent="Alla lektioner öppna: "+(S.unlock?"ja":"nej");$("#eunlock").classList.toggle("on",!!S.unlock)}
+$("#eunlock").onclick=()=>{S.unlock=!S.unlock;save();unlockUI()};unlockUI();
 (function(){const a=$("#adult");let tm;const up=()=>{clearTimeout(tm);a.classList.remove("hold")};
  a.addEventListener("pointerdown",e=>{e.preventDefault();a.classList.add("hold");tm=setTimeout(()=>{a.classList.remove("hold");openEditor()},2000)});
  a.addEventListener("pointerup",up);a.addEventListener("pointerleave",up);a.addEventListener("pointercancel",up)})();
