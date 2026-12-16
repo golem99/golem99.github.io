@@ -148,6 +148,12 @@ body.glade{background-image:none}
 #vinSkip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));background:rgba(255,255,255,.9);color:#24211d;font-family:"Baloo 2";font-weight:800;padding:.45em 1.1em;border-radius:999px}
 .chap{grid-column:1/-1;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:1.25rem;margin:8px 4px -2px}
 .chap:first-child{margin-top:0}
+.hw{grid-column:1/-1;background:#fff3b8;color:#2a2419;border-radius:6px 6px 14px 6px;padding:12px 16px 14px;box-shadow:0 0 0 2px var(--ink),4px 6px 0 rgba(0,0,0,.18);transform:rotate(-.6deg);display:grid;gap:6px;justify-items:start;max-width:640px}
+.hw b{font-family:"Baloo 2",Nunito,sans-serif;font-size:1.2rem;line-height:1.1}
+.hw b:before{content:"✎ ";color:var(--red)}
+.hw p{margin:0;font-weight:700;line-height:1.35}
+.hw .btn{font-size:1rem;padding:.4em 1.1em}
+.hw .stamp{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;color:#1f7a3a;border:3px solid #1f7a3a;border-radius:10px;padding:2px 10px;transform:rotate(-4deg)}
 .bk b{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:clamp(.6rem,1.5vw,.95rem);pointer-events:none}
 .bk em{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:.8rem;pointer-events:none}
 </style>
@@ -405,6 +411,18 @@ const LESSONS=[
 ]}
 ];
 LESSONS.forEach(l=>l.key=l.id===1?1:"k"+l.id);
+/* Läxlappar: en enkel sak att göra vid det riktiga pianot efter varje lektion */
+const HW={k2:"Spela trappan i D-läget upp och ner tre gånger, med rätt fingrar. Spela sedan Dansen i D för någon hemma.",
+ k3:"Spela trappan i ti-ti medan någon hemma klappar takten: ett, två, ett, två.",
+ k4:"Räkna ett, två och börja på och. Spela ett uppslag tre gånger, och sedan kort-lång-övningen.",
+ k5:"Hitta alla B och alla Ciss på pianot. Gör handflytten från D-läget till tummen på A fem gånger, utan att titta.",
+ st1:"Spela en bit av La Seine på pianot tre gånger. Välj den bit du tycker är roligast.",
+ k6:"Spela åtta jämna ti-ti på låga D med vänster tumme, tre gånger.",
+ k7:"Fyra ti-ti på D, fyra på G, fyra på A och hem till D. Spela det två gånger utan att stanna.",
+ k8:"Fråga och svar: höger spelar D, E, F och vänster svarar D, C, D. Fyra gånger i rad.",
+ k9:"Vänster spelar ti-ti på låga D medan höger går uppför trappan D till A. Jättelångsamt, två gånger.",
+ k10:"Öva Dansen i D med båda händerna enligt de tre reglerna: långsamt, en rad i taget, händerna var för sig och sedan ihop.",
+ st2:"Spela en takt i taget av La Seine med båda händerna. Hur långt kommer du?"};
 const CHAPTERS=[
  {title:"Kapitel 1 · D-läget och rytmerna",ls:[1,2,3,4,5],st:{id:"st1",kind:"rh",title:"La Seine – höger hand"}},
  {title:"Kapitel 2 · Vänster hand",ls:[6,7,8,9,10],st:{id:"st2",kind:"both",title:"La Seine – båda händerna"}}
@@ -487,8 +505,12 @@ document.body.classList.add("glade");
 function seine(){const ok=x=>x&&Array.isArray(x.notes)&&x.notes.some(n=>n.m!=null);return SONGS.find(x=>ok(x)&&/seine/i.test(x.name||""))||SONGS.find(ok)||null}
 function card(list,o){const b=document.createElement("button");b.className="les"+(o.cls||"")+(o.done?" done":"")+(o.lock?" lock":"");
  b.innerHTML=`<span class="num">${o.done?"✓":o.num}</span><span><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></span>`;if(o.go)b.onclick=o.go;list.appendChild(b)}
+function homework(list,sg){let last=null,lt="";CHAPTERS.forEach(ch=>{ch.ls.forEach(id=>{const l=LESSONS.find(x=>x.id===id);if(S.done[l.key]){last=l.key;lt="lektion "+l.id}});if(sg&&S.done[ch.st.id]){last=ch.st.id;lt=ch.st.title}});
+ if(last==null||!HW[last])return;S.hw=S.hw||{};const ok=!!S.hw[last],d=document.createElement("div");d.className="hw"+(ok?" ok":"");
+ d.innerHTML=`<b>Läxa efter ${esc(lt)}</b><p>${esc(HW[last])}</p>`+(ok?`<span class="stamp">Gjord! Bra övat ✓</span>`:`<button class="btn">Jag har gjort läxan!</button>`);
+ if(!ok)d.querySelector("button").onclick=()=>{S.hw[last]=Date.now();save();tone(74,.8);setTimeout(()=>tone(81,1),150);home()};list.appendChild(d)}
 function home(){tk++;if(vinDone)vinDone();onKey=null;stopMic();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
- let open=true;const sg=seine();
+ let open=true;const sg=seine();homework(list,sg);
  CHAPTERS.forEach(ch=>{const h=document.createElement("div");h.className="chap";h.textContent=ch.title;list.appendChild(h);
   ch.ls.forEach(id=>{const l=LESSONS.find(x=>x.id===id),done=!!S.done[l.key];card(list,{num:l.id,title:l.title,sub:l.sub,done,lock:!open&&!S.unlock,go:()=>openLesson(l)});open=done});
   const st=ch.st,hasL=sg&&Array.isArray(sg.left)&&sg.left.some(n=>n.m!=null),ok=sg&&(st.kind==="rh"||hasL);
