@@ -314,7 +314,7 @@ function clockSVG(h,m,o={}){const NS='http://www.w3.org/2000/svg';const s=docume
 const tfi=(h,m)=>m===30?'puoli '+HOURS[h%12]:HOURS[(h-1)%12]; // h = timme som visas: för halv anges nästa timme
 function timeOf(h,m){/* h 1-12 visarnas timme, m 0|30 */const n=m===30?(h%12)+1:h;return{fi:m===30?'kello on puoli '+HOURS[n-1]:'kello on '+HOURS[h-1],short:m===30?'puoli '+HOURS[n-1]:HOURS[h-1],sv:m===30?'halv '+HSV[n-1]:'klockan '+HSV[h-1],id:(m===30?'h17-':'t17-')+String(n).padStart(2,'0')}}
 const readAns=(h,m)=>{const t=timeOf(h,m);return[t.fi,t.short,'kello '+t.short]};
-async function setClock(h,m,o={}){chk();bump('set');$('#over').querySelectorAll('.wallclock').forEach(e=>e.remove());ask(o.q);clearA();const c=clockSVG(12,0,{big:1});c.set(0,0);const row=addA(el('div','row'));row.append(c);
+async function setClock(h,m,o={}){chk();bump('set');let wall=null;$('#over').querySelectorAll('.wallclock').forEach(e=>e.remove());if(curImg==='sc17-living-wall')wall=wallClock(12,0,WALL);ask(o.q);clearA();const c=clockSVG(12,0,{big:1});if(wall){const s0=c.set;c.set=(a,b)=>{s0(a,b);wall.set(a,b)}}c.set(0,0);const row=addA(el('div','row'));row.append(c);
  const side=el('div');side.style.cssText='display:flex;flex-direction:column;gap:8px';row.append(side);const go=el('button','btn go','Klar');side.append(go);if(o.replay){const r=el('button','btn','🔊 Igen');r.onclick=()=>say(o.replay).catch(()=>{});side.append(r)}const hl=el('div','hintline');side.append(hl);
  let drag=null;const ang=e=>{const b=c.getBoundingClientRect();const x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return{a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)/(b.width/2)}};
  c.onpointerdown=e=>{const p=ang(e);const ha=(c._h*30)%360,ma=(c._m*6)%360;const dh=Math.min(Math.abs(p.a-ha),360-Math.abs(p.a-ha)),dm=Math.min(Math.abs(p.a-ma),360-Math.abs(p.a-ma));drag=(p.d>.62&&dm<60)||dm+10<dh?'m':'h';if(Math.abs(dh-dm)<8)drag=p.d>.5?'m':'h';c.setPointerCapture(e.pointerId);move(e)};
@@ -511,17 +511,17 @@ P17[0]=async()=>{img('sc17-drawn-watch');musicStart('home');{const c=wallClock(3
  await choose(shuffle([{t:'Kom nu!',ok:1},{t:'Kom i morgon!'},{t:'Kom snart!'}]),{q:`${fiw('Tule jo!')} betyder …`});await choose(shuffle([{t:'Jag kommer snart!',ok:1},{t:'Jag är redan här!'},{t:'Jag kommer nu!'}]),{q:`${fiw('Tulen kohta!')} betyder …`});
  for(const [a,sv] of [['jo','redan'],['kohta','snart'],['kello','klocka']]){const ok=await typeIt([a],{q:`Skriv på finska: <b>${sv}</b>`,hintWord:a});ok?hit(a):miss(a)}
  clearA();ask('');await funFact('p17f-00')};
-const WALL={x:48,y:10,w:21};
+const WALL={x:47,y:7,w:25};
 P17[1]=async()=>{img('sc17-living-wall');let wc=wallClock(4,30,WALL);await sayAll(['p17a-11','p17a-12','p17a-13','p17a-14']);
  await say('p17a-15');
  const set1=runFirst?[[9,0],[3,0],[7,0]]:shuffle([[1,0],[2,0],[4,0],[5,0],[6,0],[8,0],[10,0],[11,0],[12,0]]).slice(0,3);
- $('#over').innerHTML='';for(const [h,m] of set1){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short);$('#over').innerHTML='';wallClock(h,m,WALL)}
+ for(const [h,m] of set1){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short)}
  img('sc17-half-cake');ask(`${fiw('puoli kahdeksan')} = halv åtta`);clearA();await sayAll(['p17a-17','p17a-18','p17a-20','p17a-19','p17v-03']);img('sc17-living-wall');wc=wallClock(7,30,WALL);await say('o17-02');
  const set2=runFirst?[[7,30],[2,30],[11,30]]:shuffle([[1,30],[3,30],[4,30],[5,30],[6,30],[8,30],[9,30],[10,30],[12,30]]).slice(0,3);
- $('#over').innerHTML='';for(const [h,m] of set2){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short);$('#over').innerHTML='';wallClock(h,m,WALL)}
- $('#over').innerHTML='';
+ for(const [h,m] of set2){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short)}
+
  const rd=runFirst?[[8,0],[6,30],[12,0],[3,30]]:shuffle([[1,0],[4,0],[9,0],[10,0],[11,0],[1,30],[5,30],[9,30],[10,30]]).slice(0,4);
- for(const [h,m] of rd){const t=timeOf(h,m);const c=clockSVG(h,m);const ok=await typeIt(readAns(h,m),{q:`${fiw('Paljonko kello on?')} Skriv tiden på finska.`,clock:c,hintWord:t.short,ph:'kello on …',onWrong:(n,hl)=>{hl.innerHTML=n===1?(m===30?'Det är halv. Börja med <b>puoli</b> och nästa timme.':'Hel timme. Skriv bara timmen, till exempel <b>kello on kaksi</b>.'):`Svar: <span class="slots">${t.fi}</span>`}});ok?hit(t.short):miss(t.short);await say(t.id)}
+ for(const [h,m] of rd){const t=timeOf(h,m);$('#over').innerHTML='';wallClock(h,m,WALL);const c=clockSVG(h,m);const ok=await typeIt(readAns(h,m),{q:`${fiw('Paljonko kello on?')} Skriv tiden på finska.`,clock:c,hintWord:t.short,ph:'kello on …',onWrong:(n,hl)=>{hl.innerHTML=n===1?(m===30?'Det är halv. Börja med <b>puoli</b> och nästa timme.':'Hel timme. Skriv bara timmen, till exempel <b>kello on kaksi</b>.'):`Svar: <span class="slots">${t.fi}</span>`}});ok?hit(t.short):miss(t.short);await say(t.id)}
  ask(`60 ${fiw('minuuttia')} = 1 ${fiw('tunti')}`);clearA();await say('p17a-16');await say('p17a-61');await say('p17v-07');
  for(const [a,q] of [['Paljonko kello on?','Hur mycket är klockan?'],['tunti','timme'],['minuutti','minut']]){const ok=await typeIt([a],{q:`Skriv på finska: <b>${q}</b>`,hintWord:a.split(' ')[0]});ok?hit(a):miss(a)}
  for(const [h,m] of shuffle([[2,30],[9,0],[5,30],[1,0]]).slice(0,3)){$('#over').innerHTML='';wallClock(h,m,WALL);await aloud(timeOf(h,m).id,{q:'Säg tiden efter Siili. Högt!'})}
