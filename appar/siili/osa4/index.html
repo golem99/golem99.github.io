@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a1f17">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Siili · kapitel 16 och 17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a22;--paper:#fbf3e4;--line:#e6d6bb;--red:#c8553d;--green:#4f8a4b;--blue:#3d6f9e;--yel:#f2c14e;--mute:#8a7766}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2a1f17;color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+/* menu */
+#menu{position:fixed;inset:0;overflow:auto;background:radial-gradient(ellipse at 30% 0%,#4a3626,#2a1f17 70%);color:#fbf3e4;padding:max(18px,env(safe-area-inset-top)) 18px 40px;z-index:30}
+#menu .wrap{max-width:980px;margin:0 auto}
+#menu .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#menu .back{background:#ffffff14;border-radius:99px;padding:8px 16px;font-weight:800;color:#f5e3c4;text-decoration:none}
+#menu h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(40px,7vw,68px);margin:18px 0 0;line-height:1}
+#menu h2{font-weight:600;color:#d9c3a3;margin:4px 0 18px;font-size:18px}
+#tabs{display:flex;gap:8px;margin-left:auto}
+.tab{background:#ffffff14;border-radius:99px;padding:8px 16px;font-weight:800;color:#f5e3c4}
+.tab.on{background:var(--yel);color:var(--ink)}
+#doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.door{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px;text-align:left;display:grid;grid-template-columns:44px 1fr;gap:2px 10px;align-items:center;box-shadow:0 4px 0 #0004;min-height:84px;position:relative}
+.door .n{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Baloo 2';font-weight:800;font-size:22px;display:grid;place-items:center}
+.door b{font-family:'Baloo 2';font-size:20px;line-height:1.1}
+.door .d{font-size:14px;color:var(--mute)}
+.door.done .n{background:var(--green)}.door.done::after{content:'✓';position:absolute;right:14px;top:10px;color:var(--green);font-weight:800;font-size:22px}
+.door.locked{opacity:.45;cursor:default}
+.door.extra .n{background:#9b6bb0}.door.story .n{background:var(--red)}
+#stickers{display:flex;gap:14px;margin-top:22px;align-items:center;color:#d9c3a3}
+#stickers img{width:84px;height:84px;border-radius:50%;box-shadow:0 3px 0 #0005}
+#menu .opts{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+#menu .opts button{background:#ffffff14;border-radius:99px;padding:8px 14px;color:#f5e3c4;font-weight:700}
+/* lesson */
+#game{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;background:#2a1f17}
+#stageWrap{position:relative;width:min(100vw,calc((100vh - var(--panelH,300px)) * 16 / 9));flex:none}
+#stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#3a2b20}
+#stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
+#over{position:absolute;inset:0}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 12px 18px;background:linear-gradient(transparent,#000a 40%);color:#fff;text-align:center;pointer-events:none;transition:opacity .25s}
+#sub .who{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+#sub .fi{font-family:'Baloo 2';font-weight:800;font-size:clamp(20px,2.7vw,32px);line-height:1.15;text-shadow:0 2px 0 #3b2a22}
+#sub .sv{font-size:clamp(14px,1.7vw,19px);opacity:.88;margin-top:2px}
+#sub.v .fi{font-family:Nunito;font-weight:800;font-size:clamp(18px,2.3vw,26px);color:#ffe7b0}
+#bar{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:5}
+#bar button{width:40px;height:40px;border-radius:50%;background:#0006;color:#fff;font-size:18px}
+#partName{position:absolute;top:10px;left:12px;color:#fff;font-weight:800;font-size:14px;background:#0005;padding:5px 12px;border-radius:99px;z-index:5}
+#panel{position:relative;flex:1;width:100%;background:var(--paper);overflow:auto;padding:14px 16px 24px 16px;border-top:4px solid var(--line)}
+#panel .inner{max-width:var(--stageW,980px);margin:0 auto;padding-left:calc(clamp(84px,13vw,150px) + clamp(18px,3vw,34px))}
+#circle{position:absolute;left:clamp(8px,2vw,20px);bottom:calc(-1 * clamp(40px,6vw,70px));width:clamp(84px,13vw,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid #fbf3e4;box-shadow:0 4px 14px #0007;z-index:6;background:#f4e6cf;transition:transform .2s}
+#circle video{width:100%;height:100%;object-fit:cover;display:block}
+#circle.talk{animation:talk .5s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scale(1)}to{transform:scale(1.06) rotate(-2deg)}}
+#q{font-family:'Baloo 2';font-weight:700;font-size:clamp(19px,2.2vw,24px);line-height:1.2;margin:4px 0 10px;min-height:1em}
+#q .fiw{color:var(--blue);font-weight:800}
+#a{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.btn{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:800;font-size:clamp(17px,2vw,21px);box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.go{background:var(--green);border-color:#3c6e39;color:#fff;box-shadow:0 3px 0 #3c6e39}
+.btn.ok{background:#dff0d8;border-color:var(--green)}
+.btn.bad{background:#f8dcd3;border-color:var(--red);animation:shake .35s}
+.btn.dim{opacity:.35;pointer-events:none}
+.btn.fi{font-family:'Baloo 2';font-size:clamp(20px,2.4vw,26px)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.card{width:clamp(92px,13vw,130px);aspect-ratio:1;border-radius:16px;background:#fff;border:3px solid var(--line);padding:4px;box-shadow:0 3px 0 var(--line);position:relative;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.card.ok{border-color:var(--green);opacity:.35}
+.card.bad{border-color:var(--red);animation:shake .35s}
+.card.gone{visibility:hidden}
+.card .cap{position:absolute;left:0;right:0;bottom:0;background:#fffd;font-weight:800;font-size:14px;text-align:center}
+.typer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+.typer input{font-family:'Baloo 2';font-weight:700;font-size:clamp(24px,3vw,32px);padding:6px 14px;border-radius:14px;border:3px solid var(--line);background:#fff;width:min(100%,420px);color:var(--ink);outline:none}
+.typer input:focus{border-color:var(--blue)}
+.typer input.ok{border-color:var(--green);background:#eef7ea}
+.typer input.bad{border-color:var(--red);animation:shake .35s}
+.kb{background:#fff;border:2px solid var(--line);border-radius:10px;width:44px;height:44px;font-family:'Baloo 2';font-weight:800;font-size:22px}
+.hintline{width:100%;font-size:18px;color:var(--mute);font-weight:700;min-height:1.2em}
+.hintline .slots{font-family:'Baloo 2';font-size:26px;letter-spacing:.12em;color:var(--blue)}
+.pic{width:clamp(110px,16vw,170px);border-radius:16px;background:#fff;border:3px solid var(--line);padding:4px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;width:100%}
+/* cut */
+.cutw{display:flex;align-items:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(34px,5vw,54px);background:#fff;border:3px solid var(--line);border-radius:18px;padding:4px 10px}
+.cutw .l{padding:0 1px}
+.cutw .g{width:22px;height:60px;border-radius:8px;display:grid;place-items:center;color:transparent;position:relative}
+.cutw .g:hover{background:#f2c14e44}
+.cutw .g::after{content:'';width:3px;height:44px;border-radius:2px;background:transparent}
+.cutw .g.on::after{background:var(--red)}
+.cutw .g.on{color:var(--red)}
+.cutw .g.wrong::after{background:#999}
+.cutw .g.miss{background:#f2c14e88}
+.cutw .g.cv{background:#cfe3f7}
+/* hop */
+.hop{display:flex;gap:6px;flex-wrap:wrap}
+.hop span{min-width:70px;height:62px;border:3px dashed #c9b28d;border-radius:10px;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:26px;background:#fff}
+.hop span.lit{background:var(--yel);border-style:solid;border-color:#c99a2a;transform:translateY(-4px)}
+/* sentence build */
+.slotline{min-height:58px;width:100%;border-bottom:3px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;padding:6px 0}
+/* clock */
+.clock{width:clamp(120px,15vw,175px);aspect-ratio:1;touch-action:none;user-select:none}
+.clock.big{width:clamp(150px,19vw,220px)}
+#over .wallclock{position:absolute}
+/* catch */
+#catch{position:absolute;inset:0;z-index:4;touch-action:none}
+#catch canvas{width:100%;height:100%;display:block}
+.target{position:absolute;right:10px;top:56px;background:#fffe;border-radius:14px;padding:6px;z-index:5;text-align:center;font-weight:800}
+.target img{width:clamp(60px,9vw,100px);display:block}
+/* signs on map */
+.sign{position:absolute;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;color:#3b2a22;text-align:center;line-height:1;cursor:pointer;border-radius:6px}
+.sign.need{outline:4px solid var(--yel);outline-offset:2px;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{outline-color:#f2c14e44}}
+/* word search */
+.ws{display:grid;gap:3px;touch-action:none;user-select:none}
+.ws b{width:clamp(30px,4.6vw,44px);aspect-ratio:1;display:grid;place-items:center;background:#fff;border-radius:8px;font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,2.5vw,24px);text-transform:uppercase;border:2px solid var(--line)}
+.ws b.sel{background:var(--yel)}.ws b.f{background:#cfe8c7;border-color:var(--green)}
+/* crossword */
+.xw{display:grid;gap:6px;width:100%}
+.xw .r{display:flex;gap:10px;align-items:center}
+.xw .clue{width:170px;font-weight:800;color:var(--mute)}
+.xw input{font-family:'Baloo 2';font-weight:800;font-size:24px;letter-spacing:.55em;padding:2px 6px;border:3px solid var(--line);border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 calc(1em + .55em - 2px),var(--line) calc(1em + .55em - 2px) calc(1em + .55em));text-transform:lowercase;outline:none;color:var(--ink)}
+.xw input.ok{border-color:var(--green);color:var(--green)}
+.score{font-family:'Baloo 2';font-size:30px;font-weight:800}
+#pop{position:fixed;inset:0;display:grid;place-items:center;z-index:40;background:#0008}
+#pop .box{background:var(--paper);border-radius:24px;padding:24px 28px;text-align:center;max-width:92vw}
+#pop img{width:min(60vw,260px);border-radius:50%;animation:spin .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes spin{from{transform:scale(.2) rotate(-200deg)}}
+#pop h3{font-family:'Baloo 2';font-size:30px;margin:12px 0 4px}
+#start{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#2a1f17ee}
+@media (max-height:520px){#panel{padding-top:8px}#q{margin:0 0 6px}}
+</style>
+</head>
+<body>
+<div id="menu">
+ <div class="wrap">
+  <div class="top"><a class="back" href="../">← Siili, kapitel 1–15</a><div id="tabs"></div></div>
+  <h1 id="mh1"></h1><h2 id="mh2"></h2>
+  <div id="doors"></div>
+  <div id="stickers"></div>
+  <div class="opts"><button id="optSub"></button><button id="optSnd"></button></div>
+ </div>
+</div>
+<div id="game" class="hidden">
+ <div id="stageWrap">
+  <div id="stage"><img class="bg" id="bgA" alt=""><img class="bg" id="bgB" alt="" style="opacity:0"><div id="over"></div>
+   <div id="sub" style="opacity:0"><div class="who"></div><div class="fi"></div><div class="sv"></div></div>
+   <div id="partName"></div>
+   <div id="bar"><button id="bSnd" title="Ljud">🔊</button><button id="bSub" title="Svensk text">Sv</button><button id="bX" title="Till menyn">✕</button></div>
+  </div>
+  <div id="circle"><video id="vid" muted playsinline loop autoplay preload="auto"></video></div>
+ </div>
+ <div id="panel"><div class="inner"><div id="q"></div><div id="a"></div></div></div>
+</div>
+<div id="start" class="hidden"><button class="btn go" id="startBtn" style="font-size:28px;padding:18px 34px">▶ Börja</button></div>
+<script>
+'use strict';
+/* ---------- data ---------- */
+const LN={"p16a-00":["S","Huomenta, Saga! Tänään on iso päivä. Koulu alkaa!","God morgon, Saga! I dag är en stor dag. Skolan börjar!",4.49],"p16a-01":["S","Katso, reppu on uusi!","Titta, ryggsäcken är ny!",2.12],"p16a-02":["S","Reppu on vähän iso. Tai minä olen vähän pieni.","Ryggsäcken är lite stor. Eller så är jag lite liten.",4.44],"p16a-03":["S","Minua jännittää vähän.","Jag är lite nervös.",1.83],"p16a-04":["S","Sinä tulet mukaan. Hyvä!","Du följer med. Bra!",2.04],"p16a-05":["S","Minä olen oppilas!","Jag är elev!",1.91],"p16a-06":["S","Katso, vanha koulukirja.","Titta, en gammal skolbok.",2.12],"p16a-07":["S","Kirjan teksti näyttää hassulta!","Bokens text ser lustig ut!",2.32],"p16a-08":["S","Mi-nä o-len Sii-li.","Jag är Siili.",4.23],"p16a-09":["S","Kou-lu al-kaa.","Skolan börjar.",2.64],"p16a-10":["S","Rep-pu on uu-si.","Ryggsäcken är ny.",2.74],"p16a-11":["S","Minä osaan lukea! Hitaasti.","Jag kan läsa! Långsamt.",2.59],"p16a-12":["S","Mutta missä minun pyyhekumini on?","Men var är mitt suddgummi?",2.43],"p16a-13":["S","Se ei ole penaalissa. Se ei ole repussa.","Det är inte i pennfodralet. Det är inte i ryggsäcken.",3.71],"p16a-14":["S","Älä kerro opettajalle!","Säg inget till läraren!",1.72],"p16a-15":["S","Tässä on penaali, kynä ja pyyhekumi.","Här är ett pennfodral, en penna och ett suddgummi.",2.9],"p16a-16":["S","Kohta on välitunti!","Snart är det rast!",1.57],"p16a-17":["S","Mitä repussa on?","Vad finns i ryggsäcken?",1.23],"p16a-18":["S","Oho! Kaikki putosi!","Oj! Allt ramlade ut!",1.88],"p16a-19":["S","Silmät kiinni! ... Silmät auki!","Blunda! ... Titta!",2.43],"p16a-20":["S","Mikä puuttuu?","Vad fattas?",1.15],"p16a-21":["S","Repussa on myös pulla. Se on tärkeä koulutarvike!","I ryggsäcken finns också en bulle. Det är en viktig skolsak!",3.81],"p16a-22":["S","Kynä kirjoittaa, ja pyyhekumi pyyhkii. Minä tarvitsen ison pyyhekumin.","Pennan skriver och suddgummit suddar. Jag behöver ett stort suddgummi.",5.75],"p16a-23":["S","Nyt me tavutamme! Sakset esiin!","Nu avstavar vi! Fram med saxen!",2.87],"p16a-24":["S","Leikkaa sana tavuiksi!","Klipp ordet i stavelser!",1.67],"p16a-25":["S","Kyn... ä? Ei! Kynä katkesi!","Kyn ... ä? Nej! Pennan gick av!",3.42],"p16a-26":["S","Juuri siitä! Klips!","Precis där! Klipp!",1.88],"p16a-27":["S","Reppu. Yksi P jää, ja yksi P lähtee.","Ryggsäck. Ett P stannar och ett P går.",3.87],"p16a-28":["S","Ei siitä. Etsi konsonantti ja vokaali.","Inte där. Leta efter en konsonant och en vokal.",3.53],"p16a-29":["S","Välitunti! Nyt hypätään ruutua!","Rast! Nu hoppar vi hage!",2.77],"p16a-30":["S","Yksi tavu, yksi hyppy.","En stavelse, ett hopp.",2.14],"p16a-31":["S","Montako tavua?","Hur många stavelser?",1.1],"p16a-32":["S","Tie-to-ko-ne. Neljä hyppyä! Huh huh!","Dator. Fyra hopp! Puh!",5.49],"p16a-33":["S","Orava pyysi minut mukaan. Nyt minulla on välituntikaveri.","Ekorren bad mig vara med. Nu har jag en rastkompis.",3.92],"p16a-34":["S","Orava syö pähkinää. Siksi sana tulee pala kerrallaan!","Ekorren äter en nöt. Därför kommer ordet en bit i taget!",4.44],"p16a-35":["S","Sanat ovat piilossa. Etsi sanat!","Orden har gömt sig. Leta efter orden!",3.16],"p16a-36":["S","Vihje: katso myös alaspäin.","Ledtråd: titta nedåt också.",2.46],"p16a-37":["S","Kirja, kirjan. Se on tuttu juttu: sana saa N-kirjaimen!","Bok, bokens. Det känner vi igen: ordet får ett N!",6.11],"p16a-38":["S","Mutta oppitunti, oppitunnin. Missä T on? Se muuttui N-kirjaimeksi!","Men lektion, lektionens. Var är T:et? Det förvandlades till ett N!",7.03],"p16a-39":["S","Ja pöytä, pöydän. T muuttui D-kirjaimeksi!","Och bord, bordets. T:et förvandlades till ett D!",5.3],"p16a-40":["S","Kirjan kansi on sininen.","Bokens pärm är blå.",2.01],"p16a-41":["S","Oppilaan reppu on uusi.","Elevens ryggsäck är ny.",2.12],"p16a-42":["S","Pöydän alla on pulla.","Under bordet ligger en bulle.",1.93],"p16a-43":["S","Tietokoneen päällä nukkuu kissa.","På datorn sover en katt.",2.3],"p16a-44":["S","Opettajan tuoli on korkea.","Lärarens stol är hög.",2.3],"p16a-45":["S","Välitunnin jälkeen on oppitunti.","Efter rasten är det lektion.",2.48],"p16a-46":["S","Selässä? Koko päivän?","På ryggen? Hela dagen?",3.63],"p16a-47":["S","Siellä on myös vihko. Ja pulla!","Där finns ett häfte också. Och en bulle!",3.08],"p16a-48":["S","Saga! Sinä näit sen! Etkä sanonut mitään!","Saga! Du såg det! Och du sa ingenting!",3.71],"p16a-49":["S","Huh huh! Kaksikymmentäkuusi hyppyä! Apua!","Puh! Tjugosex hopp! Hjälp!",4.47],"p16a-50":["S","Viimeinen sana on oppilas. Niin kuin minä!","Det sista ordet är elev. Precis som jag!",3.27],"p16a-51":["S","Nyt on koe. Ei hätää. Minä pidän peukkuja!","Nu är det prov. Ingen fara. Jag håller tummarna!",3.34],"p16a-52":["S","Minua ei jännitä enää. Minulla on opettaja ja kaveri. Ja sinä!","Jag är inte nervös längre. Jag har en lärare och en kompis. Och dig!",4.91],"p16a-53":["S","Huomenna minä olen taas oppilas. Op... pi... las...","I morgon är jag elev igen. E ... lev ...",4.91],"p16a-54":["S","Arvaa ensin!","Gissa först!",1.02],"p16a-55":["S","Sano perässä!","Säg efter mig!",1.04],"p16a-56":["S","Tavut putoavat! Ota ne kiinni!","Stavelserna faller! Fånga dem!",2.35],"p16a-57":["S","Katso minun selkääni! Se on täynnä sanoja.","Titta på min rygg! Den är full av ord.",4.05],"p16a-58":["S","Väärä tavu! Se kutittaa!","Fel stavelse! Det kittlas!",2.64],"p16f-00":["S","Tiedätkö mitä? Minä heräsin kello neljä. Minä odotin koulua.","Vet du vad? Jag vaknade klockan fyra. Jag väntade på skolan.",4.83],"p16f-01":["S","Minun penaalissani on yksi kynä ja kolme pähkinää. Orava laittoi ne sinne.","I mitt pennfodral finns en penna och tre nötter. Ekorren lade dit dem.",6.3],"p16f-02":["S","Viivoitin on suora. Minä olen pyöreä. Me emme sovi yhteen.","Linjalen är rak. Jag är rund. Vi passar inte ihop.",6.22],"p16f-03":["S","Liima ja piikit. Se oli huono idea.","Lim och taggar. Det var en dålig idé.",3.21],"p16f-04":["S","Opettaja näkee kaiken. Hän voi kääntää päänsä ihan taakse!","Läraren ser allt. Hon kan vrida huvudet ända bakåt!",5.88],"p16f-05":["S","Teroitin tekee kynästä terävän. Minä olen jo terävä.","Pennvässaren gör pennan vass. Jag är redan vass.",3.97],"p16f-06":["S","Minä piirsin taululle auringon. Se näyttää siililtä.","Jag ritade en sol på tavlan. Den ser ut som en igelkott.",4.94],"p16f-07":["S","Paras oppiaine on välitunti!","Det bästa ämnet är rast!",3.32],"p16f-00s":["V","Klockan fyra! Jag kunde inte sova.","",3.47],"p16f-01s":["V","Tre nötter. I pennfodralet!","",3.03],"p16f-02s":["V","Rak och rund. Det går inte.","",3.29],"p16f-03s":["V","Lim. På taggarna. Fråga inte.","",3.45],"p16f-04s":["V","Ända bakåt! Ugglor kan sånt.","",4.18],"p16f-05s":["V","Vässa mig? Jag är redan vass!","",2.9],"p16f-06s":["V","Det är en sol. Jag lovar.","",2.19],"p16f-07s":["V","Rast! Det är jag bäst på.","",2.4],"p16v-00":["V","Det pirrar i magen. Pirr, pirr.","",3.74],"p16v-01":["V","En liten bit i taget. Som när man äter en bulle.","",3.45],"p16v-02":["V","Suddgummit är borta. Säg inget!","",2.64],"p16v-03":["V","Pennan gick av! Fel ställe!","",3.84],"p16v-04":["V","Fyra hopp. Jag behöver en bulle.","",2.74],"p16v-05":["V","Ekorren frågade mig. Mig!","",3.58],"p16v-06":["V","På ryggen! Hela dagen!","",2.64],"p16v-07":["V","Elev. Det är jag!","",1.91],"o16-00":["P","Hyvää huomenta! Minä olen opettaja.","God morgon! Jag är läraren.",3.29],"o16-01":["P","Siili, sinä olet oppilas. Tervetuloa kouluun!","Siili, du är elev. Välkommen till skolan!",4.86],"o16-02":["P","Konsonantti ja vokaali pysyvät yhdessä. Leikkaa juuri ennen niitä.","Konsonanten och vokalen håller ihop. Klipp precis före dem.",5.64],"o16-03":["P","Hyvin leikattu!","Bra klippt!",1.52],"o16-04":["P","Arvoitus! Se on pitkä ja ohut. Sillä kirjoitetaan. Mikä se on?","Gåta! Den är lång och smal. Man skriver med den. Vad är det?",7.11],"o16-05":["P","Arvoitus! Sillä on neljä jalkaa, mutta se ei kävele. Mikä se on?","Gåta! Den har fyra ben, men den går inte. Vad är det?",6.58],"o16-06":["P","Arvoitus! Niissä on kaksi terää, ja ne sanovat klips. Mitkä ne ovat?","Gåta! Den har två blad, och den säger klipp. Vad är det?",6.66],"o16-07":["P","Arvoitus! Se on täynnä sanoja, mutta se ei puhu. Mikä se on?","Gåta! Den är full av ord, men den pratar inte. Vad är det?",6.11],"o16-08":["P","Arvoitus! Kello soi, ja kaikki juoksevat ulos. Mikä alkaa?","Gåta! Klockan ringer och alla springer ut. Vad börjar?",6.14],"o16-09":["P","Arvoitus! Se syö virheet, mutta sillä ei ole hampaita. Mikä se on?","Gåta! Det äter fel, men det har inga tänder. Vad är det?",6.56],"o16-10":["P","Siili, pyyhekumi on sinun selässäsi.","Siili, suddgummit sitter på din rygg.",3.29],"o16-11":["P","Ja nyt pitkä sana. Oletko valmis?","Och nu ett långt ord. Är du redo?",3.13],"o16-12":["P","Lentokone, suihkuturbiini, moottori, apumekaanikko, aliupseeri, oppilas!","Flygplan, jetturbin, motor, hjälpmekaniker, underofficer, elev!",9.4],"o16-13":["P","Hyvä, Saga! Hyvä, Siili!","Bra, Saga! Bra, Siili!",2.66],"q16-00":["O","Siili, tule mukaan! Välitunnilla kukaan ei ole yksin.","Siili, kom med! På rasten är ingen ensam.",4.65],"q16-01":["O","Minä hyppään nopeammin!","Jag hoppar snabbare!",1.93],"q16-02":["O","Hups! Minä hyppäsin yli. Väärä ruutu!","Hoppsan! Jag hoppade över. Fel ruta!",3.97],"q16-03":["O","Minä luen sanat. Suussa on pähkinä.","Jag läser orden. Jag har en nöt i munnen.",3.97],"q16-04":["O","Pöy... tä.","bord",1.33],"q16-05":["O","Pyy... he... ku... mi.","suddgummi",2.64],"q16-06":["O","Tau... lu.","tavla",1.18],"q16-07":["O","Op... pi... tun... ti.","lektion",2.3],"q16-08":["O","Tab... let... ti.","surfplatta",1.72],"q16-09":["O","Pe... naa... li.","pennfodral",1.75],"q16-10":["O","Op... pi... las.","elev",1.83],"q16-11":["O","Lii... ma.","lim",1.31],"q16-12":["O","Vä... li... tun... ti.","rast",2.17],"q16-13":["O","Tie... to... ko... ne.","dator",2.14],"q16-14":["O","Hups. Pähkinä meni alas.","Hoppsan. Nöten åkte ner.",2.48],"p17a-00":["S","Katso, Saga! Minulla on uusi kello. Minä piirsin sen itse.","Titta, Saga! Jag har en ny klocka. Jag har ritat den själv.",4.86],"p17a-01":["S","Minun kelloni näyttää kolmea. Aina!","Min klocka visar tre. Alltid!",2.95],"p17a-02":["S","Joo joo! Paljonko kello on?","Ja ja! Hur mycket är klockan?",2.56],"p17a-03":["S","Yhdeksän? Minun kelloni näyttää kolmea!","Nio? Min klocka visar tre!",3.03],"p17a-04":["S","Tulen kohta! Minä etsin uimahousuja.","Jag kommer snart! Jag letar efter badbyxorna.",2.61],"p17a-05":["S","Anteeksi... Paljonko kello on nyt?","Ursäkta ... Hur mycket är klockan nu?",2.66],"p17a-06":["S","Huh! Minä ehdin lukea yhden kirjan.","Puh! Jag hinner läsa en bok.",2.74],"p17a-07":["S","Elokuva alkaa lauantaina kello kolme.","Filmen börjar på lördag klockan tre.",2.38],"p17a-08":["S","Tadaa! Minä olen jo täällä!","Tadaa! Jag är redan här!",2.35],"p17a-09":["S","Minun kelloni on oikeassa!","Min klocka har rätt!",2.8],"p17a-10":["S","Kaksi kertaa vuorokaudessa!","Två gånger om dygnet!",2.19],"p17a-11":["S","Paljonko kello on?","Hur mycket är klockan?",1.23],"p17a-12":["S","Mitä kello on?","Vad är klockan?",1.12],"p17a-13":["S","Lyhyt viisari näyttää tunnit.","Den korta visaren visar timmarna.",2.12],"p17a-14":["S","Pitkä viisari näyttää minuutit.","Den långa visaren visar minuterna.",2.22],"p17a-15":["S","Laita kello oikeaan aikaan!","Ställ klockan rätt!",2.14],"p17a-16":["S","Nyt tiedän! Yhdessä tunnissa on kuusikymmentä minuuttia.","Nu vet jag! På en timme går det sextio minuter.",4.02],"p17a-17":["S","Puoli kahdeksan. Kello ei ole vielä kahdeksan.","Halv åtta. Klockan är inte åtta än.",3.76],"p17a-18":["S","Puoli tuntia puuttuu!","Det fattas en halvtimme!",1.67],"p17a-19":["S","Suomi ja ruotsi ajattelevat samalla tavalla!","Finskan och svenskan tänker likadant!",3.58],"p17a-20":["S","Puoli kakkua on myös hyvä.","En halv tårta är också bra.",2.25],"p17a-21":["S","Kello seitsemän herätyskello soi. Minä nukun vielä.","Klockan sju ringer väckarklockan. Jag sover än.",4.31],"p17a-22":["S","Puoli kahdeksan minä pukeudun. Apua! Pää on hihassa!","Halv åtta klär jag på mig. Hjälp! Huvudet är i ärmen!",4.7],"p17a-23":["S","Kello kahdeksan minä syön aamupalaa.","Klockan åtta äter jag frukost.",2.48],"p17a-24":["S","Kello kaksitoista minä syön lounasta.","Klockan tolv äter jag lunch.",2.56],"p17a-25":["S","Puoli neljä minä teen läksyt. Melkein kaikki.","Halv fyra gör jag läxorna. Nästan alla.",3.63],"p17a-26":["S","Puoli viisi minä olen treeneissä. Minä olen maalivahti. Pallo jää piikkeihin!","Halv fem är jag på träningen. Jag är målvakt. Bollen fastnar på taggarna!",5.62],"p17a-27":["S","Kello kuusi minä syön päivällistä.","Klockan sex äter jag middag.",2.4],"p17a-28":["S","Kello yhdeksän minä nukun. Hyvää yötä!","Klockan nio sover jag. God natt!",4.81],"p17a-29":["S","Minä syön aika paljon.","Jag äter ganska mycket.",2.06],"p17a-30":["S","Koulu.","skola",0.65],"p17a-31":["S","Kirjasto.","bibliotek",0.84],"p17a-32":["S","Uimahalli.","simhall",0.94],"p17a-33":["S","Elokuvateatteri.","bio",1.23],"p17a-34":["S","Tunti.","timme",0.65],"p17a-35":["S","Minuutti.","minut",0.86],"p17a-36":["S","Puoli.","halv",0.63],"p17a-37":["S","Nyt.","nu",0.63],"p17a-38":["S","Kohta.","snart",0.68],"p17a-39":["S","Jo.","redan",0.47],"p17a-40":["S","Paljonko?","hur mycket",0.81],"p17a-41":["S","Tämä on kirjasto.","Det här är ett bibliotek.",1.52],"p17a-42":["S","Tämä on uimahalli.","Det här är en simhall.",1.54],"p17a-43":["S","Tämä on elokuvateatteri.","Det här är en bio.",1.91],"p17a-44":["S","Missä sinä olet nyt?","Var är du nu?",1.49],"p17a-45":["S","Minä olen jo täällä.","Jag är redan här.",1.46],"p17a-46":["S","Kello on kohta puoli yhdeksän.","Klockan är snart halv nio.",2.04],"p17a-47":["S","Tunti on pitkä aika.","En timme är en lång tid.",1.91],"p17a-48":["S","Kirjasto on jo kiinni.","Biblioteket är redan stängt.",1.57],"p17a-49":["S","Uimahalli on nyt auki.","Simhallen är öppen nu.",1.72],"p17a-50":["S","Elokuvateatterissa elokuva alkaa kohta.","På bion börjar filmen snart.",2.72],"p17a-51":["S","Milloin kirjasto menee kiinni?","När stänger biblioteket?",1.99],"p17a-52":["S","Onko se hauska?","Är den rolig?",2.01],"p17a-53":["S","Hah hah haa! Kello käy!","Ha ha ha! Klockan går!",2.64],"p17a-54":["S","Hei! Se tapahtui vain kerran!","Hallå! Det hände bara en gång!",2.69],"p17a-55":["S","Ristikko! Kirjoita sanat ruutuihin.","Korsord! Skriv orden i rutorna.",2.9],"p17a-56":["S","Kokeen aika! Meillä ei ole kiire.","Provdags! Vi har ingen brådska.",2.74],"p17a-57":["S","Sinä osaat kellon suomeksi!","Du kan klockan på finska!",2.09],"p17a-58":["S","Minä piirsin sinullekin kellon. Se näyttää aina: nyt on kivaa.","Jag har ritat en klocka åt dig också. Den visar alltid: nu har vi roligt.",5.04],"p17a-59":["S","Kello on kohta yhdeksän. Hyvää yötä, Saga.","Klockan är snart nio. God natt, Saga.",3.76],"p17a-60":["S","Minne minä menen?","Vart går jag?",1.25],"p17a-61":["S","Hetkinen! Oppitunti, välitunti... ja tunti! Sama sana!","Vänta! Lektion, rast ... och timme! Samma ord!",5.64],"p17a-62":["S","Kirja ja kirjasto. Kirjastossa on kirjoja!","Bok och bibliotek. På biblioteket finns böcker!",3.63],"p17a-63":["S","Uimahalli. Minä uin hallissa!","Simhall. Jag simmar i hallen!",2.74],"p17a-64":["S","Elokuvateatteri on pitkä sana. Leikataan se tavuiksi!","Bio är ett långt ord. Vi klipper det i stavelser!",4.6],"p17a-65":["S","E-lo-ku-va-te-at-te-ri.","bio",6.3],"p17a-66":["S","Kir-jas-to.","bibliotek",3.0],"p17a-67":["S","Ui-ma-hal-li.","simhall",3.58],"p17a-68":["S","Kellonajat putoavat! Ota oikea kiinni!","Klockslagen faller! Fånga det rätta!",3.29],"p17a-69":["S","Minuutti on lyhyt aika.","En minut är en kort tid.",2.95],"p17f-00":["S","Oikeat siilit nukkuvat päivällä. Siksi minä haukottelen koulussa.","Riktiga igelkottar sover på dagen. Därför gäspar jag i skolan.",5.88],"p17f-01":["S","Uimahallissa minä en tarvitse uimarengasta. Minä kellun kuin korkki.","I simhallen behöver jag ingen simring. Jag flyter som en kork.",5.72],"p17f-02":["S","Kirjastossa pitää olla hiljaa. Mutta sipsit rapisevat.","På biblioteket ska man vara tyst. Men chips prasslar.",5.49],"p17f-03":["S","Elokuvassa oli kummitus. Minä menin kerälle!","Det var ett spöke i filmen. Jag rullade ihop mig!",3.42],"p17f-04":["S","Kun on kivaa, tunti on lyhyt. Kun on tylsää, minuutti on pitkä.","När man har roligt är en timme kort. När man har tråkigt är en minut lång.",6.27],"p17f-00s":["V","Jag går i skolan på natten. För en igelkott.","",4.49],"p17f-01s":["V","Som en kork! Plopp!","",1.96],"p17f-02s":["V","Prassel, prassel. Förlåt!","",2.35],"p17f-03s":["V","Ett spöke! Och jag blev en boll.","",2.74],"p17f-04s":["V","Samma klocka. Konstigt, va?","",2.69],"p17v-00":["V","Jag har ritat den själv!","",1.62],"p17v-01":["V","Snart, snart. Var är badbyxorna?","",3.29],"p17v-02":["V","Halv åtta stänger de!","",1.72],"p17v-03":["V","Likadant på båda språken!","",3.27],"p17v-04":["V","Klockan går! Dygnet runt! Förstår du?","",3.58],"p17v-05":["V","Bara en gång!","",1.36],"p17v-07":["V","Lär-timme och mellan-timme. Finskan är smart!","",5.2],"p17v-06":["V","Två gånger om dygnet har den rätt!","",2.25],"o17-00":["P","Kirjasto menee kiinni puoli kahdeksan.","Biblioteket stänger halv åtta.",2.72],"o17-01":["P","Kello on seitsemän.","Klockan är sju.",1.62],"o17-02":["P","Puoli kahdeksan on seitsemän kolmekymmentä.","Halv åtta är sju och trettio.",3.34],"o17-03":["P","Siellä on paljon kirjoja, ja siellä puhutaan hiljaa. Mikä paikka se on?","Där finns många böcker, och där pratar man tyst. Vilken plats är det?",6.16],"o17-04":["P","Siellä on pimeää, ja siellä syödään popcornia. Mikä paikka se on?","Där är det mörkt, och där äter man popcorn. Vilken plats är det?",5.77],"o17-05":["P","Siellä on paljon vettä, ja siellä ei saa juosta. Mikä paikka se on?","Där finns mycket vatten, och där får man inte springa. Vilken plats är det?",5.96],"o17-06":["P","Siellä on opettaja, ja siellä on välitunti. Mikä paikka se on?","Där finns en lärare, och där har man rast. Vilken plats är det?",5.49],"q17-00":["O","Siili! Tule jo!","Siili! Kom nu!",1.96],"q17-01":["O","Tasan yhdeksän. Koulu alkaa!","Jämnt nio. Skolan börjar!",2.74],"q17-02":["O","Missä sinä olet? Kello on jo neljä!","Var är du? Klockan är redan fyra!",2.87],"q17-03":["O","Siili! Sinä tulit ajoissa!","Siili! Du kom i tid!",2.69],"q17-04":["O","Haloo! Siili! Missä sinä olet nyt?","Hallå! Siili! Var är du nu?",3.11],"q17-05":["O","Paljonko kello on?","Hur mycket är klockan?",1.28],"q17-06":["O","Milloin elokuva alkaa?","När börjar filmen?",1.62],"q17-07":["O","Nyt minä kerron vitsin!","Nu berättar jag en vits!",1.83],"q17-08":["O","Miksi kello on väsynyt?","Varför är klockan trött?",1.78],"q17-09":["O","Koska se käy yötä päivää!","För att den går dygnet runt!",2.4],"q17-10":["O","Montako siiliä mahtuu uimahalliin?","Hur många igelkottar får plats i simhallen?",2.51],"q17-11":["O","Yksi! Sitten kaikki uimarenkaat ovat rikki!","En! Sedan är alla simringar trasiga!",3.66],"q17-12":["O","Odota minuutti!","Vänta en minut!",1.12],"q17-13":["O","Minä odotin tunnin!","Jag väntade en timme!",2.01],"q17-14":["O","Sinä olet jo elokuvateatterissa!","Du är redan på bion!",2.61],"w16-00":["S","Liitu.","krita",0.68],"t16-00":["S","Lii... tu.","krita",2.69],"w16-01":["S","Kynä.","penna",1.59],"t16-01":["S","Ky... nä.","penna",2.19],"g16-01":["S","Kynä, kynän.","penna",2.46],"w16-02":["S","Pyyhekumi.","suddgummi",1.83],"t16-02":["S","Pyy... he... ku... mi.","suddgummi",3.71],"g16-02":["S","Pyyhekumi, pyyhekumin.","suddgummi",3.16],"w16-03":["S","Tussi.","tuschpenna",0.63],"t16-03":["S","Tus... si.","tuschpenna",1.72],"w16-04":["S","Viivoitin.","linjal",1.07],"t16-04":["S","Vii... voi... tin.","linjal",2.56],"w16-05":["S","Teroitin.","pennvässare",0.89],"t16-05":["S","Te... roi... tin.","pennvässare",2.19],"w16-06":["S","Sakset.","sax",0.91],"t16-06":["S","Sak... set.","sax",1.54],"w16-07":["S","Liima.","lim",0.76],"t16-07":["S","Lii... ma.","lim",1.41],"w16-08":["S","Penaali.","pennfodral",0.78],"t16-08":["S","Pe... naa... li.","pennfodral",1.8],"g16-08":["S","Penaali, penaalin.","pennfodral",1.7],"w16-09":["S","Reppu.","ryggsäck",0.84],"t16-09":["S","Rep... pu.","ryggsäck",1.41],"w16-10":["S","Tabletti.","surfplatta",0.91],"t16-10":["S","Tab... let... ti.","surfplatta",1.83],"w16-11":["S","Koulu.","skola",0.71],"t16-11":["S","Kou... lu.","skola",1.28],"w16-12":["S","Kirja.","bok",1.38],"t16-12":["S","Kir... ja.","bok",1.2],"g16-12":["S","Kirja, kirjan.","bok",1.57],"w16-13":["S","Vihko.","häfte",1.41],"t16-13":["S","Vih... ko.","häfte",1.25],"g16-13":["S","Vihko, vihkon.","häfte",1.62],"w16-14":["S","Tietokone.","dator",1.44],"t16-14":["S","Tie... to... ko... ne.","dator",2.85],"g16-14":["S","Tietokone, tietokoneen.","dator",1.91],"w16-15":["S","Taulu.","tavla",1.38],"t16-15":["S","Tau... lu.","tavla",1.1],"g16-15":["S","Taulu, taulun.","tavla",1.54],"w16-16":["S","Pöytä.","bord",1.36],"t16-16":["S","Pöy... tä.","bord",1.15],"g16-16":["S","Pöytä, pöydän.","bord",1.52],"w16-17":["S","Tuoli.","stol",0.65],"t16-17":["S","Tuo... li.","stol",1.2],"g16-17":["S","Tuoli, tuolin.","stol",1.52],"w16-18":["S","Ikkuna.","fönster",0.78],"t16-18":["S","Ik... ku... na.","fönster",1.83],"w16-19":["S","Ovi.","dörr",0.57],"t16-19":["S","O... vi.","dörr",1.12],"w16-20":["S","Oppitunti.","lektion",0.99],"t16-20":["S","Op... pi... tun... ti.","lektion",2.32],"g16-20":["S","Oppitunti, oppitunnin.","lektion",2.04],"w16-21":["S","Välitunti.","rast",1.67],"t16-21":["S","Vä... li... tun... ti.","rast",2.3],"g16-21":["S","Välitunti, välitunnin.","rast",1.99],"w16-22":["S","Opettaja.","lärare",0.91],"t16-22":["S","O... pet... ta... ja.","lärare",2.25],"w16-23":["S","Oppilas.","elev",0.94],"t16-23":["S","Op... pi... las.","elev",1.88],"g16-23":["S","Oppilas, oppilaan.","elev",1.85],"w16-24":["S","Sivellin.","pensel",0.94],"t16-24":["S","Si... vel... lin.","pensel",2.22],"w16-25":["S","Värikynä.","färgpenna",1.59],"t16-25":["S","Vä... ri... ky... nä.","färgpenna",2.25],"t17-01":["S","Kello on yksi.","Klockan är ett.",2.12],"h17-01":["S","Kello on puoli yksi.","Klockan är halv ett.",2.46],"t17-02":["S","Kello on kaksi.","Klockan är två.",2.22],"h17-02":["S","Kello on puoli kaksi.","Klockan är halv två.",2.43],"t17-03":["S","Kello on kolme.","Klockan är tre.",1.33],"h17-03":["S","Kello on puoli kolme.","Klockan är halv tre.",1.7],"t17-04":["S","Kello on neljä.","Klockan är fyra.",1.38],"h17-04":["S","Kello on puoli neljä.","Klockan är halv fyra.",1.59],"t17-05":["S","Kello on viisi.","Klockan är fem.",1.36],"h17-05":["S","Kello on puoli viisi.","Klockan är halv fem.",1.7],"t17-06":["S","Kello on kuusi.","Klockan är sex.",1.38],"h17-06":["S","Kello on puoli kuusi.","Klockan är halv sex.",1.67],"t17-07":["S","Kello on seitsemän.","Klockan är sju.",1.57],"h17-07":["S","Kello on puoli seitsemän.","Klockan är halv sju.",1.83],"t17-08":["S","Kello on kahdeksan.","Klockan är åtta.",1.54],"h17-08":["S","Kello on puoli kahdeksan.","Klockan är halv åtta.",1.85],"t17-09":["S","Kello on yhdeksän.","Klockan är nio.",1.57],"h17-09":["S","Kello on puoli yhdeksän.","Klockan är halv nio.",1.8],"t17-10":["S","Kello on kymmenen.","Klockan är tio.",1.49],"h17-10":["S","Kello on puoli kymmenen.","Klockan är halv tio.",1.72],"t17-11":["S","Kello on yksitoista.","Klockan är elva.",1.67],"h17-11":["S","Kello on puoli yksitoista.","Klockan är halv elva.",1.93],"t17-12":["S","Kello on kaksitoista.","Klockan är tolv.",1.65],"h17-12":["S","Kello on puoli kaksitoista.","Klockan är halv tolv.",1.93],"story-16-00":["U","Vanha koulukirja.","Den gamla skolboken.",1.96,"story16-1"],"story-16-01":["U","Ulkona sataa. Siili on koulun kirjastossa.","Det regnar ute. Siili är i skolans bibliotek.",4.31,"story16-1"],"story-16-02":["U","Hyllyllä on vanha kirja. Kirjan kansi on punainen.","På hyllan står en gammal bok. Bokens pärm är röd.",4.7,"story16-2"],"story-16-03":["U","Siili avaa kirjan. Pöly lentää. Aaa... tshii!","Siili öppnar boken. Dammet flyger. Aaa ... tschi!",5.3,"story16-2"],"story-16-04":["U","Kirjan sanat ovat hassuja. Kou-lu. O-pet-ta-ja. Siili lukee hitaasti.","Bokens ord är lustiga. Sko-la. Lä-ra-re. Siili läser långsamt.",10.79,"story16-2"],"story-16-05":["U","Kirjan välissä on kuva. Kuvassa on pieni pöllö. Pienellä pöllöllä on iso reppu.","I boken ligger en bild. På bilden finns en liten uggla. Den lilla ugglan har en stor ryggsäck.",7.73,"story16-3"],"story-16-06":["U","Kuka hän on? Siili kysyy opettajalta.","Vem är det? Siili frågar läraren.",3.29,"story16-4"],"story-16-07":["U","Opettaja katsoo kuvaa pitkään. Sitten hän hymyilee.","Läraren tittar länge på bilden. Sedan ler hon.",4.78,"story16-4"],"story-16-08":["U","Se olen minä, hän sanoo. Minäkin olin pieni oppilas.","Det är jag, säger hon. Jag var också en liten elev.",4.68,"story16-5"],"story-16-09":["U","Minuakin jännitti. Minä en sanonut mitään koko päivänä.","Jag var också nervös. Jag sa ingenting på hela dagen.",4.78,"story16-5"],"story-16-10":["U","Siili miettii. Sitten hän ottaa repusta pullan.","Siili funderar. Sedan tar han en bulle ur ryggsäcken.",4.52,"story16-6"],"story-16-11":["U","Puolet opettajalle. Puolet Siilille.","Hälften till läraren. Hälften till Siili.",3.06,"story16-6"],"story-16-12":["U","He istuvat ikkunan vieressä ja lukevat yhdessä. Yksi tavu kerrallaan.","De sitter vid fönstret och läser tillsammans. En stavelse i taget.",5.77,"story16-7"],"story-16-13":["U","Ulkona sataa. Mutta koulussa on lämmin.","Det regnar ute. Men i skolan är det varmt.",4.0,"story16-7"],"story-17-00":["U","Kuka pysäytti kellon?","Vem stoppade klockan?",1.7,"story17-1"],"story-17-01":["U","Kaupungin kello on korkealla tornissa. Tik tak, tik tak.","Stadens klocka sitter högt uppe i tornet. Tick tack, tick tack.",6.01,"story17-1"],"story-17-02":["U","Mutta tänään kello ei käy. Se näyttää puoli kahdeksan. Koko ajan!","Men i dag går klockan inte. Den visar halv åtta. Hela tiden!",6.16,"story17-1"],"story-17-03":["U","Kirjasto menee kiinni puoli kahdeksan. Pöllö sulkee oven. Ja avaa sen. Ja sulkee sen taas!","Biblioteket stänger halv åtta. Ugglan stänger dörren. Och öppnar den. Och stänger den igen!",7.42,"story17-2"],"story-17-04":["U","Uimahallissa karhu ui ja ui. Sen tassut ovat jo ihan ryppyiset!","I simhallen simmar björnen och simmar. Hans tassar är redan alldeles skrynkliga!",5.85,"story17-3"],"story-17-05":["U","Elokuvateatterissa kaikki odottavat. Elokuva alkaa kohta... kohta... kohta...","På bion väntar alla. Filmen börjar snart ... snart ... snart ...",8.15,"story17-4"],"story-17-06":["U","Paljonko kello on? kysyy Siili. Kukaan ei tiedä.","Hur mycket är klockan? frågar Siili. Ingen vet.",4.34,"story17-4"],"story-17-07":["U","Siili kiipeää torniin. Yksi porras, kaksi porrasta, sata porrasta. Huh!","Siili klättrar upp i tornet. Ett trappsteg, två trappsteg, hundra trappsteg. Puh!",7.31,"story17-5"],"story-17-08":["U","Kellon sisällä on suuria rattaita. Ja rattaiden välissä on... pähkinä!","Inne i klockan finns stora kugghjul. Och mellan kugghjulen sitter ... en nöt!",5.69,"story17-5"],"story-17-09":["U","Eikä vain yksi. Sata pähkinää!","Och inte bara en. Hundra nötter!",3.19,"story17-5"],"story-17-10":["U","Orava! huutaa Siili. Ovatko nämä sinun pähkinäsi?","Ekorren! ropar Siili. Är det här dina nötter?",4.05,"story17-6"],"story-17-11":["U","Orava punastuu. Se oli niin hyvä piilopaikka, hän sanoo.","Ekorren rodnar. Det var ett så bra gömställe, säger hon.",4.99,"story17-6"],"story-17-12":["U","He kantavat pähkinät alas. Tik... tak. Tik tak, tik tak!","De bär ner nötterna. Tick ... tack. Tick tack, tick tack!",5.67,"story17-6"],"story-17-13":["U","Nyt kello käy! Kello on tasan yhdeksän. Kirjasto on kiinni, ja elokuva alkaa!","Nu går klockan! Klockan är jämnt nio. Biblioteket är stängt, och filmen börjar!",6.71,"story17-7"],"story-17-14":["U","Ja Siili? Siili nukkuu jo. Hyvää yötä.","Och Siili? Siili sover redan. God natt.",4.41,"story17-7"]};
+const EXT={"rec1-43": ["X", "Oikein!", "Rätt!", 1.6], "rec1-44": ["X", "Jee, oikein!", "Jippi, rätt!", 1.6], "rec1-45": ["X", "Hienoa!", "Fint!", 1.6], "rec1-46": ["X", "Tosi hyvä!", "Jättebra!", 1.6], "rec1-47": ["X", "Sinä osaat!", "Du kan!", 1.6], "rec1-48": ["X", "Vau, sinä olet nopea!", "Wow, du är snabb!", 1.6], "rec1-49": ["X", "Juuri niin!", "Just det!", 1.6], "rec1-50": ["X", "Mahtavaa!", "Toppen!", 1.6], "a-01": ["X", "Oikein! Rätt!", "", 1.6], "a-02": ["X", "Jee! Bra!", "", 1.6], "a-03": ["X", "Sinä osaat! Du kan!", "", 1.6], "g-hienoatyota": ["X", "Hienoa työtä! Bra jobbat!", "Bra jobbat!", 1.6], "g-tosihyva": ["X", "Sinä olet tosi hyvä!", "Du är jättebra!", 1.6], "rec1-52": ["X", "Melkein! Yritä vielä.", "Nästan! Försök igen.", 1.6], "rec1-53": ["X", "Hups! Ei se mitään.", "Hoppsan! Det gör inget.", 1.6], "a-04": ["X", "Melkein! Nästan! Yritä vielä.", "", 1.6], "a-05": ["X", "Hups! Ei se mitään. Det gör inget!", "", 1.6], "a-06": ["X", "Höh. Minäkin teen virheitä. Jag med!", "", 1.6], "g-eihataa": ["X", "Ei hätää. Ingen fara!", "Ingen fara!", 1.6]};
+const WORDS=[["liitu", "lii-tu", "", "krita"], ["kynä", "ky-nä", "kynän", "penna"], ["pyyhekumi", "pyy-he-ku-mi", "pyyhekumin", "suddgummi"], ["tussi", "tus-si", "", "tuschpenna"], ["viivoitin", "vii-voi-tin", "", "linjal"], ["teroitin", "te-roi-tin", "", "pennvässare"], ["sakset", "sak-set", "", "sax"], ["liima", "lii-ma", "", "lim"], ["penaali", "pe-naa-li", "penaalin", "pennfodral"], ["reppu", "rep-pu", "", "ryggsäck"], ["tabletti", "tab-let-ti", "", "surfplatta"], ["koulu", "kou-lu", "", "skola"], ["kirja", "kir-ja", "kirjan", "bok"], ["vihko", "vih-ko", "vihkon", "häfte"], ["tietokone", "tie-to-ko-ne", "tietokoneen", "dator"], ["taulu", "tau-lu", "taulun", "tavla"], ["pöytä", "pöy-tä", "pöydän", "bord"], ["tuoli", "tuo-li", "tuolin", "stol"], ["ikkuna", "ik-ku-na", "", "fönster"], ["ovi", "o-vi", "", "dörr"], ["oppitunti", "op-pi-tun-ti", "oppitunnin", "lektion"], ["välitunti", "vä-li-tun-ti", "välitunnin", "rast"], ["opettaja", "o-pet-ta-ja", "", "lärare"], ["oppilas", "op-pi-las", "oppilaan", "elev"], ["sivellin", "si-vel-lin", "", "pensel"], ["värikynä", "vä-ri-ky-nä", "", "färgpenna"]]; // [ord, stavelser, genitiv, svenska]
+const HOURS='yksi kaksi kolme neljä viisi kuusi seitsemän kahdeksan yhdeksän kymmenen yksitoista kaksitoista'.split(' ');
+const HSV='ett två tre fyra fem sex sju åtta nio tio elva tolv'.split(' ');
+const CORE='kirja kynä oppilas oppitunti penaali pyyhekumi pöytä taulu tietokone tuoli vihko välitunti'.split(' ');
+const W={};WORDS.forEach((w,i)=>W[w[0]]={w:w[0],syl:w[1],gen:w[2],sv:w[3],i,img:'img/w16-'+w[0].replace(/ä/g,'a').replace(/ö/g,'o')+'.webp',id:String(i).padStart(2,'0')});
+const PRAISE=['rec1-43','rec1-44','rec1-45','rec1-46','rec1-47','rec1-48','rec1-49','rec1-50','a-01','a-02','a-03','g-hienoatyota','g-tosihyva'];
+const OOPS=['rec1-52','rec1-53','a-04','a-05','a-06','g-eihataa'];
+/* ---------- state ---------- */
+const KEY='siili.v1';
+const QS=new URLSearchParams(location.search);
+const AUTO=QS.has('auto');let AUTOW=+(QS.get('w')||0);
+const st=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();
+st.sub??=true;st.snd??=true;
+for(const c of [16,17]){st['done'+c]??=[];st['runs'+c]??=0;st['miss'+c]??={};st['seen'+c]??=0}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let CH=+(QS.get('ch'))===17?17:16;
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,AUTO?Math.min(ms,+(QS.get('d')||5)):ms));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const norm=s=>s.toLowerCase().replace(/[.,!?;:"'´`]/g,'').replace(/\s+/g,' ').trim();
+/* ---------- abort ---------- */
+let ABORT=0;class Abort extends Error{}
+const chk=()=>{if(ABORT)throw new Abort()};
+const pending=new Set();
+function waitFor(setup){return new Promise((res,rej)=>{const o={rej};pending.add(o);setup(v=>{pending.delete(o);res(v)});})}
+function abortAll(){ABORT=1;for(const o of pending)o.rej(new Abort());pending.clear();voice.pause();}
+/* ---------- audio ---------- */
+let AC=null;const buf={};const voice=new Audio();voice.preload='auto';
+const ATMO=.2,ATMO_D=.09,MUS=.16,MUS_D=.06,SFXV=.3;
+let atmoEl=null,atmoG=null,atmoName='',musEl=null,musG=null,talking=false;
+function initAudio(){if(AC||AUTO)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function gainFor(a){if(!AC)return null;try{const s=AC.createMediaElementSource(a),g=AC.createGain();s.connect(g).connect(AC.destination);return g}catch(e){return null}}
+function ramp(g,el,v,t=.6){if(g&&AC){g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(v,AC.currentTime,t/3)}else if(el)el.volume=Math.min(1,v)}
+function atmo(name){if(AUTO){LOG.atmo.push(name);return}if(name===atmoName)return;const old=atmoEl,og=atmoG;if(old){ramp(og,old,0,.8);setTimeout(()=>old.pause(),1500)}atmoName=name;atmoEl=null;if(!name||!st.snd)return;
+ const a=new Audio('sfx/'+name+'.mp3');a.loop=true;a.crossOrigin='anonymous';atmoEl=a;atmoG=gainFor(a);ramp(atmoG,a,0,.01);a.play().catch(()=>{});ramp(atmoG,a,talking?ATMO_D:ATMO,1.2)}
+function music(src,secs=12){if(AUTO){LOG.mus.push(src);return}stopMusic();if(!st.snd)return;const a=new Audio(src);a.crossOrigin='anonymous';musEl=a;musG=gainFor(a);ramp(musG,a,0,.01);a.play().catch(()=>{});ramp(musG,a,talking?MUS_D:MUS,1);
+ if(secs)a._t=setTimeout(()=>{if(musEl===a){ramp(musG,a,0,2.5);setTimeout(()=>{a.pause()},4000)}},secs*1000)}
+function stopMusic(){if(musEl){const a=musEl,g=musG;clearTimeout(a._t);ramp(g,a,0,1);setTimeout(()=>a.pause(),1500);musEl=null}}
+function duck(on){talking=on;if(atmoEl)ramp(atmoG,atmoEl,on?ATMO_D:ATMO,.4);if(musEl)ramp(musG,musEl,on?MUS_D:MUS,.4)}
+async function loadSfx(n,src){if(!AC||buf[n])return;try{const r=await fetch(src);buf[n]=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}}
+const SFX={right:'../sfx/right.mp3',wrong:'../sfx/wrong.mp3',fanfare:'../sfx/fanfare.mp3',newword:'../sfx/newword.mp3',rustle:'../sfx/rustle.mp3'};
+for(const n of ['page-turn','writing-on-paper','cartoon-boing','long-pop','quick-positive','level-completed','achievement-bell','select-click','bell-chime','sling-whoosh','fairy-sparkle','child-laughing','book-paging','wood-creak','bell-hit'])SFX[n]='sfx/'+n+'.mp3';
+function sfx(n,v=1){if(AUTO||!st.snd||!AC)return;const b=buf[n];if(!b){loadSfx(n,SFX[n]);return}const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=SFXV*v;s.buffer=b;s.connect(g).connect(AC.destination);s.start()}
+/* ---------- subtitles and voice ---------- */
+const WHO={S:'Siili',V:'Siili',P:'Opettaja',O:'Orava',U:'Opettaja',X:'Siili'};
+const LOG={t:0,lines:[],atmo:[],mus:[],acts:{}};
+let subT=0;function showSub(L,o){clearTimeout(subT);const s=$('#sub');s.className=L[0]==='V'||(L[0]==='X'&&!L[2])?'v':'';s.querySelector('.who').textContent=WHO[L[0]]||'';s.querySelector('.fi').textContent=o.fi||L[1];
+ const sv=(st.sub&&!o.nosv&&L[2])?L[2]:'';s.querySelector('.sv').textContent=sv;s.style.opacity=1}
+function hideSub(){$('#sub').style.opacity=0}
+async function say(id,o={}){chk();const L=LN[id]||EXT[id];if(!L){console.warn('MISSING',id);return}
+ if(L[4]&&o.img!==false)img(L[4]);
+ showSub(L,o);const isS=L[0]==='S'||L[0]==='V'||L[0]==='X';
+ if(AUTO){LOG.t+=L[3]||1.5;LOG.lines.push(id);await sleep(1);chk();return}
+ if(isS)$('#circle').classList.add('talk');duck(true);
+ try{await waitFor(done=>{voice.onended=()=>done();voice.onerror=()=>done();voice.src=(LN[id]?'audio/':'../audio/')+id+'.mp3';voice.play().catch(()=>setTimeout(done,1200))});}
+ finally{$('#circle').classList.remove('talk');duck(false)}
+ subT=setTimeout(hideSub,o.hold??2600);await sleep(o.gap??260);chk()}
+async function sayAll(ids,o){for(const i of ids)await say(i,o)}
+let lastP;async function praise(){let p;do p=rnd(PRAISE);while(p===lastP);lastP=p;sfx('right',.8);await say(p)}
+async function oops(){sfx('wrong',.5);await say(rnd(OOPS))}
+/* ---------- picture ---------- */
+let curImg='',front='A';
+const ATM={'town-morning':'a-morning','classroom':'a-class','siili-desk':'a-class','old-book':'a-class','backpack-spill':'a-class','empty-desk':'a-class','scissors':'a-class','broken-pencil':'a-class','orava-nuts':'a-class','owl-riddle':'a-class','back-reveal':'a-class','corridor':'a-class','recess-friend':'a-yard','hopscotch':'a-yard','long-hopscotch':'a-yard','goodnight':'a-night','drawn-watch':'a-morning','school-late':'a-class','pool':'a-pool','siili-phone':'a-town','cinema':'a-town','town-map':'a-town','day-wake':'a-morning','day-sleep':'a-night','sc17-goodnight':'a-night'};
+function img(n,o={}){if(n===curImg)return;curImg=n;const key=n.replace(/^sc1[67]-/,'');const src='img/'+n+'.webp';
+ if(o.atmo!==false){let a=ATM[n]??ATM[key];if(n.startsWith('story16'))a='a-rain';else if(n.startsWith('story17'))a='a-town';if(a!==undefined||o.atmo===null)atmo(a??'');else if(!o.keep)atmo('')}
+ const A=$('#bg'+front),B=$('#bg'+(front==='A'?'B':'A'));B.onload=()=>{B.style.opacity=1;A.style.opacity=0};B.src=src;front=front==='A'?'B':'A';if(!o.keepOver)$('#over').innerHTML='';sfx('page-turn',.2)}
+/* ---------- panel helpers ---------- */
+function ask(h){$('#q').innerHTML=h||''}
+function clearA(){$('#a').innerHTML=''}
+function addA(e){$('#a').append(e);return e}
+const fiw=t=>`<span class="fiw">${t}</span>`;
+function bump(kind){LOG.acts[kind]=(LOG.acts[kind]||0)+1}
+const MISS=()=>st['miss'+CH];
+function miss(w){if(!w)return;MISS()[w]=(MISS()[w]||0)+1;save()}
+function hit(w){if(!w)return;if(MISS()[w])MISS()[w]=Math.max(0,MISS()[w]-1);save()}
+const AD=+(QS.get('d')||30);const autoDo=(fn,ms=AD)=>{if(AUTO)setTimeout(()=>{try{fn()}catch(e){console.error('AUTO',e)}},ms)};
+let autoN=0;const autoWrong=()=>AUTOW&&(++autoN%AUTOW===0);
+/* choose: opts [{t,img,ok}] */
+async function choose(opts,o={}){chk();bump('choose');ask(o.q);if(!o.box)clearA();let first=true;const box=o.box||$('#a');
+ const btns=opts.map(op=>{const b=el('button',op.img?'card':'btn'+(o.fi?' fi':''));if(op.img){b.innerHTML=`<img src="${op.img}" alt="">`+(op.cap?`<div class="cap">${op.cap}</div>`:'')}else b.textContent=op.t;box.append(b);return b});
+ const r=await waitFor(done=>{btns.forEach((b,i)=>b.onclick=async()=>{if(b.dataset.lock)return;if(opts[i].ok){btns.forEach(x=>x.dataset.lock=1);b.classList.add('ok');done(first)}else{first=false;b.classList.add('bad');b.dataset.lock=1;sfx('wrong',.5);if(o.onWrong)o.onWrong(opts[i])}});
+  autoDo(()=>{const w=btns.findIndex((b,i)=>!opts[i].ok);if(autoWrong()&&w>=0)btns[w].click();setTimeout(()=>btns[opts.findIndex(x=>x.ok)].click(),20)})});
+ if(o.after)await o.after(r);else if(r&&!o.quiet)sfx('right',.7);await sleep(350);return r}
+/* type */
+function hintSlots(w,level){const s=W[w]?W[w].syl:w;const syl=s.includes('-')&&!s.includes(' ');const parts=syl?s.split('-'):s.split(' ');const sep=syl?' · ':'&nbsp;&nbsp;&nbsp;';
+ if(level===1)return (syl?`${parts.length} stavelser: `:`${parts.length===1?'Ordet':parts.length+' ord'}: `)+`<span class="slots">${parts.map(x=>'_'.repeat(x.length)).join(sep)}</span>`;
+ if(level===2)return `<span class="slots">${parts.map(x=>x[0]+'_'.repeat(x.length-1)).join(sep)}</span>`;return `Skriv av: <span class="slots">${syl?s.replace(/-/g,''):s}</span>`}
+async function typeIt(answers,o={}){chk();bump('type');answers=[].concat(answers);ask(o.q);if(!o.keep)clearA();
+ const wrap=addA(el('div','typer'));if(o.pic)wrap.append(Object.assign(el('img','pic'),{src:o.pic,alt:''}));if(o.clock)wrap.append(o.clock);
+ const inp=el('input');inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');inp.placeholder=o.ph||'skriv här';wrap.append(inp);
+ for(const k of ['ä','ö']){const b=el('button','kb',k);b.onclick=()=>{inp.value+=k;inp.focus()};wrap.append(b)}
+ if(o.replay){const b=el('button','kb','🔊');b.title='Lyssna igen';b.onclick=()=>say(o.replay,{nosv:true}).catch(()=>{});wrap.append(b)}
+ const go=el('button','btn go','Klar');wrap.append(go);const hl=addA(el('div','hintline'));if(o.hint0)hl.innerHTML=o.hint0;
+ if(!AUTO)setTimeout(()=>inp.focus(),60);let tries=0;const base=o.hintWord||answers[0];
+ const ok=await waitFor(done=>{const check=async()=>{const v=norm(inp.value);if(!v)return;
+   if(answers.some(a=>norm(a)===v)){inp.classList.add('ok');inp.disabled=true;go.disabled=true;done(tries===0);return}
+   if(o.hyphen&&answers.some(a=>norm(a).replace(/-/g,'')===v.replace(/-/g,''))){hl.innerHTML='Rätt ord! Sätt bindestreck mellan stavelserna.';return}
+   tries++;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');sfx('wrong',.45);
+   if(o.test){hl.innerHTML=tries>=2?`Rätt svar: <span class="slots">${answers[0]}</span>. Skriv av det.`:'Inte riktigt. Försök en gång till.';if(tries>=2)inp.value='';return}
+   if(o.onWrong)o.onWrong(tries,hl);else hl.innerHTML=hintSlots(base,Math.min(3,tries));if(tries>=3)inp.value=''};
+  go.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  autoDo(()=>{if(autoWrong()){inp.value='xx';check()}setTimeout(()=>{inp.value=answers[0];check()},20)})});
+ if(!o.quiet)sfx('right',.7);await sleep(300);return ok}
+async function aloud(id,o={}){chk();bump('aloud');ask(o.q||'Säg efter Siili. Säg det högt!');clearA();await say(id);
+ const b=addA(el('button','btn go','Jag sa det! ✓'));const r=addA(el('button','btn','🔊 Igen'));r.onclick=()=>say(id).catch(()=>{});
+ await waitFor(done=>{b.onclick=()=>done(1);autoDo(()=>b.click())});sfx('quick-positive',.6)}
+async function nextBtn(t='Vidare ▶'){clearA();const b=addA(el('button','btn go',t));await waitFor(done=>{b.onclick=()=>done();autoDo(()=>b.click())})}
+/* cut into syllables */
+async function cutWord(w,o={}){chk();bump('cut');const syl=(W[w]?W[w].syl:o.syl);const word=syl.replace(/-/g,'');const want=new Set();let p=0;syl.split('-').slice(0,-1).forEach(s=>{p+=s.length;want.add(p)});
+ ask(o.q||'Klipp ordet i stavelser. Klicka mellan bokstäverna.');clearA();const row=addA(el('div','row'));if(o.pic!==false&&W[w])row.append(Object.assign(el('img','pic'),{src:W[w].img,alt:''}));
+ const box=el('div','cutw');row.append(box);const gaps=[];[...word].forEach((c,i)=>{if(i>0){const g=el('button','g');g.dataset.i=i;g.onclick=()=>{g.classList.toggle('on');g.classList.remove('wrong','miss');sfx('select-click',.5)};box.append(g);gaps.push(g)}box.append(el('span','l',c))});
+ const go=addA(el('button','btn go','✂ Klipp!'));const hl=addA(el('div','hintline'));let tries=0;
+ const r=await waitFor(done=>{go.onclick=async()=>{const on=new Set(gaps.filter(g=>g.classList.contains('on')).map(g=>+g.dataset.i));
+   const good=[...want].every(i=>on.has(i))&&[...on].every(i=>want.has(i));if(good){gaps.forEach(g=>g.disabled=true);go.disabled=true;sfx('long-pop',.8);done(tries===0);return}
+   tries++;sfx('wrong',.4);gaps.forEach(g=>{const i=+g.dataset.i;if(g.classList.contains('on')&&!want.has(i))g.classList.add('wrong');if(tries>=2&&want.has(i)&&!g.classList.contains('on'))g.classList.add('miss')});
+   hl.innerHTML=tries===1?'Leta efter en konsonant som följs av en vokal. Klipp precis före konsonanten.':'De gula springorna ska klippas. De grå ska inte.';if(o.onWrong)o.onWrong(tries)};
+  autoDo(()=>{if(autoWrong()){gaps[0].click();go.click();gaps[0].click()}gaps.forEach(g=>{if(want.has(+g.dataset.i)!==g.classList.contains('on'))g.click()});go.click()})});
+ hl.innerHTML=`<span class="slots">${syl}</span>`;return r}
+/* order: click items in right order */
+async function orderIt(items,o={}){chk();bump('order');ask(o.q);clearA();const box=addA(el('div',o.cls||'row'));let k=0,errs=0;
+ const sh=shuffle(items.map((x,i)=>({x,i})));const btns=sh.map(({x,i})=>{const b=x.img?el('button','card'):el('button','btn fi',x.t);if(x.img)b.innerHTML=`<img src="${x.img}" alt="">`+(x.cap?`<div class="cap">${x.cap}</div>`:'');b.dataset.i=i;box.append(b);return b});
+ await waitFor(done=>{btns.forEach(b=>b.onclick=async()=>{if(b.dataset.lock)return;if(+b.dataset.i===k){b.dataset.lock=1;b.classList.add('ok');sfx('cartoon-boing',.5);if(o.onStep)o.onStep(k);k++;if(k===items.length)done()}else{errs++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');sfx('wrong',.4)}});
+  autoDo(()=>{const go=()=>{const b=btns.find(b=>+b.dataset.i===k);if(b){b.click();setTimeout(go,10)}};go()})});
+ await sleep(400);return errs===0}
+/* build sentence from tiles */
+async function build(words,o={}){chk();bump('build');ask(o.q);clearA();const line=addA(el('div','slotline'));const pool=addA(el('div','row'));const hl=addA(el('div','hintline'));if(o.sv)hl.textContent='('+o.sv+')';
+ const tiles=shuffle(words.concat(o.extra||[]).map((w,i)=>({w,i})));let built=[],tries=0;const btns=tiles.map(t=>{const b=el('button','btn fi',t.w);b.onclick=()=>{if(b.dataset.used)return;b.dataset.used=1;b.classList.add('dim');built.push(t.w);const c=el('button','btn fi ok',t.w);c.onclick=()=>{built.splice(built.indexOf(t.w),1);c.remove();delete b.dataset.used;b.classList.remove('dim')};line.append(c);sfx('select-click',.5)};pool.append(b);return b});
+ const go=addA(el('button','btn go','Klar'));
+ const r=await waitFor(done=>{go.onclick=()=>{if(norm(built.join(' '))===norm(words.join(' '))){done(tries===0)}else{tries++;sfx('wrong',.4);line.classList.add('bad');hl.innerHTML=(o.sv?'('+o.sv+') ':'')+`Börjar med: <b>${words.slice(0,Math.min(tries,words.length-1)).join(' ')}</b> …`}};
+  autoDo(()=>{for(const w of words){const b=btns.find(b=>b.textContent===w&&!b.dataset.used);b.click()}go.click()})});
+ sfx('right',.7);await sleep(300);return r}
+/* pairs */
+async function pairs(list,o={}){chk();bump('pair');ask(o.q||'Para ihop.');clearA();const row=addA(el('div','row'));row.style.alignItems='flex-start';const L=el('div');const R=el('div');[L,R].forEach(c=>{c.style.cssText='display:flex;flex-direction:column;gap:8px';row.append(c)});
+ let sel=null,left=list.length,errs=0;const lb=shuffle(list.map((p,i)=>({t:p[0],i}))).map(x=>{const b=el('button','btn',x.t);b.dataset.i=x.i;L.append(b);return b});const rb=shuffle(list.map((p,i)=>({t:p[1],i}))).map(x=>{const b=el('button','btn fi',x.t);b.dataset.i=x.i;R.append(b);return b});
+ await waitFor(done=>{lb.forEach(b=>b.onclick=()=>{if(b.dataset.lock)return;lb.forEach(x=>x.style.outline='');sel=b;b.style.outline='4px solid var(--yel)';sfx('select-click',.5)});
+  rb.forEach(b=>b.onclick=()=>{if(!sel||b.dataset.lock)return;if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.dataset.lock=1;x.classList.add('ok');x.style.outline=''});sel=null;sfx('quick-positive',.6);if(--left===0)done()}else{errs++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');sfx('wrong',.4)}});
+  autoDo(()=>{for(const l of lb){l.click();rb.find(r=>r.dataset.i===l.dataset.i).click()}})});
+ await sleep(300);return errs}
+/* ---------- clock ---------- */
+function clockSVG(h,m,o={}){const NS='http://www.w3.org/2000/svg';const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 200 200');s.setAttribute('class','clock'+(o.big?' big':''));
+ let g=`<circle cx="100" cy="100" r="94" fill="#fffaf0" stroke="#3b2a22" stroke-width="6"/>`;for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?84:78;g+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*88}" y2="${100-Math.cos(a)*88}" stroke="#3b2a22" stroke-width="${i%5?1.5:3.5}"/>`}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;g+=`<text x="${100+Math.sin(a)*64}" y="${100-Math.cos(a)*64+7}" text-anchor="middle" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="20" fill="#3b2a22">${i}</text>`}
+ g+=`<line class="hh" x1="100" y1="100" x2="100" y2="55" stroke="#3d6f9e" stroke-width="9" stroke-linecap="round"/><line class="mh" x1="100" y1="100" x2="100" y2="24" stroke="#c8553d" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#3b2a22"/>`;s.innerHTML=g;
+ s.set=(hp,mp)=>{s._h=hp;s._m=mp;s.querySelector('.hh').setAttribute('transform',`rotate(${hp*30} 100 100)`);s.querySelector('.mh').setAttribute('transform',`rotate(${mp*6} 100 100)`)};
+ s.set(((h%12)+m/60),m);return s}
+const tfi=(h,m)=>m===30?'puoli '+HOURS[h%12]:HOURS[(h-1)%12]; // h = timme som visas: för halv anges nästa timme
+function timeOf(h,m){/* h 1-12 visarnas timme, m 0|30 */const n=m===30?(h%12)+1:h;return{fi:m===30?'kello on puoli '+HOURS[n-1]:'kello on '+HOURS[h-1],short:m===30?'puoli '+HOURS[n-1]:HOURS[h-1],sv:m===30?'halv '+HSV[n-1]:'klockan '+HSV[h-1],id:(m===30?'h17-':'t17-')+String(n).padStart(2,'0')}}
+const readAns=(h,m)=>{const t=timeOf(h,m);return[t.fi,t.short,'kello '+t.short]};
+async function setClock(h,m,o={}){chk();bump('set');$('#over').querySelectorAll('.wallclock').forEach(e=>e.remove());ask(o.q);clearA();const c=clockSVG(12,0,{big:1});c.set(0,0);const row=addA(el('div','row'));row.append(c);
+ const side=el('div');side.style.cssText='display:flex;flex-direction:column;gap:8px';row.append(side);const go=el('button','btn go','Klar');side.append(go);if(o.replay){const r=el('button','btn','🔊 Igen');r.onclick=()=>say(o.replay).catch(()=>{});side.append(r)}const hl=el('div','hintline');side.append(hl);
+ let drag=null;const ang=e=>{const b=c.getBoundingClientRect();const x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;return{a:(Math.atan2(x,-y)*180/Math.PI+360)%360,d:Math.hypot(x,y)/(b.width/2)}};
+ c.onpointerdown=e=>{const p=ang(e);const ha=(c._h*30)%360,ma=(c._m*6)%360;const dh=Math.min(Math.abs(p.a-ha),360-Math.abs(p.a-ha)),dm=Math.min(Math.abs(p.a-ma),360-Math.abs(p.a-ma));drag=(p.d>.62&&dm<60)||dm+10<dh?'m':'h';if(Math.abs(dh-dm)<8)drag=p.d>.5?'m':'h';c.setPointerCapture(e.pointerId);move(e)};
+ const move=e=>{if(!drag)return;const p=ang(e);if(drag==='m'){const v=Math.round(p.a/180)%2*30;c.set(c._h,v)}else{const v=(Math.round(p.a/15)%24)/2;c.set(v,c._m)}};
+ c.onpointermove=move;c.onpointerup=()=>{if(drag)sfx('select-click',.4);drag=null};
+ let tries=0;const wantH=((h%12)+(m===30?.5:0))%12;
+ const r=await waitFor(done=>{go.onclick=()=>{const okM=c._m%60===m,okH=Math.abs((c._h%12)-wantH)<.01;if(okM&&okH){sfx('right',.7);done(tries===0);return}tries++;sfx('wrong',.4);
+   hl.innerHTML=!okM?(m===30?'Den långa röda visaren pekar rakt ner på 6 vid halv.':'Den långa röda visaren pekar rakt upp på 12 vid hel timme.'):(m===30?`Vid halv står den korta blå visaren mitt emellan ${h%12||12} och ${(h%12)+1}.`:`Den korta blå visaren pekar på ${h}.`)};
+  autoDo(()=>{if(autoWrong())go.click();c.set(wantH,m);go.click()})});
+ await sleep(300);return r}
+/* ---------- part runner ---------- */
+let running=false,runFirst=false;
+function partVideo(){const v=$('#vid');const n=1+Math.floor(Math.random()*4);const src='siili-circle-'+n+'.mp4';if(!v.src.endsWith(src)){v.src=src;v.play().catch(()=>{})}}
+async function runPart(i){const PP=PARTS[CH];running=true;ABORT=0;LOG.part=i;$('#menu').classList.add('hidden');$('#game').classList.remove('hidden');fit();partVideo();
+ $('#partName').textContent=`${CH} · ${i+1}. ${PP[i].n}`;ask('');clearA();hideSub();runFirst=st['runs'+CH]===0&&!st['done'+CH].includes(i);
+ try{await PP[i].f();if(!PP[i].noDone&&!st['done'+CH].includes(i)){st['done'+CH].push(i);}if(i===7)st['runs'+CH]++;save();
+  if(!PP[i].noEnd){hideSub();ask(`${PP[i].n} – klart!`);sfx('level-completed',.6);clearA();const nx=PP[i+1];const b=addA(el('button','btn go',nx?`Nästa: ${nx.n} ▶`:'Till menyn'));const m=addA(el('button','btn','Till menyn'));
+   const r=await waitFor(done=>{b.onclick=()=>done(nx?1:0);m.onclick=()=>done(0);autoDo(()=>m.click())});if(r){running=false;return runPart(i+1)}}}
+ catch(e){if(!(e instanceof Abort)){console.error('PART FAIL',CH,i,e);LOG.err=(e&&e.stack)||String(e)}}
+ running=false;ABORT=0;stopMusic();atmo('');hideSub();showMenu()}
+function fit(){const p=Math.max(230,Math.min(window.innerHeight*.37,380));document.documentElement.style.setProperty('--panelH',p+'px');document.documentElement.style.setProperty('--stageW',Math.min(window.innerWidth,(window.innerHeight-p)*16/9)+'px')}
+addEventListener('resize',fit);
+/* ---------- menu ---------- */
+const TITLE={16:['Ta-vu-ta','Kapitel 16 · Siili börjar skolan'],17:['Tule jo, Hopsu!','Kapitel 17 · Siilis ritade klocka']};
+function showMenu(){$('#game').classList.add('hidden');$('#menu').classList.remove('hidden');const d=st['done'+CH];$('#mh1').textContent=TITLE[CH][0];$('#mh2').textContent=TITLE[CH][1];
+ const t=$('#tabs');t.innerHTML='';for(const c of [16,17]){const b=el('button','tab'+(c===CH?' on':''),c+' · '+TITLE[c][0]+(st['done'+c].includes(7)?' ✓':''));b.onclick=()=>{CH=c;history.replaceState(null,'','?ch='+c);showMenu()};t.append(b)}
+ const D=$('#doors');D.innerHTML='';PARTS[CH].forEach((p,i)=>{const open=i===0||d.includes(i-1)||d.includes(i)||p.alwaysOpen&&d.includes(7);const b=el('button','door'+(d.includes(i)?' done':'')+(open?'':' locked')+(p.story?' story':'')+(p.extra?' extra':''),`<div class="n">${p.extra?'+':i+1}</div><div><b>${p.n}</b></div><div class="d">${p.d}</div>`);if(open)b.onclick=()=>{initAudio();runPart(i)};D.append(b)});
+ const S=$('#stickers');S.innerHTML='';for(const c of [16,17])if(st['done'+c].includes(7))S.append(Object.assign(el('img'),{src:`img/sticker${c}.webp`,alt:''}));if(S.children.length)S.prepend(el('span','','Dina klistermärken:'));
+ $('#optSub').textContent='Svensk text: '+(st.sub?'på':'av');$('#optSnd').textContent='Ljud: '+(st.snd?'på':'av');atmo('')}
+$('#optSub').onclick=()=>{st.sub=!st.sub;save();showMenu()};$('#optSnd').onclick=()=>{st.snd=!st.snd;save();showMenu()};
+$('#bSub').onclick=()=>{st.sub=!st.sub;save();$('#bSub').style.opacity=st.sub?1:.5;if(!st.sub)$('#sub .sv').textContent=''};
+$('#bSnd').onclick=()=>{st.snd=!st.snd;save();$('#bSnd').textContent=st.snd?'🔊':'🔇';if(!st.snd){atmo('');stopMusic()}};
+$('#bX').onclick=()=>{abortAll()};
+/* ---------- small pieces used by several parts ---------- */
+const wPic=w=>W[w].img;
+const sayW=(w,o)=>say('w16-'+W[w].id,o);
+const sayT=(w,o)=>say('t16-'+W[w].id,o);
+const pickFresh=(pool,n,fixed)=>{if(runFirst&&fixed)return fixed.slice(0,n);const m=MISS();const s=shuffle(pool).sort((a,b)=>(m[b]||0)-(m[a]||0));return s.slice(0,n)};
+async function funFact(id){await say(id);await say(id+'s')}
+async function typeWord(w,o={}){const ok=await typeIt([w],Object.assign({pic:wPic(w),q:o.q||'Skriv ordet på finska.',hintWord:w},o));ok?hit(w):miss(w);if(o.sayAfter!==false)await sayW(w,{nosv:false});return ok}
+function wallClock(h,m,box={x:44,y:16,w:15}){const c=clockSVG(h,m);c.classList.add('wallclock');c.style.left=box.x+'%';c.style.top=box.y+'%';c.style.width=box.w+'%';$('#over').append(c);return c}
+function musicStart(n){music(n.includes('/')?n:'../music/'+n+'.mp3',11)}
+const T16=[]; // ord som Saga missade i detta pass
+/* ---------- catch game ---------- */
+const sprites={};for(const n of ['walk-a','walk-b','sneeze','cheer']){const i=new Image();i.src='img/sprite-siili-'+n+'.webp';sprites[n]=i}
+async function catchGame(rounds,o){chk();bump('catch');const over=$('#over');const box=el('div');box.id='catch';const cv=el('canvas');box.append(cv);over.append(box);const tgt=el('div','target');over.append(tgt);
+ const ctx=cv.getContext('2d');let Wd,Ht;const size=()=>{const r=box.getBoundingClientRect();Wd=cv.width=Math.round(r.width*devicePixelRatio);Ht=cv.height=Math.round(r.height*devicePixelRatio)};size();
+ let x=.5,vx=0,keys={},face=1,mood='walk',moodT=0,back=[];let tiles=[],spawnT=0,ri=0,need=null,doneCb=null,errs=0,firstSneeze=true,running=true;
+ ask(o.q);clearA();const lb=addA(el('button','btn','◀'));const rb=addA(el('button','btn','▶'));lb.style.fontSize=rb.style.fontSize='30px';const info=addA(el('div','hintline'));info.textContent='Styr med piltangenterna, musen eller fingret.';
+ const hold=(b,d)=>{b.onpointerdown=()=>keys[d]=1;b.onpointerup=b.onpointerleave=()=>keys[d]=0};hold(lb,'l');hold(rb,'r');
+ const kd=e=>{if(e.key==='ArrowLeft')keys.l=1;if(e.key==='ArrowRight')keys.r=1},ku=e=>{if(e.key==='ArrowLeft')keys.l=0;if(e.key==='ArrowRight')keys.r=0};addEventListener('keydown',kd);addEventListener('keyup',ku);
+ box.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons){const r=box.getBoundingClientRect();x=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width))}};box.onpointerdown=box.onpointermove;
+ let paused=false;const startRound=()=>{const R=rounds[ri];need=0;back=[];tgt.innerHTML='';if(typeof R.show==='function')tgt.append(R.show());else tgt.innerHTML=R.show;tiles=[];spawnT=.2;paused=false};
+ const want=()=>{const R=rounds[ri];return R.seq[need]};
+ const spawn=()=>{const R=rounds[ri];const wantT=want();const onScreen=tiles.some(t=>t.t===wantT);let t;if(!onScreen&&Math.random()<.6)t=wantT;else t=rnd(R.decoy.concat(R.seq.slice(need+1)).concat([wantT]));tiles.push({t,x:.1+Math.random()*.8,y:-.08,v:.085+Math.random()*.03+(o.speed||0)})};
+ startRound();let last=performance.now();
+ const result=await waitFor(done=>{doneCb=done;const loop=now=>{if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(ABORT){running=false;return}
+   const sp=.55;if(keys.l){x-=sp*dt;face=-1}if(keys.r){x+=sp*dt;face=1}x=Math.max(.06,Math.min(.94,x));
+   if(AUTO&&tiles.length){const t=tiles.find(t=>t.t===want())||tiles[0];x=t.x}
+   spawnT-=dt;if(!paused&&spawnT<=0&&tiles.length<3){spawn();spawnT=AUTO?.15:1.5}
+   const sx=x,sy=.86;for(const t of tiles){t.y+=t.v*dt*(AUTO?6:1);if(!paused&&!t.hit&&t.y>sy-.2&&t.y<sy-.02&&Math.abs(t.x-sx)<.08){t.hit=1;if(t.t===want()){back.push(t.t);need++;sfx('long-pop',.7);mood='walk';
+       if(need===rounds[ri].seq.length){paused=true;tiles.forEach(t=>t.hit=1);mood='cheer';moodT=1.4;sfx('achievement-bell',.6);const R=rounds[ri];setTimeout(async()=>{try{if(R.after)await R.after();}catch(e){}ri++;if(ri>=rounds.length){running=false;done(errs)}else startRound()},AUTO?5:1400)}}
+      else{errs++;mood='sneeze';moodT=.9;sfx('cartoon-boing',.6);t.bounce=1;if(firstSneeze&&o.wrongLine){firstSneeze=false;say(o.wrongLine).catch(()=>{})}}}}
+   tiles=tiles.filter(t=>!t.hit&&t.y<1.1);moodT-=dt;if(moodT<=0&&mood!=='walk')mood='walk';
+   ctx.clearRect(0,0,Wd,Ht);ctx.fillStyle='#00000018';ctx.fillRect(0,0,Wd,Ht);
+   const fs=Math.round(Ht*.075);ctx.font=`800 ${fs}px 'Baloo 2',Nunito,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+   for(const t of tiles){const w=ctx.measureText(t.t).width+fs*.8,h=fs*1.4,X=t.x*Wd,Y=t.y*Ht;ctx.fillStyle='#fbf3e4';ctx.strokeStyle='#3b2a22';ctx.lineWidth=Ht*.006;ctx.beginPath();ctx.roundRect(X-w/2,Y-h/2,w,h,h*.3);ctx.fill();ctx.stroke();ctx.fillStyle='#3b2a22';ctx.fillText(t.t,X,Y+fs*.05)}
+   const sp_=mood==='walk'?((now/220|0)%2&&(keys.l||keys.r||AUTO)?sprites['walk-b']:sprites['walk-a']):sprites[mood];const sh=Ht*.4,sw=sp_.naturalWidth?sh*sp_.naturalWidth/sp_.naturalHeight:sh;
+   ctx.save();ctx.translate(sx*Wd,sy*Ht);if(face<0)ctx.scale(-1,1);if(sp_.complete&&sp_.naturalWidth)ctx.drawImage(sp_,-sw/2,-sh*.9,sw,sh);ctx.restore();
+   const RR=rounds[ri];const bt=RR?back.join(RR.join===false?' ':''):'';if(bt){const f2=Math.round(fs*.85);ctx.font=`800 ${f2}px 'Baloo 2',Nunito,sans-serif`;const w=ctx.measureText(bt).width+f2;ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.roundRect(sx*Wd-w/2,sy*Ht-sh*1.02-f2*1.3,w,f2*1.3,f2*.4);ctx.fill();ctx.fillStyle='#3b2a22';ctx.fillText(bt,sx*Wd,sy*Ht-sh*1.02-f2*.62)}
+   requestAnimationFrame(loop)};requestAnimationFrame(loop)});
+ removeEventListener('keydown',kd);removeEventListener('keyup',ku);box.remove();tgt.remove();return result}
+/* ---------- crossword-lite and word search ---------- */
+async function crossword(list,o={}){chk();bump('type');ask(o.q);clearA();const xw=addA(el('div','xw'));let left=list.length;const ins=[];
+ for(const [ans,clue] of list){const r=el('div','r');r.append(el('div','clue',clue));const inp=el('input');inp.maxLength=ans.length;inp.size=ans.length;inp.style.width=`calc(${ans.length*1.55}em + 14px)`;inp.autocomplete='off';inp.spellcheck=false;inp.autocapitalize='off';
+  inp.oninput=()=>{if(norm(inp.value)===ans){inp.classList.add('ok');inp.disabled=true;sfx('quick-positive',.6);left--;const nx=ins.find(i=>!i.disabled);if(nx&&!AUTO)nx.focus();if(!left)xw.dispatchEvent(new Event('done'))}};r.append(inp);xw.append(r);ins.push(inp)}
+ const kb=addA(el('div','row'));for(const k of ['ä','ö']){const b=el('button','kb',k);b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'){a.value+=k;a.oninput()}};kb.append(b)}
+ const hb=el('button','btn','Visa första bokstaven');kb.append(hb);hb.onclick=()=>{const i=ins.find(i=>!i.disabled);if(i){const a=list[ins.indexOf(i)][0];i.value=a.slice(0,Math.max(1,i.value.length+1));i.focus();i.oninput()}};
+ await waitFor(done=>{xw.addEventListener('done',()=>done());autoDo(()=>ins.forEach((i,k)=>{i.value=list[k][0];i.oninput()}))});sfx('level-completed',.5)}
+async function wordSearch(words,o={}){chk();bump('search');ask(o.q);clearA();const N=10;let grid;
+ for(let tries=0;tries<200;tries++){grid=Array.from({length:N},()=>Array(N).fill(''));let ok=true;for(const w of words){let placed=false;for(let k=0;k<200&&!placed;k++){const down=Math.random()<.45,r=Math.floor(Math.random()*(down?N-w.length+1:N)),c=Math.floor(Math.random()*(down?N:N-w.length+1));
+   if([...w].every((ch,i)=>{const v=grid[r+(down?i:0)][c+(down?0:i)];return !v||v===ch})){[...w].forEach((ch,i)=>grid[r+(down?i:0)][c+(down?0:i)]=ch);placed=true}}if(!placed){ok=false;break}}if(ok)break}
+ const L='aeiklmnoprstuvyäö';const g=addA(el('div','ws'));g.style.gridTemplateColumns=`repeat(${N},auto)`;const cells=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const b=el('b','',grid[r][c]||L[Math.floor(Math.random()*L.length)]);b.dataset.r=r;b.dataset.c=c;g.append(b);cells.push(b)}
+ const list=addA(el('div','hintline'));const found=new Set();const upd=()=>list.innerHTML='Hittade: '+words.map(w=>found.has(w)?`<b style="color:var(--green)">${w}</b>`:'_'.repeat(w.length)).join(' · ');upd();
+ const placeOf=w=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const d of [0,1]){if([...w].every((ch,i)=>{const R=r+(d?i:0),C=c+(d?0:i);return R<N&&C<N&&cells[R*N+C].textContent===ch}))return{r,c,d}}};
+ let a=null;await waitFor(done=>{g.onclick=e=>{const b=e.target.closest('b');if(!b)return;if(!a){a=b;b.classList.add('sel');return}const r1=+a.dataset.r,c1=+a.dataset.c,r2=+b.dataset.r,c2=+b.dataset.c;a.classList.remove('sel');
+   if(r1===r2||c1===c2){const rr=[Math.min(r1,r2),Math.max(r1,r2)],cc=[Math.min(c1,c2),Math.max(c1,c2)];const seg=[];for(let r=rr[0];r<=rr[1];r++)for(let c=cc[0];c<=cc[1];c++)seg.push(cells[r*N+c]);const s=seg.map(x=>x.textContent).join('');const w=words.find(w=>w===s&&!found.has(w));if(w){found.add(w);seg.forEach(x=>x.classList.add('f'));sfx('quick-positive',.6);upd();if(o.onFind)o.onFind(w);if(found.size===words.length)done()}else sfx('wrong',.3)}a=null};
+  autoDo(()=>{for(const w of words){const p=placeOf(w);const s=cells[p.r*N+p.c],e=cells[(p.r+(p.d?w.length-1:0))*N+p.c+(p.d?0:w.length-1)];s.click();e.click()}})})}
+/* ---------- sticker ---------- */
+async function sticker(n){sfx('fanfare',.5);const p=el('div');p.id='pop';p.innerHTML=`<div class="box"><img src="img/sticker${n}.webp" alt=""><h3>Ett nytt klistermärke!</h3><button class="btn go">Tack, Siili!</button></div>`;document.body.append(p);
+ await waitFor(done=>{p.querySelector('button').onclick=()=>done();autoDo(()=>p.querySelector('button').click())});p.remove()}
+/* ---------- story ---------- */
+async function story(ch,mus){hideSub();ask('Luta dig tillbaka och lyssna.');clearA();music(mus,0);const ids=Object.keys(LN).filter(k=>k.startsWith('story-'+ch+'-')).sort();
+ for(const id of ids){await say(id,{gap:900})}stopMusic();await sleep(600)}
+/* ---------- test ---------- */
+let SCORE={n:0,ok:0};const mark=ok=>{SCORE.n++;if(ok)SCORE.ok++};
+async function showScore(){ask('Provet är klart!');clearA();addA(el('div','score',`${SCORE.ok} av ${SCORE.n} rätt på första försöket`));const m=Object.entries(MISS()).filter(([k,v])=>v>0).map(([k])=>k);if(m.length)addA(el('div','hintline','Ord att öva lite till: '+m.join(', ')));await sleep(900);await nextBtn('Vidare ▶')}
+async function reviewMissed(fallback){const m=Object.entries(MISS()).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k).filter(k=>W[k]||fallback?.[k]);
+ if(!m.length)return;ask('Först en gång till: orden som var kluriga.');await sleep(800);for(const w of m.slice(0,6)){if(W[w])await typeWord(w,{q:'Ett ord till som var klurigt. Skriv det.'});else await fallback[w]()}}
+</script>
+<script>
+'use strict';
+/* =================== KAPITEL 16 =================== */
+const P16={};
+P16[0]=async()=>{img('sc16-town-morning');musicStart('home');await sayAll(['p16a-00','p16a-01','p16a-02','p16v-00','p16a-03','p16a-04']);
+ await say('p16a-54');const guess=runFirst?['oppilas','pyyhekumi','välitunti']:pickFresh(['oppilas','pyyhekumi','välitunti','penaali','oppitunti','tietokone'],3);
+ for(const w of guess){const others=shuffle(CORE.filter(x=>x!==w)).slice(0,2).map(x=>W[x].sv);await choose(shuffle([{t:W[w].sv,ok:1},...others.map(t=>({t}))]),{q:`Vad tror du ${fiw(w)} betyder?`,quiet:1,after:async ok=>{sfx(ok?'right':'quick-positive',.6)}});await sayW(w,{nosv:false})}
+ img('sc16-classroom');sfx('bell-chime',.7);await sayAll(['o16-00','o16-01','p16a-05']);
+ img('sc16-old-book',{keep:1});await sayAll(['p16a-06','p16a-07','p16a-55']);for(const id of ['p16a-08','p16a-09','p16a-10'])await aloud(id);clearA();ask('');await sayAll(['p16v-01','p16a-11']);
+ img('sc16-siili-desk');await sayAll(['p16a-12','p16a-13','p16v-02','p16a-14','p16a-15']);
+ const pics=runFirst?['penaali','kynä','pyyhekumi','kirja']:pickFresh(CORE,4);
+ for(const w of pics){await choose(shuffle([{t:w,ok:1},...shuffle(CORE.filter(x=>x!==w)).slice(0,2).map(t=>({t}))]),{q:`<img src="${wPic(w)}" class="pic" style="width:clamp(90px,12vw,130px);vertical-align:middle"> Vilket ord är det?`,fi:1});await sayW(w,{nosv:true})}
+ for(const w of pickFresh(['kirja','kynä','penaali','pyyhekumi','oppilas','välitunti'],2,['kirja','kynä']))await typeWord(w);
+ clearA();ask('');await say('p16a-16');await funFact('p16f-00')};
+P16[1]=async()=>{img('sc16-backpack-spill');sfx('sling-whoosh',.6);await sayAll(['p16a-17','p16a-18']);sfx('cartoon-boing',.5);
+ ask('Lyssna och klicka på rätt sak. Den åker tillbaka i ryggsäcken.');clearA();const grid=addA(el('div','row'));const cards={};
+ for(const w of shuffle(CORE)){const c=el('button','card');c.innerHTML=`<img src="${wPic(w)}" alt="">`;c.dataset.w=w;grid.append(c);cards[w]=c}
+ for(const w of shuffle(CORE)){chk();bump('choose');await sayW(w,{nosv:true});let first=true;
+  await waitFor(done=>{Object.values(cards).forEach(c=>c.onclick=()=>{if(c.classList.contains('gone'))return;if(c.dataset.w===w){c.classList.add('gone');sfx('rustle',.6);done()}else{first=false;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');sfx('wrong',.4);say('w16-'+W[w].id,{nosv:true}).catch(()=>{})}});autoDo(()=>cards[w].click())});first?hit(w):miss(w)}
+ await sayAll(['p16a-21','p16a-22']);
+ img('sc16-empty-desk');ask('Minnesleken!');clearA();await sayAll(['p16a-19']);
+ const miss5=pickFresh(CORE,5,['oppilas','oppitunti','penaali','pöytä','vihko']);
+ for(const gone of miss5){chk();bump('memory');const show=shuffle([gone,...shuffle(CORE.filter(x=>x!==gone)).slice(0,4)]);ask('Titta noga på de fem sakerna.');clearA();const row=addA(el('div','row'));const cs=show.map(w=>{const c=el('div','card');c.innerHTML=`<img src="${wPic(w)}" alt="">`;row.append(c);return c});
+  await sleep(AUTO?5:3800);ask('Silmät kiinni! Blunda …');cs.forEach(c=>c.style.visibility='hidden');sfx('rustle',.5);await sleep(1300);cs[show.indexOf(gone)].classList.add('gone');cs.forEach(c=>{if(!c.classList.contains('gone'))c.style.visibility=''});
+  await say('p16a-20');const ok=await typeIt([gone],{q:'Mikä puuttuu? Vilken sak fattas? Skriv den.',keep:1,hintWord:gone});ok?hit(gone):miss(gone);cs[show.indexOf(gone)].classList.remove('gone');cs[show.indexOf(gone)].style.visibility='';await sayW(gone)}
+ clearA();ask('');await funFact('p16f-01')};
+P16[2]=async()=>{img('sc16-scissors');musicStart('search');await sayAll(['p16a-23','p16a-24']);
+ ask(`Siili klipper ${fiw('kynä')} …`);clearA();await say('p16a-25');img('sc16-broken-pencil');sfx('long-pop',.8);await say('p16v-03');await say('o16-02');
+ ask(`${fiw('ky')} | ${fiw('nä')} – klipp precis före konsonanten n, som följs av vokalen ä.`);await say('p16a-26');ask(`${fiw('rep')} | ${fiw('pu')} – dubbla bokstäver delas.`);await say('p16a-27');img('sc16-scissors');
+ const pool=WORDS.map(w=>w[0]).filter(w=>W[w].syl.includes('-'));const fixed=['penaali','oppilas','pöytä','tietokone','välitunti','vihko','taulu','tuoli'];const list=runFirst?fixed:shuffle(pickFresh(pool,6).concat(['taulu','tuoli'].filter(x=>Math.random()<.5))).slice(0,8);
+ let saidRule=false;for(const w of list){const ok=await cutWord(w,{onWrong:t=>{if(t===1&&!saidRule){saidRule=true;say('p16a-28').catch(()=>{})}}});await sayT(w,{nosv:true});if(ok&&Math.random()<.35)await say('o16-03')}
+ for(const w of pickFresh(['taulu','tuoli','kynä','pöytä','vihko','kirja'],2,['taulu','tuoli'])){const ok=await typeIt([W[w].syl],{pic:wPic(w),q:'Skriv ordet med bindestreck mellan stavelserna, till exempel ky-nä.',hyphen:1,hintWord:w});ok?hit(w):miss(w);await sayT(w)}
+ clearA();ask('');await funFact('p16f-05')};
+P16[3]=async()=>{img('sc16-recess-friend');sfx('bell-chime',.7);sfx('child-laughing',.4);await sayAll(['p16a-29','q16-00','p16v-05']);
+ img('sc16-hopscotch');await sayAll(['p16a-30']);
+ const cnt=runFirst?['tuoli','pöytä','taulu','oppilas','penaali']:pickFresh(WORDS.map(w=>w[0]).filter(w=>W[w].syl.includes('-')),5);
+ for(let k=0;k<cnt.length;k++){const w=cnt[k];if(k===0)await say('p16a-31');const n=W[w].syl.split('-').length;
+  const ok=await choose([1,2,3,4,5].map(i=>({t:i+(i===1?' hopp':' hopp'),ok:i===n})),{q:`<img src="${wPic(w)}" class="pic" style="width:90px;vertical-align:middle"> ${fiw(w)} – hur många hopp?`,quiet:1});
+  ask(fiw(w));clearA();const hop=addA(el('div','hop'));const sq=W[w].syl.split('-').map(s=>{const e=el('span','',s);hop.append(e);return e});const pr=sayT(w,{nosv:true});for(const e of sq){e.classList.add('lit');sfx('cartoon-boing',.35);await sleep(450)}await pr;ok?hit(w):miss(w)}
+ ask(fiw('tietokone'));await say('p16a-32');await say('p16v-04');await sayAll(['q16-01','q16-02']);
+ const ord=runFirst?['kirja','kynä','oppilas','tietokone']:pickFresh(CORE,4);
+ for(const w of ord){const syl=W[w].syl.split('-');await orderIt(syl.map(t=>({t})),{q:`<img src="${wPic(w)}" class="pic" style="width:90px;vertical-align:middle"> Hoppa stavelserna i rätt ordning.`});await sayT(w,{nosv:true});await typeWord(w,{q:'Skriv hela ordet.'})}
+ await say('p16a-56');musicStart('theme');
+ const cw=runFirst?['vihko','penaali','taulu']:shuffle(['vihko',...pickFresh(CORE.filter(x=>x!=='vihko'&&W[x].syl.includes('-')),2)]);
+ const allSyl=WORDS.flatMap(w=>w[1].split('-'));
+ const rounds=cw.map(w=>{const seq=W[w].syl.split('-');return{seq,show:`<img src="${wPic(w)}" alt="">`,decoy:shuffle(allSyl.filter(s=>!seq.includes(s))).slice(0,4),after:()=>sayT(w,{nosv:true})}});
+ await catchGame(rounds,{q:'Fånga stavelserna i rätt ordning! Fel stavelse kittlas.',wrongLine:'p16a-58'});stopMusic();
+ await say('p16a-57');const pick=runFirst?'vihko':rnd(cw);await typeWord(pick,{q:'Plocka av ett ord från Siilis rygg: skriv det!'});
+ clearA();ask('');await say('p16a-33');await funFact('p16f-07')};
+const DICT=[['q16-04','pöytä'],['q16-05','pyyhekumi'],['q16-06','taulu'],['q16-07','oppitunti'],['q16-08','tabletti'],['q16-09','penaali'],['q16-10','oppilas'],['q16-11','liima'],['q16-12','välitunti'],['q16-13','tietokone']];
+P16[4]=async()=>{img('sc16-orava-nuts');await sayAll(['p16a-34','q16-03']);
+ const fixed=['pöytä','pyyhekumi','taulu','oppitunti','penaali','oppilas','välitunti','tietokone'];const words=runFirst?fixed:pickFresh(DICT.map(d=>d[1]),8);
+ for(const w of words){const id=DICT.find(d=>d[1]===w)[0];ask('Lyssna på Orava och skriv ordet.');clearA();await say(id,{nosv:true,fi:'…'});
+  const ok=await typeIt([w],{q:'Lyssna på Orava och skriv ordet.',replay:id,hintWord:w,onWrong:(t,hl)=>{hl.innerHTML=hintSlots(w,Math.min(3,t));if(t===1)sayW(w,{nosv:true}).catch(()=>{})}});ok?hit(w):miss(w);showSub(LN['w16-'+W[w].id],{})}
+ clearA();ask('');await say('q16-14');await funFact('p16f-04')};
+const SENT=[['p16a-40','Kirjan kansi on sininen'],['p16a-41','Oppilaan reppu on uusi'],['p16a-42','Pöydän alla on pulla'],['p16a-43','Tietokoneen päällä nukkuu kissa'],['p16a-44','Opettajan tuoli on korkea'],['p16a-45','Välitunnin jälkeen on oppitunti']];
+P16[5]=async()=>{img('sc16-classroom');musicStart('home');
+ ask(`${fiw('kirja')} → ${fiw('kirjan')}`);await say('p16a-37');await say('g16-12');ask(`${fiw('oppitunti')} → ${fiw('oppitunnin')}`);await say('p16a-38');await say('g16-20');ask(`${fiw('pöytä')} → ${fiw('pöydän')}`);await say('p16a-39');await say('g16-16');
+ const gw=runFirst?['oppitunti','penaali','pyyhekumi','pöytä','taulu','tietokone']:pickFresh(CORE,6);
+ for(const w of gw){const g=W[w].gen;const ok=await typeIt([g],{pic:wPic(w),q:`${fiw(w)} → ? Skriv andra formen, den som får N på slutet.`,hintWord:g,onWrong:(t,hl)=>{hl.innerHTML=t===1?`Den andra formen slutar på <b>-${g.slice(-3)}</b>.`+(g.slice(0,w.length-1)!==w.slice(0,-1)?' Ordet ändras lite inuti också.':''):hintSlots(g,Math.min(3,t))}});ok?hit(w):miss(w);await say('g16-'+W[w].id)}
+ const ss=runFirst?[SENT[0],SENT[2],SENT[5]]:shuffle(SENT).slice(0,3);img('sc16-siili-desk');
+ for(const [id,s] of ss){ask('Lyssna. Bygg sedan meningen.');clearA();await say(id);await build(s.split(' '),{q:'Bygg meningen som Siili sa.',sv:LN[id][2]})}
+ clearA();ask('');await funFact('p16f-02')};
+const RID=[['o16-04','kynä'],['o16-05','tuoli'],['o16-06','sakset'],['o16-07','kirja'],['o16-08','välitunti'],['o16-09','pyyhekumi']];
+const GAPS=[['vihko','Minulla on uusi ___.','Jag har ett nytt häfte.'],['taulu','___ on seinällä.','Tavlan sitter på väggen.'],['tietokone','___ on pöydällä.','Datorn står på bordet.'],['oppitunti','___ alkaa kello yhdeksän.','Lektionen börjar klockan nio.']];
+P16[6]=async()=>{img('sc16-owl-riddle');musicStart('search');
+ const rid=runFirst?RID:shuffle(RID.slice(0,5)).concat([RID[5]]);
+ for(const [id,w] of rid){ask('Lyssna på gåtan.');clearA();await say(id);const ok=await typeIt([w],{q:'Vad är det? Skriv svaret på finska.',replay:id,hintWord:w});ok?hit(w):miss(w);if(w!=='pyyhekumi')await sayW(w)}
+ ask('');clearA();await say('o16-10');img('sc16-back-reveal');sfx('cartoon-boing',.6);await sayAll(['p16a-46','p16a-47','p16v-06','p16a-48']);
+ for(const [w,s,sv] of (runFirst?[GAPS[0],GAPS[1],GAPS[3]]:shuffle(GAPS).slice(0,3))){const cap=s.startsWith('___');const ans=cap?w[0].toUpperCase()+w.slice(1):w;const ok=await typeIt([ans,w],{q:`${s.replace('___','<span style="border-bottom:3px solid var(--blue);padding:0 40px"></span>')}<div class="hintline">(${sv})</div>`,hintWord:w});ok?hit(w):miss(w);await sayW(w,{nosv:true})}
+ clearA();ask('');await funFact('p16f-06')};
+P16[7]=async()=>{img('sc16-corridor');SCORE={n:0,ok:0};await reviewMissed();clearA();await say('p16a-51');atmo('');
+ for(const w of shuffle(CORE)){const ok=await typeIt([w],{pic:wPic(w),q:'Skriv ordet till bilden.',test:1});mark(ok);ok?hit(w):miss(w)}
+ for(const w of shuffle(CORE.filter(w=>W[w].gen)).slice(0,4)){const ok=await typeIt([W[w].gen],{pic:wPic(w),q:`${fiw(w)} → skriv andra formen (med N).`,test:1});mark(ok)}
+ for(const w of shuffle(['penaali','tietokone','oppilas','välitunti','vihko','pöytä']).slice(0,2))mark(await cutWord(w));
+ const ps=shuffle(CORE).slice(0,2);mark(!(await pairs(ps.map(w=>[W[w].sv,w]),{q:'Para ihop svenska och finska.'})));
+ await showScore();img('sc16-goodnight');await sayAll(['p16a-52','o16-13','p16v-07']);await sticker(16);await say('p16a-53')};
+P16[8]=async()=>{img('story16-1');await story(16,'../story/music-14.mp3')};
+P16[9]=async()=>{img('sc16-corridor');await sayAll(['p16a-35','p16a-36']);await wordSearch(['kynä','kirja','reppu','taulu','tuoli','vihko','liima','ovi'],{q:'Hitta orden. Klicka på första och sista bokstaven.',onFind:w=>sayW(w,{nosv:true}).catch(()=>{})});
+ img('sc16-long-hopscotch');await say('o16-11');const parts='len-to-ko-ne-suih-ku-tur-bii-ni-moot-to-ri-a-pu-me-kaa-nik-ko-a-li-up-see-ri-op-pi-las'.split('-');ask('Lentokonesuihkuturbiinimoottoriapumekaanikkoaliupseerioppilas');clearA();const hop=addA(el('div','hop'));const sq=parts.map(p=>{const e=el('span','',p);e.style.minWidth='54px';e.style.fontSize='20px';hop.append(e);return e});
+ const pr=say('o16-12');for(const e of sq){e.classList.add('lit');sfx('cartoon-boing',.25);await sleep(260)}await pr;await sayAll(['p16a-49','p16a-50']);await funFact('p16f-03')};
+/* =================== KAPITEL 17 =================== */
+const P17={};
+const WHOP=[['q17-00','Orava'],['o17-00','Opettaja'],['p17a-08','Siili'],['q17-02','Orava'],['p17a-04','Siili'],['o17-01','Opettaja']];
+P17[0]=async()=>{img('sc17-drawn-watch');musicStart('home');{const c=wallClock(3,0,{x:68.3,y:57.4,w:5.6});c.style.opacity=.92;c.style.transform='rotate(-8deg)'}await sayAll(['p17a-00','p17v-00','p17a-01']);
+ await say('p16a-54');for(const [w,sv,o] of [['jo','redan',['snart','nu']],['kohta','snart',['redan','aldrig']]]){await choose(shuffle([{t:sv,ok:1},...o.map(t=>({t}))]),{q:`Vad tror du ${fiw(w)} betyder?`,quiet:1,after:async ok=>sfx(ok?'right':'quick-positive',.6)})}
+ img('sc17-school-late');ask('');clearA();await sayAll(['p17a-02','q17-00','q17-01','p17a-03']);
+ img('sc17-siili-phone');await sayAll(['q17-02','p17a-04','p17v-01']);
+ img('sc17-library');await sayAll(['p17a-05','o17-01','o17-00','p17a-06','p17v-02']);
+ img('sc17-cinema');await sayAll(['p17a-07','p17a-08','q17-14','q17-03','p17a-09','p17a-10','p17v-06']);
+ const who=runFirst?[WHOP[0],WHOP[1],WHOP[2]]:shuffle(WHOP).slice(0,3);
+ for(const [id,n] of who){ask('Vem sa det? Lyssna.');clearA();await say(id,{nosv:true,fi:'…'});await choose(['Siili','Orava','Opettaja'].map(t=>({t,ok:t===n})),{q:`”${LN[id][1]}” – vem sa det?`,fi:1})}
+ await choose(shuffle([{t:'Kom nu!',ok:1},{t:'Kom i morgon!'},{t:'Kom snart!'}]),{q:`${fiw('Tule jo!')} betyder …`});await choose(shuffle([{t:'Jag kommer snart!',ok:1},{t:'Jag är redan här!'},{t:'Jag kommer nu!'}]),{q:`${fiw('Tulen kohta!')} betyder …`});
+ for(const [a,sv] of [['jo','redan'],['kohta','snart'],['kello','klocka']]){const ok=await typeIt([a],{q:`Skriv på finska: <b>${sv}</b>`,hintWord:a});ok?hit(a):miss(a)}
+ clearA();ask('');await funFact('p17f-00')};
+const WALL={x:48,y:10,w:21};
+P17[1]=async()=>{img('sc17-living-wall');let wc=wallClock(4,30,WALL);await sayAll(['p17a-11','p17a-12','p17a-13','p17a-14']);
+ await say('p17a-15');
+ const set1=runFirst?[[9,0],[3,0],[7,0]]:shuffle([[1,0],[2,0],[4,0],[5,0],[6,0],[8,0],[10,0],[11,0],[12,0]]).slice(0,3);
+ $('#over').innerHTML='';for(const [h,m] of set1){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short);$('#over').innerHTML='';wallClock(h,m,WALL)}
+ img('sc17-half-cake');ask(`${fiw('puoli kahdeksan')} = halv åtta`);clearA();await sayAll(['p17a-17','p17a-18','p17a-20','p17a-19','p17v-03']);img('sc17-living-wall');wc=wallClock(7,30,WALL);await say('o17-02');
+ const set2=runFirst?[[7,30],[2,30],[11,30]]:shuffle([[1,30],[3,30],[4,30],[5,30],[6,30],[8,30],[9,30],[10,30],[12,30]]).slice(0,3);
+ $('#over').innerHTML='';for(const [h,m] of set2){const t=timeOf(h,m);ask('Lyssna.');clearA();await say(t.id,{nosv:true});const ok=await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`,replay:t.id});ok?hit(t.short):miss(t.short);$('#over').innerHTML='';wallClock(h,m,WALL)}
+ $('#over').innerHTML='';
+ const rd=runFirst?[[8,0],[6,30],[12,0],[3,30]]:shuffle([[1,0],[4,0],[9,0],[10,0],[11,0],[1,30],[5,30],[9,30],[10,30]]).slice(0,4);
+ for(const [h,m] of rd){const t=timeOf(h,m);const c=clockSVG(h,m);const ok=await typeIt(readAns(h,m),{q:`${fiw('Paljonko kello on?')} Skriv tiden på finska.`,clock:c,hintWord:t.short,ph:'kello on …',onWrong:(n,hl)=>{hl.innerHTML=n===1?(m===30?'Det är halv. Börja med <b>puoli</b> och nästa timme.':'Hel timme. Skriv bara timmen, till exempel <b>kello on kaksi</b>.'):`Svar: <span class="slots">${t.fi}</span>`}});ok?hit(t.short):miss(t.short);await say(t.id)}
+ ask(`60 ${fiw('minuuttia')} = 1 ${fiw('tunti')}`);clearA();await say('p17a-16');await say('p17a-61');await say('p17v-07');
+ for(const [a,q] of [['Paljonko kello on?','Hur mycket är klockan?'],['tunti','timme'],['minuutti','minut']]){const ok=await typeIt([a],{q:`Skriv på finska: <b>${q}</b>`,hintWord:a.split(' ')[0]});ok?hit(a):miss(a)}
+ for(const [h,m] of shuffle([[2,30],[9,0],[5,30],[1,0]]).slice(0,3)){$('#over').innerHTML='';wallClock(h,m,WALL);await aloud(timeOf(h,m).id,{q:'Säg tiden efter Siili. Högt!'})}
+ clearA();ask('');await funFact('p17f-04')};
+const DAY=[['wake',7,0,'p17a-21'],['dress',7,30,'p17a-22'],['breakfast',8,0,'p17a-23'],['lunch',12,0,'p17a-24'],['homework',3,30,'p17a-25'],['training',4,30,'p17a-26'],['dinner',6,0,'p17a-27'],['sleep',9,0,'p17a-28']];
+P17[2]=async()=>{musicStart('home');for(const [n,h,m,id] of DAY){img('sc17-day-'+n);clearA();ask('');wallClock(h,m,{x:83,y:4,w:14});await say(id)}await say('p17a-29');img('sc17-day-wake');
+ await orderIt(DAY.map(([n,h,m])=>({img:'img/sc17-day-'+n+'.webp'})),{q:'Lägg Siilis dag i ordning. Klicka från morgon till kväll.'});
+ const st3=runFirst?[DAY[1],DAY[4],DAY[6]]:shuffle(DAY).slice(0,3);for(const [n,h,m,id] of st3){img('sc17-day-'+n);const ok=await setClock(h,m,{q:'Ställ klockan till bilden. Vad gör Siili och när?',replay:id});const t=timeOf(h,m);ok?hit(t.short):miss(t.short);await say(t.id)}
+ const ty=runFirst?[DAY[0],DAY[2],DAY[5],DAY[7]]:shuffle(DAY).slice(0,4);for(const [n,h,m,id] of ty){img('sc17-day-'+n);const t=timeOf(h,m);const ok=await typeIt(readAns(h,m),{q:'Paljonko kello on? Skriv tiden.',clock:clockSVG(h,m),hintWord:t.short,ph:'kello on …',onWrong:(k,hl)=>{hl.innerHTML=k===1?(m===30?'Halv: <b>puoli</b> + nästa timme.':'Hel timme: <b>kello on</b> + timmen.'):`Svar: <span class="slots">${t.fi}</span>`}});ok?hit(t.short):miss(t.short);await say(t.id)}
+ clearA();ask('')};
+const SIGNS={koulu:{x:56.4,y:25.8,w:7.4,r:-2},kirjasto:{x:67.2,y:84.2,w:4.6,r:0},uimahalli:{x:16.7,y:77.8,w:9,r:-3},elokuvateatteri:{x:10.3,y:39.4,w:8,r:-4}};
+function signEl(w){const s=SIGNS[w];const e=el('div','sign');e.style.left=(s.x-s.w/2)+'%';e.style.top=(s.y-3.5)+'%';e.style.width=s.w+'%';e.style.height='7%';e.style.transform=`rotate(${s.r}deg)`;e.style.fontSize=`clamp(8px,${w.length>9?0.75:1.15}vw,${w.length>9?12:18}px)`;$('#over').append(e);return e}
+const PLACE={'o17-03':'kirjasto','o17-04':'elokuvateatteri','o17-05':'uimahalli','o17-06':'koulu'};
+P17[3]=async()=>{img('sc17-town-map');const S={};for(const w in SIGNS)S[w]=signEl(w);await say('p17a-60');
+ for(const [w,id] of [['koulu','p17a-30'],['kirjasto','p17a-41'],['uimahalli','p17a-42'],['elokuvateatteri','p17a-43']]){S[w].classList.add('need');await say(id);S[w].classList.remove('need')}
+ await sayAll(['p17a-62','p17a-63','p17a-64']);
+ for(const [w,syl,id] of [['elokuvateatteri','e-lo-ku-va-te-at-te-ri','p17a-65'],['kirjasto','kir-jas-to','p17a-66'],['uimahalli','ui-ma-hal-li','p17a-67']]){await cutWord(w,{syl,pic:false});await say(id,{nosv:true})}
+ const order=runFirst?['koulu','kirjasto','uimahalli','elokuvateatteri']:shuffle(Object.keys(SIGNS));
+ for(const w of order){S[w].classList.add('need');const sv={koulu:'skola',kirjasto:'bibliotek',uimahalli:'simhall',elokuvateatteri:'bio'}[w];const SY={koulu:'kou-lu',kirjasto:'kir-jas-to',uimahalli:'ui-ma-hal-li',elokuvateatteri:'e-lo-ku-va-te-at-te-ri'};const ok=await typeIt([w],{q:`Skriv på den gula skylten: <b>${sv}</b>`,onWrong:(t,hl)=>{hl.innerHTML=(t===1&&w==='kirjasto'?'Tänk på <b>kirja</b>! ':'')+hintSlots(SY[w],Math.min(3,t))}});
+  S[w].classList.remove('need');S[w].textContent=w[0].toUpperCase()+w.slice(1);sfx('writing-on-paper',.6);ok?hit(w):miss(w)}
+ const rid=runFirst?['o17-03','o17-04']:shuffle(Object.keys(PLACE)).slice(0,2);
+ for(const id of rid){ask('Lyssna på opettaja.');clearA();await say(id);const w=PLACE[id];const ok=await typeIt([w],{q:'Vilken plats är det? Skriv den på finska.',replay:id,hintWord:{koulu:'kou-lu',kirjasto:'kir-jas-to',uimahalli:'ui-ma-hal-li',elokuvateatteri:'e-lo-ku-va-te-at-te-ri'}[w]});ok?hit(w):miss(w)}
+ clearA();ask('');await funFact('p17f-01');await funFact('p17f-02')};
+function nkj(){const k=rnd(['nyt','kohta','jo']);const E=rnd([[7,30],[8,0],[3,0],[6,30],[9,0]]);const [eh,em]=E;let ch=eh,cm=em;if(k==='kohta'){if(em===30){cm=0}else{ch=eh===1?12:eh-1;cm=30}}if(k==='jo'){if(em===30){ch=eh%12+1;cm=0}else{cm=30}}
+ const ev=rnd(k==='jo'?[['','Kirjasto on ___ kiinni.','Biblioteket stänger'],['','Uimahalli on ___ kiinni.','Simhallen stänger']]:[['Kirjasto menee ___ kiinni.','','Biblioteket stänger'],['Elokuva alkaa ___.','','Filmen börjar'],['Uimahalli menee ___ kiinni.','','Simhallen stänger']]);
+ return{k,eh,em,ch,cm,s:k==='jo'?ev[1]:ev[0],verb:ev[2]}}
+const SV7=[['p17a-48','Biblioteket är redan stängt.','Kirjasto on jo kiinni'],['p17a-49','Simhallen är öppen nu.','Uimahalli on nyt auki'],['p17a-46','Klockan är snart halv nio.','Kello on kohta puoli yhdeksän'],['p17a-47','En timme är en lång tid.','Tunti on pitkä aika'],['p17a-69','En minut är en kort tid.','Minuutti on lyhyt aika'],['p17a-45','Jag är redan här.','Minä olen jo täällä']];
+P17[4]=async()=>{img('sc17-library');ask(`${fiw('nyt')} = nu · ${fiw('kohta')} = snart · ${fiw('jo')} = redan`);clearA();await sayAll(['p17a-37','p17a-38','p17a-39','p17a-44','p17a-45','p17a-50','p17a-51']);
+ for(let i=0;i<5;i++){const x=nkj();const evT=timeOf(x.eh,x.em).sv;ask('');clearA();const c=clockSVG(x.ch,x.cm);const row=addA(el('div','row'));row.append(c);const box=el('div','row');box.style.flex='1';row.append(box);
+  await choose(['nyt','kohta','jo'].map(t=>({t,ok:t===x.k})),{box,fi:1,q:`${x.verb} <b>${evT}</b>. Titta på klockan.<br>${fiw(x.s.replace('___','…'))}`});await sleep(400)}
+ musicStart('theme');await say('p17a-68');img('sc17-cinema');
+ const rds=[];for(let i=0;i<5;i++){const h=1+Math.floor(Math.random()*12),m=rnd([0,30]);const t=timeOf(h,m);const dec=new Set();while(dec.size<3){const hh=1+Math.floor(Math.random()*12),mm=rnd([0,30]);const s=timeOf(hh,mm).short;if(s!==t.short)dec.add(s)}
+  rds.push({seq:[t.short],decoy:[...dec],join:false,show:()=>{const c=clockSVG(h,m);c.style.width='clamp(90px,12vw,140px)';return c},after:()=>say(t.id,{nosv:true})})}
+ await catchGame(rds,{q:'Fånga klockslaget som klockan visar!',speed:-.01});stopMusic();
+ for(const [w,sv,o] of shuffle([['nyt','nu',['snart','redan']],['kohta','snart',['nu','redan']],['jo','redan',['nu','snart']]]))await choose(shuffle([{t:sv,ok:1},...o.map(t=>({t}))]),{q:`${fiw(w)} betyder …`});
+ const tr=runFirst?SV7.slice(0,4):shuffle(SV7).slice(0,4);
+ for(const [id,sv,fi] of tr){const ok=await typeIt([fi],{q:`Skriv på finska: <b>${sv}</b>`,hintWord:fi,onWrong:(t,hl)=>{const ws=fi.split(' ');hl.innerHTML=t===1?'Orden: '+shuffle(ws).map(w=>`<b>${w.toLowerCase()}</b>`).join(' · '):t===2?'Börjar med: <b>'+ws.slice(0,2).join(' ')+'</b> …':`Skriv av: <span class="slots">${fi}</span>`}});ok?hit(fi):miss(fi);await say(id)}
+ clearA();ask('');await funFact('p17f-03')};
+P17[5]=async()=>{img('sc17-phone-call');sfx('bell-hit',.4);await say('q17-04');
+ await choose(shuffle([{t:'Minä olen jo täällä.',ok:1},{t:'Kello on kolme.'},{t:'Tunti on pitkä aika.'}]),{q:`Orava frågar: ${fiw('Missä sinä olet nyt?')} Vad svarar du?`,fi:1});await say('p17a-45');
+ await say('q17-05');const c1=clockSVG(4,30);ask('');clearA();
+ await choose(shuffle([{t:'Kello on puoli viisi.',ok:1},{t:'Kello on puoli neljä.'},{t:'Kello on viisi.'}]),{q:`${fiw('Paljonko kello on?')} Klockan är halv fem.`,fi:1});await say('h17-05');
+ await build(['Kello','on','puoli','neljä'],{q:`${fiw('Paljonko kello on?')} Bygg svaret: halv fyra.`,extra:['viisi','jo']});await say('h17-04');
+ await say('q17-06');await build(['Elokuva','alkaa','kello','kolme'],{q:`${fiw('Milloin elokuva alkaa?')} Bygg svaret: klockan tre.`,extra:['puoli','kohta']});
+ await say('q17-12');{const ok=await typeIt(['minuutti'],{q:`${fiw('Odota minuutti!')} Vänta en … Skriv ordet för <b>minut</b>.`,hintWord:'minuutti'});ok?hit('minuutti'):miss('minuutti')}
+ await say('q17-13');{const ok=await typeIt(['tunti'],{q:`${fiw('Minä odotin tunnin!')} Skriv ordet för <b>timme</b>.`,hintWord:'tunti'});ok?hit('tunti'):miss('tunti')}
+ {const ok=await typeIt(['kello kolme','kello on kolme','elokuva alkaa kello kolme','kolme'],{q:`${fiw('Milloin elokuva alkaa?')} Skriv: klockan tre.`,clock:clockSVG(3,0),hintWord:'kello kolme'});ok?hit('kello kolme'):miss('kello kolme')}
+ img('sc17-joke-tired');clearA();ask('');musicStart('search');await sayAll(['q17-07','q17-08','p17a-52','q17-09','p17a-53','p17v-04','p17a-54','p17v-05'])};
+P17[6]=async()=>{img('sc17-living-wall');wallClock(6,30,WALL);ask('Bokens hemuppgifter, sidan 86.');
+ const hs=shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,8);const pl=hs.map((h,i)=>{const m=i<5?30:0;const t=timeOf(h,m);return[t.sv,t.short]});
+ await pairs(pl.slice(0,4),{q:'Para ihop svenska och finska klockslag.'});await pairs(pl.slice(4),{q:'Fyra till!'});
+ await say('p17a-55');await crossword([['paljonko','hur mycket'],['jo','redan'],['kohta','snart'],['kirjasto','bibliotek'],['uimahalli','simhall'],['elokuvateatteri','bio'],['puoli','halv'],['tunti','timme'],['minuutti','minut']],{q:'Ristikko! Skriv orden i rutorna.'})};
+P17[7]=async()=>{img('sc17-living-wall');SCORE={n:0,ok:0};
+ await reviewMissed(Object.fromEntries(['jo','kohta','kello','tunti','minuutti','kirjasto','uimahalli','elokuvateatteri','koulu'].map(w=>[w,async()=>{const sv={jo:'redan',kohta:'snart',kello:'klocka',tunti:'timme',minuutti:'minut',kirjasto:'bibliotek',uimahalli:'simhall',elokuvateatteri:'bio',koulu:'skola'}[w];const ok=await typeIt([w],{q:`Ett ord till: skriv <b>${sv}</b> på finska.`,hintWord:w});ok?hit(w):miss(w)}])));
+ clearA();await say('p17a-56');atmo('');
+ for(const [h,m] of shuffle([[2,0],[6,30],[10,0],[3,30],[11,30]]).slice(0,3)){const ok=await typeIt(readAns(h,m),{q:'Paljonko kello on? Skriv tiden.',clock:clockSVG(h,m),test:1});mark(ok)}
+ for(const [a,sv] of shuffle([['paljonko','hur mycket'],['jo','redan'],['kohta','snart'],['kirjasto','bibliotek'],['uimahalli','simhall'],['elokuvateatteri','bio'],['puoli','halv'],['tunti','timme'],['minuutti','minut']])){const ok=await typeIt([a],{q:`Skriv på finska: <b>${sv}</b>`,test:1});mark(ok);ok?hit(a):miss(a)}
+ for(const [h,m] of shuffle([[5,0],[8,30],[1,30],[12,0]]).slice(0,2)){const t=timeOf(h,m);mark(await setClock(h,m,{q:`Ställ klockan: ${fiw(t.fi)}`}))}
+ const p2=shuffle([[9,30],[4,0],[2,30],[7,0]]).slice(0,2).map(([h,m])=>{const t=timeOf(h,m);return[t.sv,t.short]});mark(!(await pairs(p2,{q:'Para ihop.'})));
+ ask('Två uppgifter från kapitel 16.');for(const w of shuffle(CORE).slice(0,2)){const ok=await typeIt([w],{pic:wPic(w),q:'Kapitel 16: skriv ordet till bilden.',test:1});mark(ok)}
+ await showScore();img('sc17-goodnight');await say('p17a-57');await say('p17a-58');await sticker(17);await say('p17a-59')};
+P17[8]=async()=>{img('story17-1');await story(17,'../story/music-15.mp3')};
+P17[9]=async()=>{img('sc17-joke-rings');await sayAll(['q17-10','q17-11'])};
+/* =================== parts list =================== */
+const PARTS={16:[
+ {n:'Koulu alkaa',d:'Första skoldagen',f:P16[0]},{n:'Mitä repussa on?',d:'Ryggsäcken och minnesleken',f:P16[1]},{n:'Ta-vu-ta',d:'Klipp orden i stavelser',f:P16[2]},
+ {n:'Välitunti',d:'Hage och fånga stavelser',f:P16[3]},{n:'Puhu ja kirjoita',d:'Orava läser med nöt i munnen',f:P16[4]},{n:'Opi nämä',d:'Ordens andra form',f:P16[5]},
+ {n:'Arvaa',d:'Ugglans gåtor',f:P16[6]},{n:'Koe',d:'Provet och klistermärket',f:P16[7]},{n:'Saga: Vanha koulukirja',d:'Bara lyssna',f:P16[8],story:1},{n:'Lisää',d:'Ordjakt och finskans längsta ord',f:P16[9],extra:1}],
+17:[
+ {n:'Tule jo!',d:'Siilis ritade klocka',f:P17[0]},{n:'Paljonko kello on?',d:'Hel och halv timme',f:P17[1]},{n:'Siilin päivä',d:'Siilis dag i ordning',f:P17[2]},
+ {n:'Minne minä menen?',d:'Kartan och skyltarna',f:P17[3]},{n:'Nyt, kohta, jo',d:'Nu, snart, redan',f:P17[4]},{n:'Puhu',d:'Orava ringer',f:P17[5]},
+ {n:'Kotona',d:'Hemuppgifterna och korsordet',f:P17[6]},{n:'Koe',d:'Provet och klistermärket',f:P17[7]},{n:'Saga: Kuka pysäytti kellon?',d:'Bara lyssna',f:P17[8],story:1},{n:'Lisää',d:'Oravas andra vits',f:P17[9],extra:1}]};
+/* =================== start =================== */
+document.addEventListener('pointerdown',()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();if(AC&&!buf.right)for(const n in SFX)loadSfx(n,SFX[n])},{passive:true});
+if(AUTO){window.__run=async(ch,i,w,runs)=>{CH=ch;AUTOW=w||0;autoN=0;LOG.t=0;LOG.lines=[];LOG.acts={};LOG.err=null;st['runs'+ch]=runs||0;st['done'+ch]=st['done'+ch].filter(x=>x!==i);await runPart(i);return JSON.parse(JSON.stringify(LOG))}}
+showMenu();
+</script>
+</body>
+</html>
