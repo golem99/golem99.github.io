@@ -205,7 +205,7 @@ function religionNote(){
 }
 function musikNote(){
   const s=load("musik.v1"); if(!s||!s.done) return "";
-  const n=Object.keys(s.done).length; return n?`${n} av 4 lektioner`:"";
+  const n=Object.keys(s.done).filter(k=>k==="1"||/^k\d+$/.test(k)).length; return n?`${n} av 20 lektioner`:"";
 }
 function omgNote(){
   const s=load("omg.v1"); if(!s||!s.scenes) return "";
