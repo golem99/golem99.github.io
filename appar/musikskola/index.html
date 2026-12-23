@@ -176,6 +176,16 @@ body.glade{background-image:none}
 #sheet .n path.tie{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #sheet text.tri{font-family:"Baloo 2",sans-serif;font-weight:800;fill:currentColor;text-anchor:middle}
 #bar.opts{flex-wrap:wrap}
+#bar{flex-wrap:wrap}
+#skip{flex:none;font-weight:800;font-size:.95rem;color:var(--soft);padding:.45em .9em;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);white-space:nowrap}
+#pad{position:relative;z-index:2;flex:none;width:min(150px,30vh);height:min(150px,30vh)}
+#pad.wait{opacity:.45}
+#play.stub #kb{display:none}
+#play.stub #task{justify-content:flex-start;padding-top:2vh}
+#lvl{display:inline-block;width:220px;height:14px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--ink);overflow:hidden}
+#lvl i{display:block;height:100%;width:0;background:var(--green);transition:width .08s}
+#sheet .n.bad{color:var(--red)}
+#sheet .n.bad text{visibility:visible}
 #sheet .n.cur .hl{fill:#bfe6c9;animation:pulse 1s infinite}
 #sheet .n.lit .hl{fill:#ffd76a}
 #sheet .n.cur,#sheet .n.lit{color:#24211d}
@@ -249,6 +259,7 @@ body.glade{background-image:none}
   <div class="top">
     <button class="ic" id="back" aria-label="Tillbaka">←</button>
     <h2 id="ltitle"></h2>
+    <button id="skip">Hoppa över ›</button>
     <button class="ic" id="snd" aria-label="Ljud av eller på">♪</button>
   </div>
   <div id="dots"></div>
@@ -334,7 +345,6 @@ const LESSONS=[
  {t:"timed",v:"m3-14",text:"Steg två: lite fortare.",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:80},
  {t:"timed",v:"m3-15",text:"Steg tre: nästan lika fort som i La Seine!",seq:"D4:0.5 E4:0.5 F4:0.5 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:0.5 D4:2",bpm:92},
  {t:"taste",v:"m3-16",text:"Smakbit ur La Seine! Lyssna efter ta och ti-ti.",allow:DA},
- {t:"mic",v:"m3-17",self:true,clicks:true,bpm:80,text:"Gå till pianot. Jag knackar takten härifrån. Spela trappan i ti-ti, upp och ner, precis på mina knack. Tryck på knappen när du har spelat."},
  {t:"say",v:"m3-18",text:"Takten sitter i kroppen nu. Nästa gång lär vi oss att vänta. Det är svårare än man tror! Knack, knack!"}
 ]},
 {id:4,title:"Paus, uppslag och kort-lång",sub:"Låtens rytmiska knep",names:["D","E","F","G","A"],fmap:FD,steps:[
@@ -632,6 +642,22 @@ const LESSONS=[
  {t:"say",text:"Två händer, två rader noter! Nu är du redo att ge Håll till godo en riktig bas. Knack, knack!"}
 ]}
 ];
+/* En egen liten melodi i varje lektion, byggd av det lektionen handlar om (och det nästa låt behöver) */
+const MEL={
+ 4:{n:"Smygkatten",x:"Den har allt från i dag: uppslag, kort-lång och en ti-tiki.",q:"R:0.5 A4:0.5 F4 D4:0.5 F4:1.5 R:0.5 G4:0.5 E4 D4:2 D4:0.5 E4:0.25 F4:0.25 G4 A4:0.5 F4:1.5 G4:0.5 E4:1.5 D4:2",b:66,u:true},
+ 5:{n:"Trampolinen",x:"Lyssna hur Ciss och B studsar hem.",q:"A4 A#4 A4:2 D5 C#5 D5:2 E5 D5 C#5 D5 A4 A#4 A4:2 D5 C#5 D5:2",b:80},
+ 6:{n:"Björnen vaknar",x:"Bara vänsterhanden, och jämna ti-ti.",q:TI4("D3")+" "+TI4("C3")+" A#2 A2 G2:2 "+TI4("A2")+" "+TI4("C3")+" D3:2",b:76},
+ 7:{n:"Björnens promenad",x:"Vänsterhanden byter ton varje takt, och på slutet kommer ton och paus.",q:TI4("D3")+" "+TI4("G2")+" "+TI4("C3")+" "+TI4("A2")+" A#2 R A2 R D3:2",b:80},
+ 8:{n:"Ugglan och musen",x:"Musen frågar med högerhanden, ugglan svarar med vänsterhanden.",q:"D4:1:1 E4:1:2 F4:2:3 D3:1:1 C3:1:2 D3:2:1 A4:1:5 G4:1:4 F4:2:3 A2:1:4 C3:1:2 D3:2:1 F4:1:3 E4:1:2 D4:2:1 D3:2:1",b:80},
+ 9:{n:"Två vänner",x:"Vänsterhanden håller en lång ton medan högerhanden går vidare.",q:"D3+D4 E4 D3+F4:2 A2+E4 F4 A2+G4:2 A#2+F4 G4 A2+A4 G4 D3+F4 E4 D3+D4:2",b:60},
+ 11:{n:"Fåglar på en ledning",x:"Många likadana toner, och sedan en trappa. Precis som i låten som väntar!",q:"F4:0.5 F4:0.5 F4:0.5 F4:0.5 G4 A4 F4:2 A4:0.5 A4:0.5 A4:0.5 A4:0.5 G4 F4 E4:2 F4 E4 D4:2",b:76},
+ 12:{n:"Tre skyltar",x:"Alla tre ledtonerna är med, och några grannar.",q:"C4 C4 G4:2 G4 A4 G4:2 F4 G4 C4 D4 C4:2 F3:2 G4 F4 D4 D4 C4:2",b:80},
+ 13:{n:"Grodan hoppar",x:"Hör du stegen och hoppen?",q:"C4 E4 D4 F4 E4 G4 E4:2 G4 E4 F4 D4 E4 C4 C4:2",b:84},
+ 14:{n:"Gungan",x:"De långa tonerna kommer lite för tidigt. Det är så den nya låten gungar!",q:"E4 E4 D4 C4:0.5 G4:1.5 F4 D4 C4 E4 E4 D4 C4:0.5 F4:1.5 E4 C4:2",b:76,c:4},
+ 17:{n:"Källartrappan",x:"Långa basnoter, de som du snart ska använda på riktigt.",q:"C3:4 A2:4 F2:4 E2:2 F2:2 C3:4",b:100,c:4,range:[40,57],fmap:FE,names:["C","A","F","E"]},
+ 19:{n:"Kattens dag",x:"Korta toner när katten smyger, långa när den somnar.",q:"C4:0.5 R:0.5 E4:0.5 R:0.5 D4:0.5 R:0.5 F4:0.5 R:0.5 G4 F4 E4 D4 C4:4",b:84,c:4}};
+LESSONS.forEach(l=>{const m=MEL[l.id];if(!m)return;const o={range:m.range,fmap:m.fmap,names:m.names,bpm:m.b,count:m.c,upbeat:m.u};Object.keys(o).forEach(k=>o[k]===undefined&&delete o[k]);
+ l.steps.splice(l.steps.length-1,0,{t:"say",v:`mel${l.id}-1`,text:`Dags för en liten melodi! Den heter ${m.n}. ${m.x}`,demo:m.q,...o},{t:"follow",v:`mel${l.id}-2`,text:`Lär dig ${m.n} i lugn och ro. Tangenterna lyser.`,seq:m.q,...o},{t:"timed",v:`mel${l.id}-3`,text:`Nu spelar du ${m.n} på pianot, i takt!`,seq:m.q,...o})});
 LESSONS.forEach(l=>{l.key=l.id===1?1:"k"+l.id;/* id för kommande röstfiler: m6-01 … */l.steps.forEach((s,i)=>{if(!s.v)s.v=`m${l.id}-${String(i+1).padStart(2,"0")}`})});
 /* Läxlappar: en enkel sak att göra vid det riktiga pianot efter varje lektion */
 const HW={k2:"Spela trappan i D-läget upp och ner tre gånger, med rätt fingrar. Spela sedan Dansen i D för någon hemma.",
@@ -693,10 +719,10 @@ let L=null,si=0;
 /* ---------- Ljud ---------- */
 let ac,master;
 function audio(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=S.snd?.5:0;master.connect(ac.destination)}if(ac.state==="suspended")ac.resume();return ac}
-function tone(m,len=1.4){const a=audio(),f=440*Math.pow(2,(m-69)/12),t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(master);
+function tone(m,len=1.4){snap();const a=audio(),f=440*Math.pow(2,(m-69)/12),t=a.currentTime,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+len);g.connect(master);
  [[1,"triangle",1],[2,"sine",.28],[3,"sine",.1]].forEach(([k,ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;o.frequency.value=f*k;og.gain.value=v;o.connect(og);og.connect(g);o.start(t);o.stop(t+len+.05)})}
-function knock(hi){const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(hi?1150:820,t);o.frequency.exponentialRampToValueAtTime(hi?700:480,t+.05);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=hi?1400:900;f.Q.value=3;o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
-function buzz(){const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=150;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2)}
+function knock(hi){snap();const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(hi?1150:820,t);o.frequency.exponentialRampToValueAtTime(hi?700:480,t+.05);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);const f=a.createBiquadFilter();f.type="bandpass";f.frequency.value=hi?1400:900;f.Q.value=3;o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
+function buzz(){snap();const a=audio(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=150;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(master);o.start(t);o.stop(t+.2)}
 let vo=null;
 function voice(id){return new Promise(r=>{if(vo){vo.pause();vo=null}if(!VOICE.has(id)||!S.snd)return r(false);vo=new Audio("voice/"+id+".mp3");vo.onended=()=>r(true);vo.onerror=()=>r(false);vo.play().catch(()=>r(false))})}
 
@@ -787,11 +813,12 @@ const SF=(()=>{const box=$("#sheet"),LET=[0,0,1,1,2,3,3,4,4,5,6,6],BL=[30,18];le
  function vis(on){box.classList.toggle("on",on);$("#play").classList.toggle("sheet",on)}
  function set(parts,o={}){free=false;sigB=!!o.sig;data=layout(parts,o);data.st=new Map();vis(true);box.classList.toggle("grand",data.staves.length>1);draw()}
  function blank(){sigB=false;data={ev:[],staves:LO<57?[0,1]:[0],st:new Map()};free=true;vis(true);box.classList.toggle("grand",LO<57);draw()}
- const mark=(k,c)=>{if(!data)return;c?data.st.set(k,c):data.st.delete(k);pick(k).forEach(e=>{e.classList.remove("cur","done");if(c)e.classList.add(c)})};
+ const mark=(k,c)=>{if(!data)return;c?data.st.set(k,c):data.st.delete(k);pick(k).forEach(e=>{e.classList.remove("cur","done","bad");if(c)e.classList.add(c)})};
  addEventListener("resize",()=>{if(box.classList.contains("on"))draw()});
  return{set,blank,quiet(on){box.classList.toggle("quiet",on)},hide(){data=null;free=false;vis(false)},
-  reset(){if(data&&!free){data.st.clear();box.querySelectorAll(".n").forEach(e=>e.classList.remove("cur","done","lit"));scroll(pick(0)[0])}},
+  reset(){if(data&&!free){data.st.clear();box.querySelectorAll(".n").forEach(e=>e.classList.remove("cur","done","lit","bad"));scroll(pick(0)[0])}},
   cur(k){if(!data)return;[...data.st].forEach(([i,c])=>{if(c==="cur")mark(i,null)});if(k>=0){mark(k,"cur");scroll(pick(k)[0])}},
+  bad(k){mark(k,"bad")},
   done(k){mark(k,"done");scroll(pick(k)[0])},
   lit(i,v,ms){const a=pick(i,v);a.forEach(e=>e.classList.add("lit"));if(v===0)scroll(a[0]);setTimeout(()=>a.forEach(e=>e.classList.remove("lit")),ms)},
   press(m){if(!free)return;const l=layout([[{m,d:1}]]);data.ev=l.ev;if(data.staves.length<2)data.ev.forEach(e=>e.s=0);data.st=new Map([[0,"done"]]);draw()}}
@@ -818,7 +845,7 @@ function homework(list,sg){let last=null,lt="";CHAPTERS.forEach(ch=>{ch.ls.forEa
  if(last==null||!HW[last])return;S.hw=S.hw||{};const ok=!!S.hw[last],d=document.createElement("div");d.className="hw"+(ok?" ok":"");
  d.innerHTML=`<b>Läxa efter ${esc(lt)}</b><p>${esc(HW[last])}</p>`+(ok?`<span class="stamp">Gjord! Bra övat ✓</span>`:`<button class="btn">Jag har gjort läxan!</button>`);
  if(!ok)d.querySelector("button").onclick=()=>{S.hw[last]=Date.now();save();tone(74,.8);setTimeout(()=>tone(81,1),150);home()};list.appendChild(d)}
-function home(){tk++;if(vinDone)vinDone();onKey=null;stopMic();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
+function home(){tk++;if(vinDone)vinDone();onKey=null;micOff();if(vo){vo.pause();vo=null}const list=$("#list");list.innerHTML="";
  let open=true;const sg=seine();homework(list,sg);
  CHAPTERS.forEach(ch=>{const h=document.createElement("div");h.className="chap";h.textContent=ch.title;list.appendChild(h);
   ch.ls.forEach(id=>{const l=LESSONS.find(x=>x.id===id),done=!!S.done[l.key];card(list,{num:l.id,title:l.title,sub:l.sub,done,lock:!open&&!S.unlock,go:()=>openLesson(l)});open=done});
@@ -844,23 +871,23 @@ function tasteSteps(s,l){const sg=seine();if(!sg)return[];const src=s.part==="le
  if(!best)return[];const beat=60000/((sg.bpm||90)*.75),fm=s.fmap||l.fmap,run=best.map(n=>({m:n.m,d:n.d}));
  if(s.read)return[{t:"say",v:s.v,text:s.text,notes:run,beat,bar:s.bar},{t:"sfollow",late:true,text:"Nu läser du biten från noterna. Ljuset kommer bara om du fastnar.",notes:run,fmap:fm,names:s.names,bar:s.bar}];
  return[{t:"say",v:s.v,text:s.text,notes:run,beat},{t:"sfollow",v:"s-t1",text:"Spela smakbiten. Tangenterna lyser.",notes:run,fmap:fm},{t:"secho",v:"s-t2",text:"Och nu utan ljus. Jag spelar först, sedan du.",notes:run,beat,fmap:fm}]}
-function expand(l){const out=[];l.steps.forEach(s=>{if(s.t==="taste")out.push(...tasteSteps(s,l));else out.push(s)});return out}
+function expand(l){const out=[];l.steps.forEach(s=>{if(s.t==="taste")out.push(...tasteSteps(s,l));else{if((s.t==="timed"||s.t==="rhythm")&&!S.screen&&!out.some(x=>x.t==="check"))out.push({t:"check",v:"chk-1",text:"Nu spelar vi på det riktiga pianot! Ställ datorn nära pianot, och svara ja när den frågar om mikrofonen. Hitta D mitt på pianot och spela det tre gånger, lugnt."});out.push(s)}});return out}
 function openLesson(l){audio();L=Object.assign({},l,{steps:expand(l)});si=L.song?((S.songPos||{})[L.id]||0):0;if(si>=L.steps.length)si=0;$("#ltitle").textContent=L.song?L.title:L.id+". "+L.title;const d=$("#dots");d.innerHTML="";L.steps.forEach(()=>d.appendChild(document.createElement("i")));show("play");vignette().then(ok=>{if(ok)run()})}
 let vinDone=null;
 function vignette(){const box=$("#vinbox"),v=$("#vin");const t=++tk;return new Promise(r=>{let fin=false;const end=()=>{if(fin)return;fin=true;v.pause();box.classList.remove("on");v.onended=v.onerror=null;vinDone=null;r(t===tk)};vinDone=end;
   box.classList.add("on");v.muted=!S.snd;v.currentTime=0;v.onended=end;v.onerror=end;v.play().catch(()=>{v.muted=true;v.play().catch(end)})})}
 $("#vinSkip").onclick=()=>{if(vinDone)vinDone()};
 function next(){si++;if(si>=L.steps.length){const K=L.key||L.id;S.done[K]=true;S.plays[K]=(S.plays[K]||0)+1;if(L.song&&S.songPos)delete S.songPos[L.id];save();home()}else run()}
-function run(){const t=++tk,s=L.steps[si];onKey=null;stopMic();hint(-1);bar.innerHTML="";bar.classList.remove("opts");quizPlay=false;status.textContent="";lyric.textContent=s.lyric||"";count.innerHTML="";pad.style.display="none";react.textContent="";
+function run(){const t=++tk,s=L.steps[si];onKey=null;EXP=null;tapFn=null;MIC.cb=null;$("#skip").style.display=s.t==="say"||(s.t==="mic"&&s.self)?"none":"";hint(-1);bar.innerHTML="";bar.classList.remove("opts");quizPlay=false;status.textContent="";lyric.textContent=s.lyric||"";count.innerHTML="";pad.style.display="none";react.textContent="";
  [...$("#dots").children].forEach((d,k)=>d.classList.toggle("on",k<=si));
  const v=$("#tvid"),src="video/ture-"+(si%4+1)+".mp4";if(!v.src.endsWith(src)){v.src=src;v.play().catch(()=>{})}
  const rg=s.range||L.range||[60,76];setRange(rg[0],rg[1]);
  if(L.song){S.songPos=S.songPos||{};S.songPos[L.id]=si;save()}
- dress(s.names||L.names||[],s.fingers,s.fmap||L.fmap);say.textContent=s.text;sheetFor(s);const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
+ dress(s.names||L.names||[],s.fingers,s.fmap||L.fmap);say.textContent=s.text;$("#play").classList.toggle("stub",s.t==="rhythm"||!!s.knock);sheetFor(s);const spoken=voice(s.v);STEP[s.t](s,t,spoken)}
 
 /* Vilka noter steget visar. Rytmsteg på stubben har ingen notrad. */
 function sopt(s){const b=s.bar!==undefined?s.bar:L&&L.bar;return{bar:b||0,at0:s.at0||0,sig:!!s.sig,staff:s.staff}}
-function sheetFor(s){SF.quiet(!!(s.read||s.late));if(s.t==="quiz")return SF.hide();const O=sopt(s);if(s.t==="rhythm"||s.knock)return SF.hide();
+function sheetFor(s){SF.quiet(!!(s.read||s.late));if(s.t==="quiz"||s.t==="check")return SF.hide();const O=sopt(s);if(s.t==="rhythm"||s.knock)return SF.hide();
  if(s.parts)return SF.set(s.parts,O);
  if(s.sheet){const a=s.sheet.map(onsets).flat().filter(n=>n.m!=null).map(n=>Math.round(n.at*100));if(new Set(a).size===s.notes.filter(n=>n.m!=null).length)return SF.set(s.sheet,O)}
  if(s.notes)return SF.set([s.notes],O);
@@ -870,14 +897,14 @@ function sheetFor(s){SF.quiet(!!(s.read||s.late));if(s.t==="quiz")return SF.hide
 const STEP={
  async sfollow(s,t,spoken){const seq=s.notes.filter(n=>n.m!=null);let i=0;const got=new Set();dots(Math.min(seq.length,16));
   const fOf=(n,m)=>(!n.ms&&n.f)||(s.fmap&&s.fmap[m])||"";
-  const left=()=>{const n=seq[i];return(n.ms||[n.m]).filter(m=>!got.has(m))};
+  EXP=()=>seq[i];const left=()=>{const n=seq[i];return(n.ms||[n.m]).filter(m=>!got.has(m))};
   let wt,miss=0;const show=(force)=>{clearTimeout(wt);if(s.late){SF.quiet(!force);if(!force){SF.cur(i);hint(-1,"");wt=setTimeout(()=>{if(t===tk&&i<seq.length)show(true)},window.LATE||6000);return}}if(s.blind&&!force){SF.cur(-1);return hint(-1,"")}SF.cur(i);const n=seq[i],r=left();hint(r,r.map(m=>fOf(n,m)))};show();
   status.textContent=s.late?"Läs noten som blinkar och spela den":s.blind?"Spela låten. Fastnar du visar jag nästa tangent.":(seq.some(n=>n.ms)?"Tryck tangenterna som lyser, en i taget":"Spela tangenten som lyser");
   onKey=m=>{if(i>=seq.length)return;const n=seq[i],ms=n.ms||[n.m];if(!ms.includes(m)){buzz();if(!s.late||++miss>=2)show(true);return}got.add(m);if(left().length){if(!s.blind)show(!!s.late);return}miss=0;got.clear();SF.done(i);i++;dot(Math.round(i/seq.length*count.children.length));
    if(i>=seq.length){clearTimeout(wt);onKey=null;hint(-1,"");praise(t).then(ok=>{if(ok)next()})}else show()}},
  async secho(s,t,spoken){await spoken;const seq=s.notes.filter(n=>n.m!=null);dots(1);let done=false;
   while(!done){if(t!==tk)return;onKey=null;hint(-1,"");SF.reset();status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(s.notes,t,s.beat))return;
-   status.textContent="Din tur!";let i=0,err=0;
+   status.textContent="Din tur!";let i=0,err=0;EXP=()=>seq[i];
    const res=await new Promise(r=>{onKey=m=>{if(i>=seq.length)return;if(m===seq[i].m){SF.done(i);i++;hint(-1,"");if(i>=seq.length){onKey=null;r(true)}else if(err>=2){hint(seq[i].m,seq[i].f||"");SF.cur(i)}}else{err++;buzz();if(err>=2){hint(seq[i].m,seq[i].f||"");SF.cur(i)}if(err>=6)r(false)}};
     const again=button("Lyssna igen",()=>r(null),"ghost");again.dataset.tmp=1});
    bar.querySelectorAll("[data-tmp]").forEach(b=>b.remove());if(t!==tk)return;
@@ -911,68 +938,151 @@ const STEP={
  async echo(s,t,spoken){await spoken;dots(s.phr.length);
   for(let p=0;p<s.phr.length;p++){const all=parse(s.phr[p]),seq=all.filter(n=>n.m!=null);let done=false;SF.set([all],sopt(s));
    while(!done){if(t!==tk)return;onKey=null;hint(-1);SF.reset();status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await playSeq(all,t))return;
-    status.textContent="Din tur!";let i=0,err=0;
+    status.textContent="Din tur!";let i=0,err=0;EXP=()=>seq[i];
     const res=await new Promise(r=>{onKey=m=>{if(i>=seq.length)return;if(m===seq[i].m){SF.done(i);i++;hint(-1);if(i>=seq.length){onKey=null;r(true)}else if(err>=2){hint(seq[i].m);SF.cur(i)}}else{err++;buzz();if(err>=2){hint(seq[i].m);SF.cur(i)}if(err>=5)r(false)}};
      const again=button("Lyssna igen",()=>r(null),"ghost");again.dataset.tmp=1});
     bar.querySelectorAll("[data-tmp]").forEach(b=>b.remove());if(t!==tk)return;
     if(res){done=true;dot(p+1);if(!await praise(t))return}else if(res===false){rb("wrong");if(!await sleep(900,t))return}}}
   onKey=null;status.textContent="";next()},
- async follow(s,t,spoken){const seq=parse(s.seq).filter(n=>n.m!=null);let i=0,stop=false;const got=new Set(),perF=seq.some(n=>n.f);dots(Math.min(seq.length,16));let wt,miss=0;
+ async follow(s,t,spoken){const seq=parse(s.seq).filter(n=>n.m!=null);let i=0,stop=false;const got=new Set(),perF=seq.some(n=>n.f);EXP=()=>seq[i];dots(Math.min(seq.length,16));let wt,miss=0;
   if(s.clicks){(async()=>{await spoken;let b=0;while(!stop&&t===tk){knock(b%4===0);b++;await sleep(620,t)}})()}
   const show=(help)=>{clearTimeout(wt);SF.cur(i);if(s.read){SF.quiet(!help);if(!help){hint(-1,perF?"":undefined);wt=setTimeout(()=>{if(t===tk&&i<seq.length)show(true)},window.LATE||6000);return}}const n=seq[i],r=(n.ms||[n.m]).filter(m=>!got.has(m));if(perF)hint(r,r.map(()=>n.ms?"":n.f||""));else hint(r)};
   show();status.textContent=s.read?"Läs noten som blinkar och spela den":seq.some(n=>n.ms)?"Tryck tangenterna som lyser, en i taget":"Spela tangenten som lyser";
   onKey=m=>{if(i>=seq.length)return;const n=seq[i],ms=n.ms||[n.m];if(!ms.includes(m)){buzz();if(s.read&&++miss>=2)show(true);return}got.add(m);if(ms.some(x=>!got.has(x))){show(!!s.read);return}miss=0;got.clear();SF.done(i);i++;dot(Math.round(i/seq.length*count.children.length));
    if(i>=seq.length){clearTimeout(wt);stop=true;onKey=null;hint(-1,perF?"":undefined);praise(t).then(ok=>{if(ok)next()})}else show()}},
- async timed(s,t,spoken){const all=s.notes||parse(s.seq),bt=60000/(s.bpm||80)/(window.TFAST||1),cnt=s.count||2,CT=cnt===4?"ett, två, tre, fyra":"ett, två",ev=[];let acc=0;all.forEach(n=>{if(n.m!=null)ev.push({n,at:acc});acc+=n.d});
-  const total=acc,perF=ev.some(e=>e.n.f),lights=s.lights!==false;let fails=0;dots(1);
-  const show=(i,got)=>{if(lights&&i<ev.length)SF.cur(i);if(!lights||i>=ev.length)return hint(-1,perF?"":undefined);const n=ev[i].n,r=(n.ms||[n.m]).filter(m=>!got.has(m));if(perF)hint(r,r.map(()=>n.ms?"":n.f||""));else hint(r)};
-  await spoken;
-  while(t===tk){onKey=null;hint(-1,perF?"":undefined);SF.reset();status.textContent="Lyssna! Jag räknar in.";if(!await sleep(400,t))return;
-   let stop=metro(bt,t,cnt);if(!await sleep(cnt*bt,t))return stop();const ok1=await playSeq(all,t,bt);stop();if(!ok1)return;if(!await sleep(700,t))return;
-   status.textContent=cnt===4?"Din tur! Ett, två, tre, fyra …":"Din tur! Ett, två …";const t0=performance.now();stop=metro(bt,t,cnt);const start=t0+cnt*bt;show(0,new Set());
-   const times=[];const res=await new Promise(r=>{let i=0;const got=new Set();const to=setTimeout(()=>r(false),(cnt+total+4)*bt);
-    onKey=m=>{if(i>=ev.length)return;const n=ev[i].n,ms=n.ms||[n.m];if(!ms.includes(m)){buzz();return}if(!got.size)times[i]=performance.now();got.add(m);if(i===0)status.textContent="Spela!";
-     if(ms.some(x=>!got.has(x))){show(i,got);return}got.clear();SF.done(i);i++;show(i,got);if(i>=ev.length){clearTimeout(to);r(true)}}});
-   stop();onKey=null;hint(-1,perF?"":undefined);if(t!==tk)return;
-   let msg="";if(!res)msg="Det gick lite för långsamt. Vi tar det igen!";
-   else{const act=times.map(x=>(x-start)/bt),entry=act[0]-ev[0].at,lim=s.upbeat?.4:.6;
-    if(entry<-lim)msg=s.upbeat?"Du började lite för tidigt. Vänta på och!":`Du började lite för tidigt. Vänta tills jag räknat ${CT}.`;
-    else if(entry>lim+.4)msg=s.upbeat?"Du kom in lite för sent. Börja precis på och!":`Du kom in lite för sent. Börja direkt efter ${CT}.`;
-    else if(ev.length>2){let A=0,E=0;const a=[],e=[];for(let k=1;k<ev.length;k++){a.push(act[k]-act[k-1]);e.push(ev[k].at-ev[k-1].at)}A=a.reduce((x,y)=>x+y,0);E=e.reduce((x,y)=>x+y,0);
-     const tol=Math.max(.12,.9/ev.length);if(A/E<.55)msg="Det gick för fort! Följ mina knack.";else if(!a.every((v,k)=>Math.abs(v/A-e[k]/E)<tol))msg="Nästan! Rytmen blev lite ojämn. Lyssna och försök igen.";}}
-   if(!msg){dot(1);status.textContent="";if(await praise(t))next();return}
-   if(++fails>=3){status.textContent="";say.textContent="Det här övar vi mer på en annan gång. Bra kämpat!";if(await praise(t))next();return}
-   status.textContent=msg;rb("wrong");if(!await sleep(1800,t))return}},
- async rhythm(s,t,spoken){pad.style.display="block";lyric.textContent=s.words;let fails=0;await spoken;
-  while(t===tk){pad.onpointerdown=null;status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await knocks(s.pat,t))return;status.textContent="Din tur! Slå på stubben.";
-   const taps=[];const res=await new Promise(r=>{let to;pad.onpointerdown=e=>{e.preventDefault();knock(true);pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);taps.push(performance.now());clearTimeout(to);
-     if(taps.length>=s.pat.length)r(judge(taps,s.pat));else to=setTimeout(()=>r(false),2500)}});
-   if(t!==tk)return;pad.onpointerdown=null;
-   if(res||++fails>=3){if(!res)say.textContent="Det där övar vi mer på en annan gång. Bra kämpat!";if(await praise(t))next();return}
-   rb("wrong");if(!await sleep(1000,t))return}},
- async mic(s,t,spoken){const done=button(s.self?"Jag har spelat!":"Jag har spelat, gå vidare",()=>{stopMic();next()},s.self?"":"ghost");
+ /* Ljudkollen: slår på mikrofonen, letar upp D och lär sig hur pianot är stämt */
+ async check(s,t){lyric.innerHTML='<span id="lvl"><i></i></span>';dots(3);status.textContent="Slår på mikrofonen …";
+  const ok=await micOn();if(t!==tk)return;
+  if(!ok){status.textContent="Mikrofonen är inte på.";say.textContent="Jag hör inget! Tillåt mikrofonen i webbläsaren (ikonen till vänster om adressen) och försök igen. Det går också att spela på skärmen.";button("Försök igen",()=>{MIC.fail=false;run()});screenBtn();return}
+  status.textContent="Jag lyssnar … spela D tre gånger";SF.set([Array.from({length:3},()=>({m:62,d:1}))]);SF.cur(0);screenBtn();const cs=[];const tm=setTimeout(()=>{if(t===tk&&!cs.length)status.textContent="Jag hör inget än. Flytta datorn närmare pianot och spela lite starkare."},12000);
+  MIC.cb=z=>{if(t!==tk||cs.length>=3||z.q<QMIN)return;const c=MIC.ear.calibrate(z,62),pc=heardPc(z),near=[1,2,3].includes(pc)&&Math.abs(c.c)<=70;
+   if(!near){status.textContent="Jag hörde "+swName(pc)+". Leta upp D, mellan de två svarta.";return}
+   if(cs.length&&Math.abs(c.c-cs[cs.length-1])>30){cs.length=0}cs.push(c.c);cs.forEach((_,k)=>SF.done(k));dot(cs.length);if(cs.length<3){SF.cur(cs.length);return}
+   clearTimeout(tm);MIC.cb=null;const q=cs.slice().sort((a,b)=>a-b);S.tune=q[1]||.01;save();MIC.ear.setBase(S.tune);status.textContent="Jag hör dig!";praise(t).then(ok=>{if(ok)next()})}},
+ /* Spela i takt. På riktiga pianot kontrolleras både ton och rytm, på skärmen bara tonerna. */
+ async timed(s,t,spoken){const all=s.notes||parse(s.seq),ev=[];let acc=0;all.forEach(n=>{if(n.m!=null)ev.push({n,ms:n.ms||[n.m],at:acc});acc+=n.d});
+  const cnt=s.count||2,CT=cnt===4?"Ett, två, tre, fyra …":"Ett, två …",perF=ev.some(e=>e.n.f),N=ev.length;let slow=1,fails=0,demo=true,stopL=null;
+  const lamp=i=>{if(i>=N){SF.cur(-1);return hint(-1,perF?"":undefined)}SF.cur(i);const e=ev[i];if(perF)hint(e.ms,e.ms.map(()=>e.n.ms?"":e.n.f||""));else hint(e.ms)};
+  if(S.screen||!(await micOn())){if(t!==tk)return;await spoken;return STEP.timedScreen(s,t,all,ev,lamp,cnt)}
+  if(t!==tk)return;await spoken;
+  while(t===tk){const bt=60000/((s.bpm||80)*slow);bar.innerHTML="";MIC.cb=()=>{};hint(-1,perF?"":undefined);SF.reset();
+   if(demo){status.textContent="Lyssna!";dots(cnt);if(!await sleep(400,t))return;const st=metro(bt,t,cnt);if(!await sleep(cnt*bt,t))return st();const ok=await playSeq(all,t,bt);st();if(!ok)return;if(!await sleep(900,t))return}
+   status.textContent="Din tur på pianot! "+CT;lamp(0);const st=pulse(bt,t,cnt);if(!await sleep((cnt-.5)*bt,t))return st();status.textContent="Spela!";
+   let again=false;button("Lyssna igen",()=>{again=true;if(stopL)stopL()},"ghost");screenBtn();
+   const E=await listen(ev,bt,t,{ref:f=>stopL=f,on:(i,ok,z)=>{if(ok){for(let k=0;k<=i;k++)SF.done(k);fly(ev[i].ms[0]);lamp(i+1)}else if(z)status.textContent="Jag hörde "+swName(heardPc(z))},quiet:()=>{status.textContent="Jag hör inget än. Flytta datorn närmare, eller tryck på Hoppa över."}});
+   st();hint(-1,perF?"":undefined);if(t!==tk)return;if(again){demo=true;continue}
+   MIC.cb=()=>{};const r=compare(ev,E,bt),allow=N>=12?1:0,missOk=N>=5?1:0;let msg="";
+   if(r.miss.length>missOk+allow)msg=E.length<N/2?"Jag hörde bara början. Spela hela vägen till slutet!":"Jag hörde inte alla toner. Spela lite tydligare, ända till slutet.";
+   else if(r.bad.length>allow){const b=r.bad[0];msg=`Nästan! Ton nummer ${b.i+1} blev ${swName(b.pc)}. Det ska vara ${DN(ev[b.i].ms[ev[b.i].ms.length-1])}.`}
+   else if(r.extra>1+allow)msg="Det kom med några toner för mycket. En gång till!";
+   else if(r.rh.length>Math.floor(N/10))msg=r.rh[0].q<0?"Rätt toner! Men här gick det lite för fort. Lyssna på takten.":"Rätt toner! Men här blev det lite för långsamt. Lyssna på takten.";
+   if(!msg){[...count.children].forEach(d=>d.classList.add("on"));SF.cur(-1);status.textContent="";if(await praise(t))next();return}
+   r.bad.forEach(b=>SF.bad(b.i));if(!r.bad.length)r.miss.concat(r.rh.map(x=>x.i)).forEach(i=>SF.bad(i));
+   fails++;demo=fails%2===0;status.textContent=msg;rb("wrong");if(!await sleep(3200,t))return;
+   if(demo&&slow>.7){slow*=.88;status.textContent="Vi tar det lite lugnare.";if(!await sleep(1200,t))return}}},
+ async timedScreen(s,t,all,ev,lamp,cnt){const bt=60000/(s.bpm||80)/(window.TFAST||1);SF.reset();status.textContent="Lyssna!";dots(1);if(!await sleep(400,t))return;const ok=await playSeq(all,t,bt);if(!ok)return;
+  let i=0;const got=new Set();status.textContent="Din tur! Spela i lugn och ro på skärmen.";button("Lyssna igen",()=>run(),"ghost");screenBtn();lamp(0);
+  onKey=m=>{if(i>=ev.length)return;const ms=ev[i].ms;if(!ms.includes(m)){buzz();return}got.add(m);const l=ms.filter(x=>!got.has(x));if(l.length){hint(l);return}got.clear();SF.done(i);i++;lamp(i);if(i>=ev.length){onKey=null;dot(1);praise(t).then(ok=>{if(ok)next()})}}},
+ /* Rytm: klappa, knacka eller slå på stubben */
+ async rhythm(s,t,spoken){pad.style.display="block";pad.classList.add("wait");lyric.textContent=s.words;const mic=!S.screen&&await micOn();if(t!==tk)return;MIC.cb=()=>{};await spoken;let demo=true,fails=0;const ev=[];let a=0;s.pat.forEach(d=>{ev.push({at:a});a+=d});
+  while(t===tk){bar.innerHTML="";pad.classList.add("wait");if(demo){status.textContent="Lyssna!";if(!await sleep(500,t))return;if(!await knocks(s.pat,t))return;if(!await sleep(200,t))return}
+   dots(s.pat.length);pad.classList.remove("wait");status.textContent=mic?"Din tur! Klappa, knacka på pianot eller slå på stubben.":"Din tur! Slå på stubben eller på mellanslag.";let again=false,stopL=null;button("Lyssna igen",()=>{again=true;if(stopL)stopL()},"ghost");
+   const E=await listen(ev,620,t,{pad:true,guard:160,ref:f=>stopL=f,on:n=>dot(n)});if(t!==tk)return;if(again){demo=true;continue}MIC.cb=()=>{};
+   const r=compare(ev,E,620);let msg="";if(E.length!==s.pat.length)msg=`Jag hörde ${E.length} slag. Det ska vara ${s.pat.length}.`;else if(r.rh.length)msg=r.rh[0].q<0?"Rätt antal slag! Men det gick lite för fort på ett ställe.":"Rätt antal slag! Men det blev lite för långsamt på ett ställe.";
+   if(!msg){if(await praise(t))next();return}
+   fails++;demo=true;pad.classList.add("wait");status.textContent=msg;rb("wrong");if(!await sleep(2400,t))return}},
+ async mic(s,t,spoken){const done=button(s.self?"Jag har spelat!":"Jag har spelat, gå vidare",()=>next(),s.self?"":"ghost");
   if(s.clicks){const mb=button("Takten av",()=>{if(stopT){stopT();stopT=null;mb.textContent="Takten på"}else{stopT=metro(60000/(s.bpm||80),t);mb.textContent="Takten av"}},"ghost");let stopT=null;spoken.then(()=>{if(t===tk&&!stopT&&mb.textContent==="Takten av")stopT=metro(60000/(s.bpm||80),t)})}
   if(s.self)return;dots(s.n);status.textContent="Väntar på mikrofonen …";
-  let n=0;const ok=await startMic(pc=>{if(t!==tk||!s.want.includes(pc))return;SF.done(n);n++;dot(n);if(n<s.n)SF.cur(n);const c=$("#tcirc");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");
-   if(n>=s.n){stopMic();praise(t).then(ok=>{if(ok)next()})}});
-  if(t!==tk)return;status.textContent=ok?"Jag lyssnar … spela "+(s.hear||"C")+" på pianot":"Jag hör inget utan mikrofon. Spela ändå, och tryck på knappen!";if(!ok)done.className="btn"}
+  let n=0;const ok=await micOn();if(t!==tk)return;
+  if(ok)MIC.cb=z=>{if(t!==tk||n>=s.n||z.q<QMIN||z.t-lastSnd<280)return;if(!heardIs(z,s.want)){status.textContent="Jag hörde "+swName(heardPc(z))+". Leta efter "+(s.hear||"C")+"!";return}SF.done(n);n++;dot(n);if(n<s.n)SF.cur(n);const c=$("#tcirc");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop");
+   if(n>=s.n){MIC.cb=null;praise(t).then(ok=>{if(ok)next()})}};
+  status.textContent=ok?"Jag lyssnar … spela "+(s.hear||"C")+" på pianot":"Jag hör inget utan mikrofon. Spela ändå, och tryck på knappen!";if(!ok)done.className="btn"}
 };
-function judge(taps,pat){if(taps.length!==pat.length)return false;const io=[],pp=pat.slice(0,-1);for(let i=1;i<taps.length;i++)io.push(taps[i]-taps[i-1]);
- const a=io.reduce((x,y)=>x+y,0),b=pp.reduce((x,y)=>x+y,0);return io.every((v,i)=>Math.abs(v/a-pp[i]/b)<.11)}
 
-/* ---------- Mikrofon: lyssnar efter en ton i taget ---------- */
-let micS=null,micT=null;
-function stopMic(){if(micT){clearInterval(micT);micT=null}if(micS){micS.getTracks().forEach(x=>x.stop());micS=null}}
-async function startMic(cb){try{if(!navigator.mediaDevices)return false;micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){return false}
- const a=audio(),src=a.createMediaStreamSource(micS),an=a.createAnalyser();an.fftSize=4096;src.connect(an);const buf=new Float32Array(an.fftSize);
- let last=-1,stable=0,lastHit=0,low=1;
- micT=setInterval(()=>{an.getFloatTimeDomainData(buf);const[f,rms]=pitch(buf,a.sampleRate);low=Math.min(low,rms);
-  if(!f){stable=0;last=-1;return}const pc=((Math.round(69+12*Math.log2(f/440))%12)+12)%12;stable=pc===last?stable+1:1;last=pc;
-  const now=performance.now();if(stable>=2&&now-lastHit>450&&rms>low*1.5){lastHit=now;low=rms;cb(pc)}},70);return true}
-function pitch(buf,sr){const n=buf.length,h=n>>1;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<.012)return[0,rms];
- const c=new Float32Array(h);for(let l=0;l<h;l+=1){let s=0;for(let i=0;i<h;i+=2)s+=buf[i]*buf[i+l];c[l]=s}
- let d=0;while(d<h-1&&c[d]>c[d+1])d++;let mx=-1,mp=-1;for(let i=d;i<h-1;i++)if(c[i]>mx){mx=c[i];mp=i}
- if(mp<=0||mx/c[0]<.5)return[0,rms];const x=c[mp-1],y=c[mp],z=c[mp+1],den=x-2*y+z,sh=den?(x-z)/(2*den):0;const f=sr/(mp+sh);return f>60&&f<2200?[f,rms]:[0,rms]}
+/* ---------- Örat: hör anslag och tonhöjd i mikrofonljudet ----------
+   Allt räknas ut här i webbläsaren. Inget ljud sparas eller skickas. */
+class Ear{
+ constructor(sr,cb){this.sr=sr;this.cb=cb;this.N=1024;this.H=512;this.R=sr*2|0;this.ring=new Float32Array(this.R);this.n=0;this.next=this.N;this.prev=[];this.hist=[];this.peak=0;this.floor=1;this.last=-1e9;this.pend=[];this.base=0;this.tune=0;this.vx=0;this.vy=0;this.level=0;
+  this.win=Float32Array.from({length:this.N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/this.N))}
+ fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let cr=1,ci=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,xr=re[q]*cr-im[q]*ci,xi=re[q]*ci+im[q]*cr;re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+ mag(at,len,n){const re=new Float32Array(n),im=new Float32Array(n);for(let i=0;i<len;i++){const w=len===this.N?this.win[i]:.5-.5*Math.cos(2*Math.PI*i/len);re[i]=this.ring[(at+i)%this.R]*w}this.fft(re,im);const m=new Float32Array(n>>1);for(let i=0;i<m.length;i++)m[i]=Math.hypot(re[i],im[i])/len;return m}
+ push(x){for(let i=0;i<x.length;i++)this.ring[(this.n+i)%this.R]=x[i];this.n+=x.length;
+  while(this.next<=this.n){this.frame(this.next-this.N);this.next+=this.H}
+  while(this.pend.length&&this.n>=this.pend[0].due){const p=this.pend.shift();this.emit(p)}}
+ frame(at){const m=this.mag(at,this.N,this.N),lo=Math.round(90*this.N/this.sr),hi=Math.round(5000*this.N/this.sr);let pk=0,e=0;for(let i=lo;i<hi;i++){pk=Math.max(pk,m[i]);e+=m[i]*m[i]}e=Math.sqrt(e);
+  this.floor=Math.min(this.floor*1.002+1e-7,Math.max(e,1e-6));this.peak=Math.max(this.peak*.9985,pk,this.floor*4,2e-5);this.level=this.level*.7+.3*Math.min(1,e/(this.peak*3));
+  const g=60/this.peak,L=new Float32Array(hi);for(let i=lo;i<hi;i++)L[i]=Math.log1p(g*m[i]);
+  let fl=0;const p=this.prev[0];if(p)for(let i=lo;i<hi;i++){const mx=Math.max(p[i-1]||0,p[i],p[i+1]||0);if(L[i]>mx)fl+=L[i]-mx}fl/=(hi-lo);
+  this.prev.push(L);if(this.prev.length>2)this.prev.shift();
+  const h=this.hist.slice().sort((a,b)=>a-b),med=h.length?h[h.length>>1]:0;this.hist.push(fl);if(this.hist.length>24)this.hist.shift();
+  const t=at+this.N/2;if(fl>med*2+this.thr()&&e>this.floor*3&&t-this.last>this.sr*.1){this.last=t;const c=this.pend[this.pend.length-1];if(c)c.due=Math.min(c.due,t);this.pend.push({t,due:t+this.sr*.2|0,e})}}
+ thr(){return .06}
+ emit(p){const s=p.t+this.sr*.012|0,len=Math.max(2048,Math.min(p.due,this.n)-s),n=16384,post=this.mag(s,Math.min(len,n),n),bl=Math.min(4096,p.t-1024),pre=bl>1024&&this.n-p.t<this.R*.6?this.mag(p.t-600-bl,bl,n):null;
+  this.cb({t:p.t/this.sr*1000,e:p.e,sc:this.score(post,pre),at:(m,c)=>this.tone(post,pre,m,c)})}
+ tone(post,pre,m,c){const n=post.length*2,at=(q,f)=>{const b=f*n/this.sr,w=Math.max(1.5,b*.003);let x=0;for(let i=Math.floor(b-w);i<=b+w+1;i++)if(q[i]>x)x=q[i];return x-0},mx=this.mx,f=440*2**((m-69+c/100)/12);let s=0,wS=0;for(let h=1;h<=8&&f*h<4200;h++){const w=1/Math.sqrt(h);s+=w*Math.log1p(80*Math.max(0,at(post,f*h)-(pre?.7*at(pre,f*h):0))/mx)-.45*w*Math.log1p(80*Math.max(0,at(post,f*(h-.5))-(pre?.7*at(pre,f*(h-.5)):0))/mx);wS+=w}return s/wS}
+ /* Lär sig hur pianot är stämt: hur långt topparna i spektrum ligger från rena halvtonssteg */
+ learn(p){const n=p.length*2,a=200*n/this.sr|0,b=2200*n/this.sr|0;let mx=0;for(let i=a;i<b;i++)mx=Math.max(mx,p[i]);if(!mx)return;
+  this.vx*=.85;this.vy*=.85;for(let i=a+2;i<b;i++){if(p[i]<mx*.15||p[i]<=p[i-1]||p[i]<p[i+1])continue;const d=p[i-1]-2*p[i]+p[i+1],f=(i+(d?(p[i-1]-p[i+1])/(2*d):0))*this.sr/n,c=69+12*Math.log2(f/440),q=c-this.base/100,r=2*Math.PI*(q-Math.round(q)),w=p[i]/mx;this.vx+=w*Math.cos(r);this.vy+=w*Math.sin(r)}
+  this.tune=this.base+Math.atan2(this.vy,this.vx)/(2*Math.PI)*100}
+ /* Ljudkollen: tonen är känd, så här fås pianots stämning även om det ligger nära en kvartston fel */
+ calibrate(ev,m){let b=0,bs=-1;for(let c=-90;c<=90;c+=5){let s=0;for(const o of[0,12,-12]){const x=ev.at(m+o,c);if(x>s)s=x}s*=1-Math.abs(c)*.0012;if(s>bs){bs=s;b=c}}return{c:b,s:bs}}
+ setBase(c){this.base=this.tune=c;this.vx=this.vy=0}
+ /* Hur starkt varje ton (36–88) syns i övertonerna */
+ score(post,pre){this.learn(post);const n=post.length*2;let mx=0;for(let i=50*n/this.sr|0;i<4000*n/this.sr;i++)mx=Math.max(mx,post[i]);this.mx=mx||1;const out={};
+  for(let m=36;m<=88;m++){let b=0;for(let c=-22.5;c<=22.5;c+=7.5)b=Math.max(b,this.tone(post,pre,m,this.tune+c)*(1-Math.abs(c)*.001));out[m]=b}return out}
+}
+/* Stämmer anslaget med tonen m? Oktavfel förlåts. Returnerar 1 = ja, 0 = nej, .5 = osäkert (fria i tveksamma fall) */
+function heardIs(ev,ms){const pc=Array(12).fill(0);for(let m=36;m<=88;m++)pc[m%12]=Math.max(pc[m%12],ev.sc[m]);const top=Math.max(...pc);return Math.max(...ms.map(m=>{const v=pc[m%12]/(top||1);return v>.95?1:v>.82?.5:0}))}
+function heardPc(ev){const pc=Array(12).fill(0);for(let m=36;m<=88;m++)pc[m%12]=Math.max(pc[m%12],ev.sc[m]);return pc.indexOf(Math.max(...pc))}
+/* ---------- Mikrofonen ----------
+   Öppnas en gång per lektion och stängs på startsidan. MIC.cb får varje anslag: {t (ms), sc, …} */
+const MIC={ear:null,st:null,cb:null,t0:0,fail:false};let lastSnd=-1e9,EXP=null,curStat="";
+const snap=()=>{lastSnd=performance.now()};
+async function micOn(){if(MIC.ear)return true;
+ try{if(!navigator.mediaDevices)throw 0;const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),a=audio();
+  const code='registerProcessor("ear",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(512);this.n=0}process(i){const c=i[0][0];if(c)for(const v of c){this.b[this.n++]=v;if(this.n===512){this.port.postMessage(this.b.slice());this.n=0}}return true}})';
+  if(!MIC.mod){MIC.mod=a.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"text/javascript"})))}await MIC.mod;
+  const src=a.createMediaStreamSource(st),nd=new AudioWorkletNode(a,"ear"),mute=a.createGain();mute.gain.value=0;src.connect(nd);nd.connect(mute);mute.connect(a.destination);
+  const ear=new Ear(a.sampleRate,z=>{z.t+=MIC.t0;z.q=0;for(let m=36;m<=88;m++)z.q=Math.max(z.q,z.sc[m]);if(MIC.cb)MIC.cb(z);else pianoKey(z)});if(S.tune)ear.setBase(S.tune);MIC.t0=1e15;
+  nd.port.onmessage=e=>{const at=performance.now()-(ear.n+512)/a.sampleRate*1000;MIC.t0=Math.min(MIC.t0+.02,at);ear.push(e.data);const lv=$("#lvl i");if(lv)lv.style.width=Math.round(100*ear.level)+"%"};
+  MIC.ear=ear;MIC.st=st;MIC.src=src;MIC.nd=nd;MIC.fail=false;return true}
+ catch(e){MIC.fail=true;return false}}
+function micOff(){MIC.cb=null;EXP=null;if(MIC.st){MIC.st.getTracks().forEach(x=>x.stop());MIC.src.disconnect();MIC.nd.disconnect();MIC.st=MIC.ear=null}}
+/* I härma- och ljusövningarna går det också att svara på riktiga pianot. Appens egna ljud räknas inte. */
+/* Under QMIN är ljudet mer ett knäpp eller en duns än en ton */
+const QMIN=1.3;
+function pianoKey(z){if(z.q<QMIN||!onKey||!EXP||z.t-lastSnd<280)return;const n=EXP();if(!n)return;const ms=n.ms||[n.m];if(!heardIs(z,ms))return;ms.forEach(m=>{fly(m);if(onKey)onKey(m)})}
+const swName=pc=>({1:"Ciss",3:"Diss",6:"Fiss",8:"Giss",10:"B"})[pc]||NAMES[pc];
+/* Jämför det som hördes med det som skulle spelas. Eget tempo är tillåtet, men förhållandet mellan långa och korta toner ska stämma. */
+function compare(ev,E,bt){const N=ev.length,M=E.length,res={bad:[],miss:[],extra:0,rh:[]};if(M<2){res.miss=ev.map((_,i)=>i);return res}
+ let best=null;const p=E.map((z,j)=>ev.map(e=>e.ms?(heardIs(z,e.ms)?0:1):0));
+ for(const[a,b,c,d]of[[0,N-1,0,M-1],[0,N-2,0,M-1],[1,N-1,0,M-1],[0,N-1,1,M-1],[0,N-1,0,M-2]]){if(b<=a||d<=c||b<0)continue;const T=(E[d].t-E[c].t)/(ev[b].at-ev[a].at),t0=E[c].t-ev[a].at*T;if(!(T>bt*.35&&T<bt*3))continue;
+  const D=Array.from({length:N+1},()=>Array(M+1).fill(1e9)),K=Array.from({length:N+1},()=>Array(M+1).fill(0));D[0][0]=0;
+  for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){if(i&&j){const w=D[i-1][j-1]+1.2*p[j-1][i-1]+Math.min(1,Math.abs(E[j-1].t-t0-ev[i-1].at*T)/(T*.7));if(w<D[i][j]){D[i][j]=w;K[i][j]=1}}if(i&&D[i-1][j]+1.05<D[i][j]){D[i][j]=D[i-1][j]+1.05;K[i][j]=2}if(j&&D[i][j-1]+.8<D[i][j]){D[i][j]=D[i][j-1]+.8;K[i][j]=3}}
+  if(!best||D[N][M]<best.c)best={c:D[N][M],K}}
+ if(!best){res.rh=[{i:1,q:0}];return res}
+ const m=Array(N).fill(null);let i=N,j=M;while(i||j){const k=best.K[i][j];if(k===1){i--;j--;m[i]=j}else if(k===2){i--;res.miss.push(i)}else{j--;res.extra++}}
+ m.forEach((j,i)=>{if(j!=null&&p[j][i])res.bad.push({i,pc:heardPc(E[j])})});
+ const g=[];let pr=-1;for(let i=0;i<N;i++){if(m[i]==null)continue;if(pr>=0)g.push({i,q:(E[m[i]].t-E[m[pr]].t)/(ev[i].at-ev[pr].at)});pr=i}
+ const s=g.map(x=>x.q).sort((a,b)=>a-b),T=s[s.length>>1];g.forEach((x,k)=>{const loc=g.slice(Math.max(0,k-3),k+4).map(y=>y.q).sort((a,b)=>a-b),md=(T+loc[loc.length>>1])/2,r=Math.log(x.q/md);if(Math.abs(r)>.47)res.rh.push({i:x.i,q:r})});
+ return res}
+/* Lyssnar på en hel övning. ev = [{at, ms}] (ms saknas för rena rytmer) */
+function listen(ev,bt,t,o={}){return new Promise(done=>{const E=[],N=ev.length;let i=0,last=0,tapped=false,fin=false;const t0=performance.now();
+ const end=()=>{if(fin)return;fin=true;clearInterval(iv);MIC.cb=null;pad.onpointerdown=padIdle;tapFn=null;done(E)};
+ const hit=z=>{if(fin||(ev[0].ms&&z.q<QMIN))return;E.push(z);last=performance.now();if(!ev[0].ms){i=E.length;if(o.on)o.on(i);return}
+  if(i<N&&heardIs(z,ev[i].ms)){if(o.on)o.on(i,true);i++}else if(i+1<N&&heardIs(z,ev[i+1].ms)){if(o.on)o.on(i+1,true);i+=2}else if(o.on&&!(i&&heardIs(z,ev[i-1].ms)))o.on(i,false,z)};
+ if(MIC.ear)MIC.cb=z=>{if(tapped||z.t<t0-20||z.t-lastSnd<(o.guard||0))return;hit(z)};
+ if(o.pad){tapFn=()=>{tapped=true;hit({t:performance.now()})}}
+ const iv=setInterval(()=>{if(t!==tk)return end();const n=performance.now();if(!E.length){if(n-t0>12000&&o.quiet){o.quiet();o.quiet=null}return}
+  const gap=i<N&&i>0?(ev[i].at-ev[i-1].at)*bt:bt,q=n-last;if(i>=N?q>(ev[0].ms?450:Math.max(450,bt*.8)):q>Math.max(gap*2.6,2600))end()},60);o.stop=end;if(o.ref)o.ref(end)})}
+let tapFn=null;function padIdle(e){if(e)e.preventDefault();pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),90);knock(true);if(tapFn)tapFn();else if(L&&L.steps[si]&&L.steps[si].t==="rhythm")status.textContent="Vänta lite, jag spelar först!"}
+pad.onpointerdown=padIdle;
+addEventListener("keydown",e=>{if(e.repeat||pad.style.display!=="block"||!$("#play").classList.contains("on")||!(e.code==="Space"||e.code==="Enter"))return;e.preventDefault();padIdle()});
+/* Pulsen: hörs medan Ture räknar in, sedan syns den bara, så att mikrofonen inte hör klicken */
+function pulse(beat,t,cnt){let on=true,b=0;dots(cnt);(async()=>{while(on&&t===tk){[...count.children].forEach((d,k)=>d.classList.toggle("on",k===b%cnt));if(b<cnt)knock(b===0);b++;if(!await sleep(beat,t))break}})();return()=>{on=false}}
+function screenBtn(){if(!S.screen)button("Spela på skärmen i stället",()=>{S.screen=true;save();run()},"ghost");else button("Spela på riktiga pianot",()=>{S.screen=false;MIC.fail=false;save();run()},"ghost")}
 
 /* ---------- Låtar som läggs in för hand (sparas bara på den här datorn) ---------- */
 const SKEY="musik.songs.v1";
@@ -1192,6 +1302,7 @@ $("#eunlock").onclick=()=>{S.unlock=!S.unlock;save();unlockUI()};unlockUI();
 
 /* ---------- Knappar ---------- */
 $("#back").onclick=home;
+$("#skip").onclick=()=>{if(!L)return;tk++;if(vo){vo.pause();vo=null}next()};
 const snd=$("#snd");function sndUI(){snd.style.opacity=S.snd?1:.35;snd.textContent=S.snd?"♪":"×"}
 snd.onclick=()=>{S.snd=!S.snd;save();audio();master.gain.value=S.snd?.5:0;if(!S.snd&&vo){vo.pause();vo=null}sndUI()};sndUI();
 home();
