@@ -280,7 +280,7 @@ body.glade{background-image:none}
 
 <script>
 /* ---------- Röstfiler: lägg till id här när mp3-filen finns i voice/ ---------- */
-const VOICE=new Set(["m1-01", "m1-02", "m1-03", "m1-04", "m1-05", "m1-06", "m1-07", "m1-08", "m1-09", "m1-10", "r-1", "r-2", "r-3", "r-4", "r-5", "w-1", "w-2", "w-3", "w-4", "m2-01", "m2-02", "m2-03", "m2-04", "m2-05", "m2-06", "m2-07", "m2-08", "m2-09", "m2-10", "m2-11", "m2-12", "m2-13", "m2-14", "m2-15", "m2-16", "m2-17", "m2-18", "m2-19", "m3-01", "m3-02", "m3-03", "m3-04", "m3-05", "m3-06", "m3-07", "m3-08", "m3-09", "m3-10", "m3-11", "m3-12", "m3-13", "m3-14", "m3-15", "m3-16", "m3-17", "m3-18", "m4-01", "m4-02", "m4-03", "m4-04", "m4-05", "m4-06", "m4-07", "m4-08", "m4-09", "m4-10", "m4-11", "m4-12", "m4-13", "m4-14", "m4-15", "m4-16", "m5-01", "m5-02", "m5-03", "m5-04", "m5-05", "m5-06", "m5-07", "m5-08", "m5-09", "m5-10", "m5-11", "m5-12", "m5-13", "m5-14", "m5-15", "m5-16", "m5-17", "m5-18", "m5-19", "s-t1", "s-t2", "s-01", "s-02", "s-04"]);
+const VOICE=new Set(["m1-01", "m1-02", "m1-03", "m1-04", "m1-05", "m1-06", "m1-07", "m1-08", "m1-09", "m1-10", "r-1", "r-2", "r-3", "r-4", "r-5", "w-1", "w-2", "w-3", "w-4", "m2-01", "m2-02", "m2-03", "m2-04", "m2-05", "m2-06", "m2-07", "m2-08", "m2-09", "m2-10", "m2-11", "m2-12", "m2-13", "m2-14", "m2-15", "m2-16", "m2-17", "m2-18", "m2-19", "m3-01", "m3-02", "m3-03", "m3-04", "m3-05", "m3-06", "m3-07", "m3-08", "m3-09", "m3-10", "m3-11", "m3-12", "m3-13", "m3-14", "m3-15", "m3-16", "m3-17", "m3-18", "m4-01", "m4-02", "m4-03", "m4-04", "m4-05", "m4-06", "m4-07", "m4-08", "m4-09", "m4-10", "m4-11", "m4-12", "m4-13", "m4-14", "m4-15", "m4-16", "m5-01", "m5-02", "m5-03", "m5-04", "m5-05", "m5-06", "m5-07", "m5-08", "m5-09", "m5-10", "m5-11", "m5-12", "m5-13", "m5-14", "m5-15", "m5-16", "m5-17", "m5-18", "m5-19", "s-t1", "s-t2", "s-01", "s-02", "s-04", "mel4-1", "mel4-2", "mel4-3", "mel5-1", "mel5-2", "mel5-3", "song-seine", "song-ode", "song-star", "song-welcome"]);
 
 /* ---------- Lektionerna ---------- */
 /* Fingerkartor: midi -> finger. FD = D-läget, FH = höga läget (tummen på A), FL = vänster hand (tummen på låga D) */
@@ -566,7 +566,7 @@ const LESSONS=[
  {t:"timed",text:"Läs i takt. Jag räknar in till fyra.",seq:"C4 E4 D4 F4 E4 D4 C4:2",bpm:72,count:4},
  {t:"timed",text:"Med ti-ti.",seq:"E4:0.5 E4:0.5 F4 G4:2 F4:0.5 E4:0.5 D4 C4:2",bpm:72,count:4},
  {t:"quiz",text:"Vilken bit spelar jag? Lyssna noga och jämför.",opts:["C D E F","F E D C","C E D F"],items:[{q:"F4 E4 D4 C4",a:1},{q:"C4 E4 D4 F4",a:2}]},
- {t:"say",text:"Nu en riktig klassiker. Den är över tvåhundra år gammal, och du känner nog igen den direkt.",demo:ODE1},
+ {t:"say",v:"song-ode",text:"Nu en riktig klassiker: Ode till glädjen. Beethoven skrev den när han nästan inte kunde höra någonting. Han hörde musiken inne i huvudet! Det gör jag också, fast hos mig är det mest trummor. Lyssna.",demo:ODE1},
  {t:"follow",read:true,text:"Läs första raden. Börja på E, med långfingret.",seq:ODE1},
  {t:"echo",text:"Härma mig!",phr:["C4 D4 E4 C4","E4 F4 G4:2","G4 F4 D4 C4"]},
  {t:"mic",self:true,text:"Vid pianot: spela klassikern från skärmen. Titta på noterna, inte på händerna. Tryck på knappen när du har spelat."},
@@ -601,6 +601,7 @@ const LESSONS=[
  {t:"follow",read:true,text:"Steg, hopp och skutt. Börja på G.",seq:"G4 C4 D4 E4 F4 C4 G4:2"},
  {t:"say",text:"Den här visan börjar med en kvint. Hör du vilken det är?",names:["C","G","A"],fmap:{},demo:"C4 C4 G4 G4 A4 A4 G4:2"},
  {t:"quiz",text:"Vilken visa var det?",opts:["Blinka lilla stjärna","Bä, bä, vita lamm","Imse vimse spindel"],items:[{q:"C4 C4 G4 G4 A4 A4 G4:2",a:0}]},
+ {t:"say",v:"song-star",text:"Just det, Blinka lilla stjärna! Den spelade jag för min mamma när jag var liten, så många gånger att hon flyttade till ett annat träd. Mozart gillade den också. Han hittade på tolv egna versioner!"},
  {t:"follow",read:true,text:"Spela början. Lillfingret får sträcka sig upp till A.",fmap:{},names:["A"],seq:"C4:1:1 C4:1:1 G4:1:4 G4:1:4 A4:1:5 A4:1:5 G4:2:4"},
  {t:"follow",read:true,text:"Och fortsättningen, ner för trappan. Börja på F.",seq:"F4 F4 E4 E4 D4 D4 C4:2"},
  {t:"timed",text:"Hela biten i takt.",fmap:{},names:["A"],seq:"C4:1:1 C4:1:1 G4:1:4 G4:1:4 A4:1:5 A4:1:5 G4:2:4 F4:1:4 F4:1:4 E4:1:3 E4:1:3 D4:1:2 D4:1:2 C4:2:1",bpm:80,count:4},
@@ -1098,6 +1099,7 @@ function rangeOf(notes){const ms=notes.filter(n=>n.m!=null).map(n=>n.m);let lo=M
 function rangeFit(notes){const ms=notes.filter(n=>n.m!=null).flatMap(n=>n.ms||[n.m]);let lo=Math.min(...ms),hi=Math.max(...ms);while(NAMES[lo%12].includes("#"))lo--;while(NAMES[hi%12].includes("#"))hi++;if(hi-lo<16)hi=lo+16;while(NAMES[hi%12].includes("#"))hi++;return[lo,hi]}
 function songLesson(sg,k,o){o=o||{};const notes=sg.notes,ph=phrasesOf(notes),beat=60000/((sg.bpm||90)*.75),rg=rangeOf(notes),name=sg.name||"låten",steps=[];
  const names=[...new Set(notes.filter(n=>n.m!=null).map(n=>DN(n.m)))];
+ if(o.id==="st1")steps.push({t:"say",v:"song-seine",text:"Vet du vad La Seine är? Det är en flod som rinner mitt genom Paris. Jag har alltid drömt om att sitta på en bro där och trumma på räcket! Låten är från filmen Ett monster i Paris, och en av dem som sjunger är en jättestor loppa."});
  steps.push({t:"say",v:"s-01",text:"Nu ska vi lära oss en riktig låt! Vi tar den bit för bit. Först lyssnar vi på hela låten.",notes,beat});
  ph.forEach((p,i)=>{
   steps.push({t:"say",v:i?"s-03":"s-02",text:i?"Nästa bit. Lyssna noga!":"Här kommer första biten. Lyssna noga!",notes:p,beat});
@@ -1140,7 +1142,7 @@ function stationLesson(st,sg){return st.kind==="rh"?songLesson(sg,0,{id:st.id,ti
    Här finns bara vilka slag i låten varje bit täcker. Själva tonerna ligger i låtfilen på datorn. */
 const WEL=[
  {id:"w1",title:"Introt",sub:"Samma ton och en trappa ner",sig:true,
-  hi:"Knack, knack! Dags för en ny låt: Håll till godo, från Vaiana! Vi tar den i små bitar, först med högerhanden. Lyssna på hela melodin!",full:true,
+  hv:"song-welcome",hi:"Knack, knack! Dags för en ny låt: Håll till godo, från Vaiana! Den sjungs av Maui, som är väldigt nöjd med sig själv. Jag känner igen mig lite. Vi tar den i små bitar, först med högerhanden. Lyssna på hela melodin!",full:true,
   bits:[[4,12,"Första biten. Den går nästan hela tiden på samma ton."],[12,18,"Andra biten: många likadana toner, och sedan trappan ner. Känner du igen den från lektionerna?"]],
   mic:"Vid pianot: spela introt tre gånger. Första gången långsamt, och sedan lite fortare.",bye:"Introt sitter! Nästa gång börjar versen. Knack, knack!"},
  {id:"w2",title:"Versens fras",sub:"Den kommer tre gånger",sig:true,
@@ -1208,7 +1210,7 @@ function welcomeLesson(D,sg){const r=sg.notes,l=sg.left||[],beat=60000/((sg.bpm|
   if(D.whole){add({t:"sfollow",text:"Hela melodin, med lysande tangenter!",notes:one(...D.whole),...o(0)});add({t:"sfollow",text:"Hela melodin igen. Nu läser du själv, och ljuset hjälper bara till om du fastnar.",notes:one(...D.whole),late:true,...o(0)})}}
  if(D.mic)steps.push({t:"mic",self:true,text:D.mic+" Tryck på knappen när du har spelat."});
  steps.push({t:"say",text:D.bye});
- steps.forEach((s,i)=>s.v=`${D.id}-${String(i+1).padStart(2,"0")}`);
+ if(D.hv)steps[0].v=D.hv;steps.forEach((s,i)=>s.v=s.v||`${D.id}-${String(i+1).padStart(2,"0")}`);
  const names=[...new Set((D.both?r.concat(l):r).filter(n=>n.m!=null).map(n=>DN(n.m)))];
  return{id:D.id,key:D.id,song:true,title:"Håll till godo – "+D.title,names,range:[60,76],steps}}
 
